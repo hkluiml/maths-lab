@@ -1,11 +1,11 @@
 {
-  "date_utc": "2026-12-19T23:10:00+00:00",
+  "date_utc": "2026-12-19T23:22:00+00:00",
   "views": {
     "desktop": {
       "status": "PASS",
       "actions": 0,
       "assertions": 36,
-      "load_ms": 229,
+      "load_ms": 419,
       "browser_errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -17,7 +17,7 @@
       "status": "PASS",
       "actions": 24,
       "assertions": 36,
-      "load_ms": 472,
+      "load_ms": 803,
       "browser_errors": [],
       "browser": "webkit 26.5",
       "screen": [
@@ -29,7 +29,7 @@
       "status": "PASS",
       "actions": 24,
       "assertions": 36,
-      "load_ms": 181,
+      "load_ms": 265,
       "browser_errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [

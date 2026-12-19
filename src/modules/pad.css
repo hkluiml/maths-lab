@@ -1,0 +1,9 @@
+.numberPad{max-width:420px}
+.padScreen{display:flex;align-items:center;justify-content:space-between;background:var(--wash);padding:5px 16px;border-radius:18px}
+.padScreen output{font-size:39px;line-height:1.25;padding:4px 10px;color:var(--accent);border-radius:12px}
+.padScreen span{font-size:19px}
+.replaceNext{background:#ffffffc9}
+.padKeys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px;outline:none}
+.padKeys .btn{font-size:25px;padding:6px;min-height:clamp(48px,7.2dvh,75px)}
+.padKeys [data-pad=完成],.padKeys [data-pad=退格]{font-size:20px}
+#padNotice{color:#913e19;font-size:17px;text-align:center;margin-top:10px;min-height:1.4em}

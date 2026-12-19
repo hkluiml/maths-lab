@@ -1,5 +1,5 @@
 {
-  "date_utc": "2026-12-19T23:09:26+00:00",
+  "date_utc": "2026-12-19T23:20:16+00:00",
   "status": "PASS",
   "browser": "Chromium 151.0.7922.34",
   "viewport": [
@@ -176,6 +176,20 @@
       "reset": true
     },
     "ribbon": {
+      "plain": true,
+      "pens": 4,
+      "palette": true,
+      "challenge": true,
+      "reset": true
+    },
+    "tiles": {
+      "plain": true,
+      "pens": 4,
+      "palette": true,
+      "challenge": true,
+      "reset": true
+    },
+    "cargo": {
       "plain": true,
       "pens": 4,
       "palette": true,

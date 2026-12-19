@@ -101,8 +101,11 @@ def build():
     for a in apps:
         p='apps/'+a['id']+'/'
         helpers='\n'.join(read('art/'+k+'.js') for k in a.get('art',[]))
+        modules=a.get('modules',[])
+        assert all(re.fullmatch('[a-z0-9-]+',m) for m in modules)
+        if modules:helpers+='\n'+'\n'.join(read('modules/'+m+'.js') for m in modules)
         code='const info='+js(a)+';\n'+helpers+'\n'+read('common/app.js')+'\n'+read('common/classroom.js')+'\n'+read(p+'game.js')
-        css=read('common/app.css')+'\n'+read('common/classroom.css')+'\n'+read(p+'game.css')
+        css=read('common/app.css')+'\n'+read('common/classroom.css')+'\n'+''.join(read('modules/'+m+'.css')+'\n' for m in modules)+read(p+'game.css')
         save(p+'index.html',page(a['title']+' · 數學探索島',read('common/app.html'),css,code,fonts))
         if (SRC/p/'cover.js').exists():
             arts+='covers['+js(a['id'])+']=()=>{'+read(p+'cover.js')+'};\n'
