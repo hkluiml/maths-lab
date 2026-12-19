@@ -111,7 +111,8 @@ def build():
         code='const apps='+js(apps)+';\n'
         if k=='index':
             code+='const topics='+js({k:[r['strand'],r['name']] for k,r in units.items() if r['apps']})+';\n'
-            code+=read('art/panda.js')+read('art/boat.js')+read('art/bus.js')+'\nconst covers={};\n'+arts
+            art_names=list(dict.fromkeys(['panda','boat','bus']+[key for a in apps for key in a.get('art',[])]))
+            code+='\n'.join(read('art/'+key+'.js') for key in art_names)+'\nconst covers={};\n'+arts
         else:
             code+='const units='+js(list(units.values()))+';\n'
         code+=read('home/'+k+'.js')

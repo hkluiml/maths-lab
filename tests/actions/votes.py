@@ -1,0 +1,51 @@
+import re
+def exercise(t):
+    def push(k,n=None):t.click(f'[data-act={k}]'+(f'[data-n="{n}"]' if n is not None else ''))
+    def bar(i):
+        data=t.p.locator('.voteBar').nth(i)
+        step=int(re.search(r'\d+',t.text('#keyV'))[0])
+        vertical=t.text('[data-act=direction]')=='橫放'
+        ticks=t.p.locator('#graphV text').all_text_contents()
+        mx=max(int(s) for s in ticks if s.isdigit())
+        return round(float(data.get_attribute('height' if vertical else 'width'))*mx/(328 if vertical else 677))
+    t.eq(t.count('.pictV'),12)
+    push('vote',2)
+    push('vote',0)
+    t.eq(t.count('.pictV'),14)
+    push('direction')
+    t.eq(t.count('.pictV'),14)
+    push('chartV',1)
+    t.eq(t.count('.tallyMark'),14)
+    push('undoV')
+    t.eq(t.count('.tallyMark'),13)
+    push('chartV',2)
+    for i in range(3):
+        push('stepV',i)
+        t.eq([bar(j) for j in range(3)],[5,3,5])
+        push('direction')
+        t.eq(bar(1),3)
+    push('clearV')
+    t.eq([bar(j) for j in range(3)],[0,0,0])
+    push('undoV')
+    t.eq(bar(2),5)
+    t.click('#reset')
+    t.eq(t.count('.pictV'),12)
+    t.challenge()
+    for i in range(3):
+        if i:t.level(i)
+        a=['小兔','小貓','樹熊'].index(t.text('#wantedV')[:2])
+        if i==0:
+            ans=t.p.locator('.rowV').nth(a).locator('.pictV').count()
+        if i==1:
+            ans=t.p.locator('#graphV>g').nth(a).locator('.tallyMark').count()
+        if i==2:ans=bar(a)
+        t.fill('#countV',0)
+        push('check')
+        t.tone(False)
+        t.fill('#countV',ans)
+        if i!=1:
+            push('direction')
+            t.eq(t.value('#countV'),str(ans))
+        push('check')
+        t.tone(True)
+        t.next()

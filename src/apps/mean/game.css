@@ -1,0 +1,67 @@
+
+#stage{overflow:hidden}
+.skylineM{position:absolute;inset:0;display:flex;align-items:end;z-index:-1;overflow:hidden;pointer-events:none}
+.skylineM svg{width:100%;max-height:100%;overflow:hidden}
+.meanSpace{width:min(94%,1420px);margin:auto;padding:8px 0 12px;display:flex;flex-direction:column;gap:clamp(12px,2.3dvh,24px);align-items:center}
+.meanTop{display:flex;align-items:center;gap:3vw;font-size:clamp(20px,1.85vw,32px);color:#14446c}
+.meanTop b{font-size:1.3em;background:#fff9d9;padding:0 .38em;border-radius:13px;box-shadow:0 4px #acb99877}
+.cityPlot{background:#fffff4e8;box-shadow:0 5px #477b816b;border:3px solid white;border-radius:26px;width:min(90%,1180px);padding:48px 5% 54px 7%}
+.boardM{display:flex;position:relative;justify-content:space-evenly;align-items:stretch;height:clamp(216px,calc(var(--available) - 260px),570px);border-bottom:5px solid #496a79}
+.editingM{padding-bottom:105px}
+.editingM .boardM{height:clamp(182px,calc(var(--available) - 311px),519px)}
+.lineM,.meanLine{position:absolute;width:100%;left:0;height:1px;border-bottom:2px solid #34558423;pointer-events:none}
+.lineM b{position:absolute;right:101%;top:0;transform:translateY(-50%);font-size:clamp(15px,min(2.55dvh,1.6vw),27px);color:#526684}
+.meanLine{border:0;border-top:4px dashed #ad2045;z-index:3;filter:drop-shadow(0 1px 1px white)}
+.townColumn{flex:1;min-width:0;text-align:center;position:relative}
+.columnM{position:absolute;inset:0}
+.topLabel{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(25px,min(4.1dvh,2.3vw),37px);color:#163956;background:#fffef5;border-radius:12px;padding:0 7px;z-index:4;line-height:1.2}
+.nameM{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-size:clamp(19px,1.75vw,29px)}
+.blocksM{position:absolute;inset:0 15%}
+.floorM{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--tone);box-shadow:inset 0 -5px #2534512b,inset 0 4px #fff3;outline:1px solid white;overflow:hidden}
+.floorM i{width:73%;height:42%;background:repeating-linear-gradient(90deg,#fffbb4c7 0 16%,transparent 16% 28%);border-radius:3px}
+.faceM{width:auto;height:95%;overflow:visible;filter:drop-shadow(0 1px #fff4)}
+.pickedM{background:#ffc84030;border-radius:20px;outline:4px dashed #db710a}
+.pickedM .floorM:last-child{transform:translateY(-9px);box-shadow:0 4px 6px #30305047}
+.pickedM .topLabel{margin-bottom:10px}
+.floorM[style*="translate"]{z-index:6;opacity:.85}
+.targetM{background:#69c6db50;border-radius:18px}
+.editRowM{position:absolute;top:calc(100% + 44px);width:100%;gap:7px}
+.editRowM button{background:#dfedf2}
+.meanCtrls,.meanActions{display:flex;justify-content:center;align-items:center;gap:clamp(9px,1vw,20px)}
+.testMean{font-size:clamp(22px,2.5vw,36px)}
+.testMean input{width:3em}
+@media(max-width:980px){
+ .cityPlot{width:98%}
+ .meanCtrls .segment button,.meanActions .btn{font-size:17px;padding:6px 12px}
+ .editRowM .round{min-height:41px;min-width:41px}
+}
+@media(max-width:790px) and (orientation:portrait){
+ .meanSpace{gap:15px;width:98%}
+ .cityPlot{padding:42px 3% 43px 9%}
+ .skylineM svg{max-width:none;width:180%}
+ .boardM{height:clamp(234px,calc(var(--available) - 327px),475px)}
+ .editingM{padding-bottom:139px}
+ .editingM .boardM{height:clamp(208px,calc(var(--available) - 422px),415px)}
+ .editRowM{top:calc(100% + 38px);flex-direction:column-reverse}
+ .blocksM{inset:0 8%}
+ .meanCtrls{flex-direction:column;gap:13px}
+ .meanTop{font-size:clamp(16px,4.4vw,21px);gap:9px}
+ .meanActions .btn,.meanCtrls .segment button{font-size:16px;padding:5px 11px}
+ .topLabel{font-size:22px;padding:1px 4px}
+ .lineM b{font-size:14px}
+ .challenge .boardM{height:clamp(209px,calc(var(--available) - 246px),470px)}
+ .nameM{font-size:18px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .meanSpace{gap:7px;padding:2px 0 6px}
+ .meanTop{font-size:16px}
+ .cityPlot{padding:25px 5% 28px 7%}
+ .boardM,.challenge .boardM{height:clamp(122px,calc(var(--available) - 164px),300px)}
+ .editingM{padding-bottom:77px}
+ .editingM .boardM{height:clamp(116px,calc(var(--available) - 210px),252px)}
+ .editRowM{top:calc(100% + 29px)}
+ .nameM{font-size:15px;top:calc(100% + 3px)}
+ .topLabel{font-size:18px}
+ .lineM b{font-size:12px}
+ .meanActions .btn,.meanCtrls .segment button{font-size:15px;padding:2px 7px;min-height:39px}
+}
