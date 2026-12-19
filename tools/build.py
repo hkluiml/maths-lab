@@ -110,7 +110,7 @@ def build():
         if not (SRC/'home'/(k+'.html')).exists():continue
         code='const apps='+js(apps)+';\n'
         if k=='index':
-            code+=read('art/panda.js')+read('art/boat.js')+'\nconst covers={};\n'+arts
+            code+=read('art/panda.js')+read('art/boat.js')+read('art/bus.js')+'\nconst covers={};\n'+arts
         else:
             code+='const units='+js(list(units.values()))+';\n'
         code+=read('home/'+k+'.js')

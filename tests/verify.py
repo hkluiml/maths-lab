@@ -96,6 +96,7 @@ class Test:
         self.eq(self.attr('#msg','data-tone'),'')
     def inspect(self,part):
         self.p.evaluate("document.fonts.ready")
+        self.p.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))")
         shape=self.p.evaluate("""()=>{
           const visible=e=>e.getClientRects().length&&!e.hidden&&getComputedStyle(e).visibility!=='hidden';
           const controls=[...document.querySelectorAll('.top button, .top a, #stage button, #stage input, #stage select, #rail button, #stage [role=slider]')].filter(visible);

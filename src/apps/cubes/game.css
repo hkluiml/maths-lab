@@ -1,0 +1,57 @@
+#stage{overflow:hidden}
+.workshop{position:absolute;inset:0;z-index:-1;display:grid;align-items:center;pointer-events:none}
+.workshop svg{width:100%;height:100%;object-fit:cover}
+.cubeStage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(342px,1fr);width:min(94%,1510px);margin:auto;align-items:center;gap:2vw}
+.blockView,.cubeData{display:flex;flex-direction:column;align-items:center;gap:17px}
+#solid{width:100%;height:calc(var(--available) - 106px);max-height:820px;min-height:300px;filter:drop-shadow(0 9px 1px #74472021)}
+#solid polygon:focus-visible{outline:none;stroke:#8b2688;stroke-width:.1}
+#solid polygon:hover{filter:brightness(1.065)}
+.cubeData{gap:clamp(13px,3.4dvh,33px)}
+.cubeNav .btn{min-width:100px}
+[data-act=turn][data-n="-90"] .ico{transform:scaleX(-1)}
+.layers{padding:7px 10px;border-radius:38px;background:#ffffff94;gap:10px}
+.layers .round{background:var(--ly);color:#303942;font-size:23px}
+.layers .round[aria-pressed=true]{outline:4px solid #335453;outline-offset:0}
+.layers .chip{font-size:19px}
+.cubeMath,.cubeGuess,.askCubes,.unitC{font-size:clamp(23px,2.28vw,37px)}
+.unitC{display:flex;align-items:center;gap:.46em}
+.unitC i{display:inline-block;width:1.65em;height:1.82em;clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%);background:conic-gradient(from 0deg at 50% 48%,#8ae5d6 0deg 62deg,#13877f 62deg 180deg,#24b5a8 180deg 299deg,#8ae5d6 299deg)}
+.cubeMath b{font-size:1.45em;color:#125b52}
+.cubeHint{font-size:clamp(16px,1.5vw,23px);text-align:center;color:#65422a}
+.cubeGuess .btn{font-size:22px}
+@media(max-width:920px){.cubeNav{gap:7px}.cubeNav .btn{min-width:0}.cubeStage{gap:9px;width:97%}.cubeData{gap:18px}}
+@media(max-width:820px) and (orientation:portrait){
+ .cubeStage{display:flex;flex-direction:column;gap:18px}
+ .blockView{width:100%;gap:12px}
+ #solid{height:min(65vw,calc(var(--available) - 425px));min-height:232px}
+ .challenge #solid{height:min(79vw,calc(var(--available) - 350px))}
+ .cubeData{gap:13px}
+ .unitC{position:absolute;top:5px;left:4vw;font-size:19px;background:#fffae0cc;padding:4px 9px;border-radius:14px}
+ .workshop svg>g{display:none}
+}
+@media(max-width:570px){
+ .cubeStage{gap:15px;padding:6px 0}
+ .cubeData{gap:12px;width:100%}
+ .layers{gap:8px;padding:4px 6px}
+ #solid{height:min(78vw,calc(var(--available) - 368px));min-height:194px}
+ .challenge #solid{height:min(88vw,calc(var(--available) - 300px))}
+ .unitC{font-size:14px;left:2%;top:3px}
+ .unitC i{width:1.48em;height:1.62em}
+ .cubeNav button.btn{font-size:18px}
+ .resultC .cubeMath{font-size:22px}
+ .cubeGuess input{width:3.5em}
+ .cubeHint{font-size:15px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .cubeStage{grid-template-columns:minmax(0,1fr) 313px}
+ .cubeData,.blockView{gap:7px}
+ #solid{height:calc(var(--available) - 58px);min-height:143px}
+ .cubeNav button.btn,.cubeStage .btn,.cubeStage .round,.segment button,.layers .chip{font-size:16px;min-height:39px;min-width:40px;padding:5px 10px}
+ .layers,.segment{padding:2px 5px}
+ .unitC,.cubeHint{font-size:15px}.cubeMath,.cubeGuess,.askCubes{font-size:19px}
+ .cubeMath b{font-size:24px}
+}
+
+.challenge .workshop svg>g{display:none}
+.cubeStage .cubeNav{position:relative;z-index:1}
+@media(max-width:1180px){.workshop svg>g{display:none}}
