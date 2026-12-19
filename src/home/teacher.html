@@ -1,0 +1,25 @@
+<header>
+ <div class="wrapbox row">
+  <a href="index.html" id="home" class="btn"></a>
+  <h1>教師專區</h1>
+  <button class="chip" id="sources"></button>
+ </div>
+</header>
+<main class="wrapbox">
+ <nav class="row wrap" aria-label="資料類別">
+  <button class="btn" data-mode="map" aria-pressed="true">課程對照</button>
+  <button class="btn" data-mode="tools" aria-pressed="false">教具手冊</button>
+  <button class="btn" data-mode="books" aria-pressed="false">教材目錄</button>
+ </nav>
+ <div id="bar">
+  <label for="q" id="finder"><input id="q" type="search" placeholder="找課題、課次或編號…" autocomplete="off" aria-label="搜尋課程"></label>
+  <select id="year" aria-label="年級"></select>
+  <select id="strand" aria-label="範疇"></select>
+  <select id="show" aria-label="教具配對"><option value="">全部配對</option><option value="new">有新教具</option><option value="old">原站已有</option><option value="gap">未配對</option></select>
+ </div>
+ <div id="summary"><span role="status" id="count"></span><a class="chip" href="data/coverage.csv" download id="csv"></a></div>
+ <p id="note"></p>
+ <div id="items"></div>
+ <p class="footnote">收藏及最近使用只儲存在本機瀏覽器。從電腦下載個別教具後，可用瀏覽器開啟單頁 HTML，離線操作。</p>
+</main>
+<footer class="credit">設計及開發：呂文樂</footer>

@@ -1,0 +1,25 @@
+<header class="map">
+ <div class="horizon"></div>
+ <div class="mapInner">
+  <div class="heroPic"></div>
+  <div class="intro">
+   <h1 aria-label="數學探索島"><span>數</span><span>學</span><span>探</span><span>索</span><span>島</span></h1>
+   <label id="find"><i></i><input type="search" placeholder="找教具、課題…" aria-label="搜尋教具或課題" autocomplete="off" maxlength="80"></label>
+  </div>
+  <nav class="skyNav" aria-label="我的教具">
+   <button id="stars" class="btn" aria-pressed="false"></button>
+   <button id="recent" class="btn" aria-pressed="false"></button>
+   <a href="teacher.html" class="btn" id="teachers"></a>
+  </nav>
+ </div>
+</header>
+<main class="shelf">
+ <div id="filters">
+  <div id="years" role="group" aria-label="年級"></div>
+  <div id="selects"><label><select id="strands" aria-label="數學範疇"></select></label><label><select id="topic" aria-label="課題"></select></label></div>
+ </div>
+ <div id="resultBar" hidden></div>
+ <div class="sr" id="resultCount" role="status"></div>
+ <div id="cards"></div>
+</main>
+<footer class="credit">設計及開發：呂文樂</footer>

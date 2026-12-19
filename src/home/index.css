@@ -1,0 +1,143 @@
+body{background:radial-gradient(#eddcbf77 1.1px,transparent 1.25px) 0 0/19px 19px,#fffaf0;min-height:100dvh;display:flex;flex-direction:column}
+.map{position:relative;isolation:isolate;background:linear-gradient(#90ddfa 0%,#bef3ff 55%,#e4fbfd 70%,#54d5d3 70%,#26b7c2 100%);overflow:hidden;height:clamp(235px,23.6vw,348px)}
+.map::before{content:"";position:absolute;top:70%;inset-inline:0;height:5px;background:#ffffff85}
+.map::after{content:"";position:absolute;inset:auto -3% -1px;height:5.4%;background:radial-gradient(ellipse at 50% 112%,#fffaf0 68%,transparent 70%) 0 0/74px 100% repeat-x}
+.mapInner{max-width:1470px;height:100%;margin:auto;position:relative}
+.heroPic{position:absolute;inset:auto 0 0;z-index:-1;pointer-events:none}
+.heroPic svg{width:100%}
+.sailing{animation:bob 4s ease-in-out infinite}
+.intro{position:absolute;left:14.5%;top:47%;transform:translateY(-50%);display:flex;align-items:center;flex-direction:column;gap:clamp(18px,2vw,35px)}
+h1{display:flex;gap:.048em;font-size:clamp(55px,6.25vw,96px);line-height:1.12;letter-spacing:-.045em;white-space:nowrap;filter:drop-shadow(0 5px 0 #15699c33)}
+h1 span{display:block;-webkit-text-stroke:.125em #fff;paint-order:stroke fill;text-shadow:0 .075em 0 #fff}
+h1 span:nth-child(1){transform:rotate(-8deg);color:#ff674d}
+h1 span:nth-child(2){transform:translateY(-5%) rotate(4deg);color:#147aaf}
+h1 span:nth-child(3){transform:rotate(-4deg);color:#f39817}
+h1 span:nth-child(4){transform:translateY(-5%) rotate(6deg);color:#168675}
+h1 span:nth-child(5){transform:rotate(-4deg);color:#7860cf}
+#find{border-radius:100px;display:flex;align-items:center;gap:10px;width:108%;background:#fff;height:clamp(52px,4.4vw,65px);padding:5px 20px;border:3px solid #fff;box-shadow:0 5px 0 #197da03d,0 8px 26px #23769b15}
+#find:focus-within{border-color:#157b96}
+#find i{color:#297188}
+#find input{border:0;background:none;padding:4px;min-width:0;flex:1;width:100%;font-size:clamp(18px,1.46vw,24px);outline:none;user-select:text}
+#find input::placeholder{color:#718797}
+.skyNav{display:flex;gap:12px;position:absolute;top:clamp(12px,1.6vw,27px);right:4%;align-items:center}
+.skyNav .btn{background:#ffffffea;--edge:#2678a537;border-radius:40px;font-size:clamp(16px,1.31vw,21px);padding:.58em 1em}
+.skyNav .btn[aria-pressed=true]{color:#184250;outline:3px solid #3483a8}
+#stars .ico{fill:#ffe478;color:#d87a17}#stars[aria-pressed=true] .ico{fill:#ffbf27}
+#recent .ico{color:#168475}
+#teachers .ico{color:#805bc4}
+.shelf{width:min(90%,1280px);margin:0 auto;flex:1;padding:clamp(20px,2.35vw,33px) 0 25px}
+#filters,#selects,#years,#resultBar{display:flex;align-items:center;gap:12px}
+#filters,#resultBar{justify-content:space-between}
+#years{gap:clamp(5px,1vw,15px)}
+#years button,#selects select{border-radius:18px;background:white;border:2px solid #e9e5d9;min-height:50px;font-size:clamp(18px,1.59vw,23px);box-shadow:0 3px #ded7c889;padding:0 clamp(14px,1.32vw,24px);white-space:nowrap}
+#years button{color:var(--yc);transition:transform .2s}
+#years button[aria-pressed=true]{background:var(--yc);color:white;border-color:var(--yc);box-shadow:0 4px 0 color-mix(in srgb,var(--yc),#193555 30%)}
+#years button:hover{transform:translateY(-2px)}
+#selects label{display:flex;align-items:center;position:relative;min-width:0}
+#selects .ico{position:absolute;right:13px;pointer-events:none}
+#selects select{appearance:none;border-radius:16px;padding:0 36px 0 16px;font-size:clamp(16px,1.35vw,21px);width:clamp(132px,12.2vw,182px);text-overflow:ellipsis}
+#resultBar{padding-top:12px;color:#526878;font-size:18px}
+#resultBar button{font-size:16px;background:none;color:#25697a}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.2vw,34px);margin-top:clamp(18px,1.95vw,30px)}
+.portalCard{min-width:0;position:relative;background:#fff;border-radius:29px;border:5px solid white;box-shadow:0 5px 0 #e8dcc6,0 13px 23px #826e4820;transition:transform .24s,box-shadow .24s}
+.portalCard:hover{transform:translateY(-4px);box-shadow:0 6px 0 #e8dcc6,0 17px 24px #826e4828}
+.openApp{display:block;border-radius:24px}
+.picture{position:relative;overflow:hidden;border-radius:23px 23px 17px 17px;background:#e5f7fa}
+.cover{width:100%;height:auto;display:block;transition:transform .36s}
+.openApp:hover .cover{transform:scale(1.035)}
+.gradeTag{position:absolute;left:11px;top:12px;display:inline-block;border-radius:22px;padding:5px 12px;font-size:clamp(14px,1.2vw,18px);background:#fffffff0;box-shadow:0 3px 6px #1f395215}
+.mark{position:absolute;right:12px;top:11px;min-height:44px;min-width:44px;color:#54778e;box-shadow:0 3px 0 #133f5a22,0 6px 12px #0b3b5421}
+.mark[aria-pressed=true]{background:#fff9d6}
+.mark[aria-pressed=true] .ico{animation:pop .25s}
+.nameBox{padding:15px 78px 15px 17px;min-height:90px}
+.nameBox h2{font-size:clamp(21px,1.87vw,30px);line-height:1.24;letter-spacing:.025em}
+.nameBox span{font-size:clamp(15px,1.22vw,19px);display:block;margin-top:6px;line-height:1.32;color:var(--muted)}
+.peek{position:absolute;right:8px;bottom:21px;background:#edf6f6;border-radius:15px;color:#196b6a;display:flex;align-items:center;gap:4px;padding:8px;min-height:44px;font-size:16px}
+.peek:hover{background:#d8efec}
+.empty{grid-column:1/-1;display:grid;justify-items:center;gap:19px;padding:20px 0 45px;text-align:center}
+.empty h2{font-size:22px}.empty svg{max-width:130px}
+.preview{max-width:min(735px,94vw)}
+.sample{width:100%;overflow:hidden;position:relative;aspect-ratio:16/9;border-radius:16px;background:#cef4fb;box-shadow:inset 0 0 0 2px white;pointer-events:none}
+.sample iframe{display:block;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;border:0}
+.previewMeta{font-size:15px;color:var(--muted);margin:14px 0 5px}
+.preview .go{margin-top:18px}
+footer.credit{margin-top:auto;position:sticky;bottom:0;align-self:flex-end;padding:5px 15px;background:#fffaf0e6;border-radius:14px 0 0;z-index:1}
+@media(max-width:1050px){
+ .shelf{width:94%}
+ #filters{gap:10px}#years{gap:6px}#selects{gap:8px}
+ #years button{padding:0 12px}
+ .skyNav{right:2.5%;gap:9px}.skyNav .btn{min-height:43px;min-width:44px;font-size:16px;padding:7px 11px}
+ .skyNav .ico{width:21px}
+ .heroPic{width:max(100%,1000px);left:47%;transform:translateX(-47%)}
+ #cards{gap:18px}.nameBox{padding:14px 56px 11px 10px}
+ .peek{bottom:22px;width:43px;justify-content:center}.peek span{display:none}
+ #selects select{width:127px;padding-left:11px}
+}
+@media(max-width:890px){
+ #filters{flex-direction:column;align-items:stretch;gap:13px}
+ #years{justify-content:space-between}
+ #years button,#selects label,#selects select{flex:1}
+ #years button{padding-inline:5px}
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .skyNav .btn{padding:6px 10px;min-height:42px}
+ .skyNav .ico{width:19px}
+ .intro{left:9%;top:52%}
+ .heroPic{left:48%;transform:translateX(-48%)}
+}
+@media(max-width:680px){
+ .map{height:232px;background:linear-gradient(#84dcfe,#c2f6ff 74%,#55d8d2 74%,#23abbc)}
+ .map::before{top:74%}
+ .heroPic{width:840px;left:75%;transform:translateX(-66%);bottom:-6px}
+ .skyNav{inset:10px 12px auto;justify-content:center;gap:8px}
+ .skyNav .btn{padding:7px 13px;min-height:42px;font-size:15px;gap:.25em}
+ .intro{left:6%;top:57%;gap:17px}
+ h1{font-size:8vw}
+ #find{width:102%;height:46px;padding:4px 11px;gap:4px}
+ #find .ico{width:20px}
+ #find input{font-size:16px;padding:0 1px}
+ #years button{font-size:16px;min-height:45px;border-radius:13px;padding:0}
+ #selects select{min-height:44px;border-radius:13px}
+ .shelf{padding-top:16px}
+ #cards{gap:16px 10px}
+ .portalCard{border-radius:19px;border-width:4px}
+ .openApp{border-radius:15px}.picture{border-radius:15px}
+ .nameBox h2{font-size:19px}.nameBox span{font-size:14px}
+ .gradeTag{font-size:12px;left:6px;top:6px;padding:4px 8px}
+ .mark{min-width:39px;min-height:39px;right:5px;top:5px}
+ .mark .ico{width:21px}
+ .peek{width:39px;bottom:10px;right:5px}
+ .nameBox{padding:10px 45px 10px 8px;min-height:70px}
+ .sample{aspect-ratio:10/8}
+}
+@media(max-width:525px){
+ .map{height:214px}
+ .skyNav{gap:7px;inset-inline:2px}
+ .skyNav .btn{font-size:14px;padding-inline:11px;min-height:41px}
+ .heroPic{width:727px;bottom:-3px;left:78%}
+ .intro{left:5%;top:60%}
+ h1{font-size:8.9vw}
+ #years{gap:4px}
+ #years button{font-size:clamp(14px,3.9vw,17px);min-width:0}
+ .shelf{width:93%}
+ #cards{grid-template-columns:1fr;gap:16px}
+ .openApp{display:flex;align-items:stretch}
+ .picture{width:41%;flex:none;min-height:124px}
+ .cover{width:100%;height:100%;position:absolute;object-fit:cover}
+ .cover{width:170%;max-width:none;left:-35%}
+ .nameBox{padding:14px 37px 42px 12px;min-height:122px}
+ .nameBox h2{font-size:clamp(17px,4.55vw,21px)}
+ .nameBox span{margin-top:5px}
+ .peek{bottom:1px;right:5px;width:auto;background:none;gap:6px;font-size:14px}
+ .peek span{display:block}.peek .ico{width:21px}
+ .mark{right:2px;top:2px;box-shadow:none;min-width:41px;min-height:41px}
+ .gradeTag{font-size:12px;inset:auto auto 5px 5px;line-height:1.2}
+ .sample{aspect-ratio:4/5}
+ .preview .go{gap:8px}
+}
+@media(max-width:369px){
+ .skyNav .btn{font-size:13px;padding-inline:8px}
+ .heroPic{width:620px;bottom:5px}
+ #find input{font-size:14px}
+ .nameBox{padding-left:8px}
+ .nameBox h2{font-size:16px}
+}

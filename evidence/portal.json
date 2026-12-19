@@ -1,0 +1,41 @@
+{
+  "date_utc": "2026-12-19T15:23:07+00:00",
+  "views": {
+    "desktop": {
+      "status": "PASS",
+      "actions": 0,
+      "assertions": 30,
+      "load_ms": 281,
+      "browser_errors": [],
+      "browser": "chromium 151.0.7922.34",
+      "screen": [
+        1280,
+        720
+      ]
+    },
+    "tablet": {
+      "status": "PASS",
+      "actions": 22,
+      "assertions": 30,
+      "load_ms": 556,
+      "browser_errors": [],
+      "browser": "webkit 26.5",
+      "screen": [
+        1024,
+        768
+      ]
+    },
+    "phone": {
+      "status": "PASS",
+      "actions": 22,
+      "assertions": 30,
+      "load_ms": 141,
+      "browser_errors": [],
+      "browser": "chromium 151.0.7922.34",
+      "screen": [
+        390,
+        844
+      ]
+    }
+  }
+}

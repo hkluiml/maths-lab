@@ -1,0 +1,69 @@
+body{min-height:100dvh;background:radial-gradient(#ddf2ec 1px,transparent 1.5px) 0 0/21px 21px,#f6fbf7;line-height:1.55;font-size:17px}
+.wrapbox{max-width:1120px;margin:auto;width:92%}
+header{background:#bcefe4;border-bottom:4px solid #a4dfd4}
+header .row{justify-content:space-between;padding:22px 0}
+header .chip{background:#e7fffc;color:#135e60}
+h1{font-size:30px;letter-spacing:.09em}
+nav{padding:25px 0}
+nav button{width:clamp(130px,16vw,200px)}
+#bar,#summary{display:flex;align-items:center;gap:10px}
+#bar select,#finder{border:2px solid #c0dcd6;border-radius:15px;min-height:48px}
+#bar select{padding:5px 14px}
+#finder{display:flex;align-items:center;flex:1;min-width:0;background:white;padding-left:12px}
+#finder .ico{color:#267d78}
+#q{border:0;outline:none;min-width:0;width:100%;background:none;padding:7px 10px}
+#finder:focus-within{outline:3px solid var(--accent)}
+#summary{justify-content:space-between;padding-top:14px}
+#summary .chip{font-size:16px;background:#d9f2eb;color:#19645e}
+#summary .ico{width:20px}
+#note,.footnote{font-size:15px;color:#52677b;margin:6px 0 16px}
+.footnote{margin:24px 0}
+details{background:white;margin-bottom:11px;border:2px solid #d8e9e4;border-radius:19px}
+summary{display:flex;align-items:center;gap:14px;padding:12px 17px;list-style:none;min-height:62px;line-height:1.36}
+summary::-webkit-details-marker{display:none}
+summary .ico{transition:transform .2s}
+details[open] summary .ico{transform:rotate(180deg)}
+details[open]{border-color:#98d7c5;box-shadow:0 5px 18px #2959450b}
+details[open] summary{background:#e9f9f4;border-radius:17px 17px 0 0}
+summary b{flex:1;font-size:19px}
+.code{font-size:16px;color:#086c66;min-width:62px;background:#e0f4ee;border-radius:11px;text-align:center;padding:6px 9px;line-height:1.24}
+.crumb,.state{color:#52677b;font-size:15px}.ok{color:#087465}.prior{color:#854a1a}
+.detail{padding:15px 24px 22px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;margin:10px 0 16px}
+dt{color:#10746c}
+dd{margin:0}
+.detail ol{padding-left:1.3em}
+.toolrow{display:flex;flex-wrap:wrap;gap:9px 12px;margin-top:15px}
+.toolrow a{font-size:17px}
+.ref,.detail .stub{font-size:15px;color:#52677b}
+.stub a,dialog a{color:#116a8c;text-decoration:underline;text-underline-offset:3px}
+dialog p{margin-top:10px}dialog a{display:inline-block;line-height:2;margin-right:7px}
+.no{text-align:center;margin-top:48px}
+footer.credit{position:fixed;bottom:0;right:0;background:#f8fffcdd;border-radius:12px 0 0}
+@media(max-width:845px){
+ body{font-size:16px}
+ #bar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#finder{grid-column:1/-1}
+ #bar select{min-width:0;padding-inline:6px}
+ summary{padding:12px;gap:9px}
+ summary b{font-size:17px}
+ .detail{padding:14px 18px}
+}
+@media(max-width:600px){
+ header .row{padding:15px 0;gap:4px}
+ header .btn,header .chip{font-size:15px;padding:6px 12px}
+ header .ico{width:18px}
+ h1{font-size:21px;letter-spacing:.01em}
+ nav.row{padding:18px 0}
+ nav .btn{font-size:16px;flex:1;width:auto;padding:6px}
+ summary{display:grid;grid-template-columns:auto 1fr auto;gap:5px 10px}
+ summary b{font-size:17px}
+ summary .ico{grid-column:3;grid-row:1/3}
+ summary .code{grid-row:1/3;font-size:14px;min-width:46px;padding:7px}
+ summary small{font-size:13px;grid-column:2}
+ .detail{padding:11px 14px}
+ dl{display:block}dd{margin-bottom:8px}
+ .state,.crumb{font-size:14px}
+ #bar select{font-size:14px}
+ #note,.footnote{font-size:14px}
+}
+@media(max-width:390px){header .btn span{display:none}header #home{width:44px}#summary .chip{font-size:14px;min-height:42px}nav .btn{font-size:15px}}
