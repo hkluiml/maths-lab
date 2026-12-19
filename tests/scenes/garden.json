@@ -1,0 +1,7 @@
+[
+  "$('#area').textContent==='?'",
+  "$('#area').textContent==='12'&&$('#length').textContent==='14'",
+  "$('#area').textContent==='12'&&$('#length').textContent==='16'&&!$('#saved').hidden",
+  "$('#area').textContent==='8'&&$('#length').textContent==='12'&&$('#saved').textContent.includes('9 m²')",
+  "$('#area').textContent==='11'&&$('#length').textContent==='14'"
+]

@@ -3,12 +3,12 @@ import contextlib, datetime, functools, http.server, io, json, os, subprocess, s
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from PIL import Image
-import flows, importlib
+import flows, importlib, classroom
 ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/'docs'
 EVIDENCE=ROOT/'evidence'
 TEMP=ROOT/'test-output'
-MATRIX={'desktop':('chromium',1280,720,False),'tablet':('webkit',1024,768,True),'phone':('chromium',390,844,True)}
+MATRIX={'desktop':('chromium',1280,720,False),'tablet':('webkit',1024,768,True),'ipad-touch':('chromium',1180,820,True)}
 class Server(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 @contextlib.contextmanager
@@ -53,7 +53,7 @@ class Test:
         u=self.loc(b).bounding_box()
         x,y=r['x']+r['width']*sx,r['y']+r['height']*sy
         x2,y2=u['x']+u['width']*tx,u['y']+u['height']*ty
-        if self.view=='phone':
+        if self.view=='ipad-touch':
             c=self.p.context.new_cdp_session(self.p)
             def touch(k,pts):c.send('Input.dispatchTouchEvent',{'type':k,'touchPoints':pts})
             touch('touchStart',[dict(x=x,y=y)])
@@ -144,13 +144,14 @@ class Test:
             self.click('#exitInset' if self.count('#exitInset') else '#full')
             self.p.wait_for_function("!document.fullscreenElement&&!document.body.classList.contains('inset')")
         self.click('#reset')
+        nscenes=classroom.teaching(self,base) if self.meta.get('scenes') else 0
         fn=name.replace('-','_')
         if hasattr(flows,fn):getattr(flows,fn)(self)
         else:importlib.import_module('actions.'+fn).exercise(self)
         self.click('#explore')
         self.eq(self.attr('#explore','aria-pressed'),'true')
         self.eq(self.errors+self.console,[])
-        return {'status':'PASS','assertions':self.assertions,'touch_actions':self.touches,'layout':self.layout,'navigation_ms':metrics['load'],'bytes':metrics['bytes'],'errors':self.errors+self.console}
+        return {'status':'PASS','scenes':nscenes,'assertions':self.assertions,'touch_actions':self.touches,'layout':self.layout,'navigation_ms':metrics['load'],'bytes':metrics['bytes'],'errors':self.errors+self.console}
 def main():
     TEMP.mkdir(exist_ok=True)
     apps=json.loads((DOCS/'data/tools.json').read_text())
@@ -182,11 +183,12 @@ def main():
                 results[id]['views'][view]=entry
                 p.close()
             browser.close()
-    (TEMP/'last-run.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
-    if failed:sys.exit(1)
+    (TEMP/('last-run-'+subset[0]+'.json')).write_text(json.dumps(results,ensure_ascii=False,indent=2))
     if not os.getenv('ONLY'):
         for k,v in results.items():
+            if any(row.get('status')!='PASS' for row in v['views'].values()):continue
             v['date_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
             (EVIDENCE/(k+'.json')).write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+    if failed:sys.exit(1)
 if __name__=='__main__':
     main()

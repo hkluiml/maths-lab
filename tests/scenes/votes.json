@@ -1,0 +1,8 @@
+[
+  "$$('.pictV').length===24&&$$('.rowV')[0].querySelectorAll('.pictV').length===10",
+  "$$('.pictV').length===24&&$('[data-act=direction]').textContent==='橫放'",
+  "$$('.tallyMark').length===24",
+  "$('#keyV').textContent==='每格代表 1 票'",
+  "$('#keyV').textContent==='每格代表 2 票'",
+  "$('#keyV').textContent==='每格代表 5 票'"
+]

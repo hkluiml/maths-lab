@@ -1,0 +1,48 @@
+
+.lab:before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#fff8 0 3px,transparent 4px);background-size:37px 37px;z-index:-1;pointer-events:none}
+.pegSpace{display:grid;grid-template-columns:1.6fr minmax(397px,1fr);align-items:center;margin:auto;gap:2.5vw;width:min(96%,1520px);padding:7px 0}
+#pins{width:100%;height:calc(var(--available) - 37px);min-height:295px;max-height:803px;touch-action:none}
+.knot:focus-visible{outline:none}
+.knot:focus-visible circle:last-of-type{stroke:#211fa0;stroke-width:5px}
+.pegDesk{display:flex;flex-direction:column;align-items:center;gap:clamp(17px,3.5dvh,34px);padding:clamp(24px,3.5dvh,41px) 21px;border-radius:34px}
+.choicesQ{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:11px}
+.choicesQ .chip{padding:10px 8px;border-radius:18px;min-height:52px;color:#504287;background:#ece6ff;font-size:clamp(19px,1.75vw,27px)}
+.choicesQ button[aria-pressed=true]{background:#5e4fa9;color:white;box-shadow:0 4px #3c3370}
+.choicesQ.pairsQ{grid-template-columns:repeat(3,1fr)}
+.signQ .chip{border:2px solid currentColor;padding:6px 14px;background:#fff;color:#244563;font-size:clamp(18px,1.6vw,25px)}
+.signQ .chip:nth-child(2){color:#9d2154}
+.signQ .chip:nth-child(3){color:#256038}
+.signQ .chip[aria-pressed=true]{color:white;background:#135084}
+.signQ .chip:nth-child(2)[aria-pressed=true]{background:#922859}
+.signQ .chip:nth-child(3)[aria-pressed=true]{background:#257047}
+#pinNames{display:flex;min-height:3.15em;flex-wrap:wrap;line-height:1.4;font-size:clamp(19px,1.62vw,26px);align-items:center;justify-content:center;gap:6px 12px;color:#483a7c}
+#pinNames span{background:#faf0b5;border-radius:10px;padding:0 8px}
+.tipQ{font-size:clamp(18px,1.5vw,23px);text-align:center}
+#stage #questQ{font-size:clamp(22px,2.1vw,34px)}
+@media(max-width:970px){
+ .pegSpace{width:98%;gap:10px;grid-template-columns:1.3fr minmax(341px,1fr)}
+ .pegDesk{padding:20px 14px}
+ .signQ,.choicesQ{gap:7px}
+ .choicesQ .chip{min-height:46px;font-size:18px}
+}
+@media(max-width:805px) and (orientation:portrait){
+ .pegSpace{display:flex;flex-direction:column;width:97%;padding:2px 0}
+ #pins{height:min(78vw,calc(var(--available) - 328px));min-height:232px}
+ .pegDesk{width:min(100%,540px);padding:12px 15px 15px;border-radius:24px;gap:12px}
+ .choicesQ{grid-template-columns:repeat(3,1fr)}
+ .choicesQ .chip{padding:5px 0;min-height:44px;font-size:16px}
+ .choicesQ .chip:is([data-act=modelQ][data-n="2"],[data-act=pickQ][data-n="2"]){font-size:15.5px}
+ .signQ .chip,.pegDesk .btn{font-size:17px;min-height:44px}
+ #pinNames{min-height:2.83em;font-size:17px;gap:4px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .pegSpace{grid-template-columns:1fr 369px;padding:1px 0}
+ #pins{height:var(--available);min-height:223px}
+ .pegDesk{gap:8px;padding:9px}
+ .choicesQ{grid-template-columns:repeat(3,1fr);gap:6px}
+ .choicesQ .chip,.pegDesk .btn,.signQ button.chip{min-height:37px;padding:3px 4px;font-size:16px}
+ #pinNames{min-height:2.21em;font-size:15px;gap:2px 4px}
+ #stage #questQ{font-size:20px}
+}
+#pinDrawing{pointer-events:none}
+#pinDrawing .knot.drag{pointer-events:all}

@@ -1,0 +1,108 @@
+{
+  "math": {
+    "count": 36544,
+    "cases": 9656
+  },
+  "views": {
+    "desktop": {
+      "status": "PASS",
+      "scenes": 6,
+      "assertions": 129,
+      "touch_actions": 0,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "navigation_ms": 137,
+      "bytes": 377119,
+      "errors": [],
+      "browser": "chromium 151.0.7922.34",
+      "screen": [
+        1280,
+        720
+      ],
+      "touch": false
+    },
+    "tablet": {
+      "status": "PASS",
+      "scenes": 6,
+      "assertions": 110,
+      "touch_actions": 76,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "navigation_ms": 338,
+      "bytes": 377119,
+      "errors": [],
+      "browser": "webkit 26.5",
+      "screen": [
+        1024,
+        768
+      ],
+      "touch": true
+    },
+    "ipad-touch": {
+      "status": "PASS",
+      "scenes": 6,
+      "assertions": 110,
+      "touch_actions": 83,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1180,
+          "height": 820,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1180,
+          "height": 820,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "navigation_ms": 163,
+      "bytes": 377119,
+      "errors": [],
+      "browser": "chromium 151.0.7922.34",
+      "screen": [
+        1180,
+        820
+      ],
+      "touch": true
+    }
+  },
+  "date_utc": "2026-12-19T22:50:54+00:00"
+}

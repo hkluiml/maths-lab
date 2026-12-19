@@ -1,0 +1,7 @@
+[
+  "$('#relation b').textContent==='?'&&$('.band0 .readN span span:last-child').textContent==='3'",
+  "$('#relation b').textContent==='>'",
+  "$('#relation b').textContent==='?'&&$('.band1 .readN span span:first-child').textContent==='2'",
+  "$$('.band0 .fine i').length===4&&$('#relation b').textContent==='='",
+  "$$('.band0 .fine i').length===12&&$('#relation b').textContent==='<'"
+]

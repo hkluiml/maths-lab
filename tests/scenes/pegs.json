@@ -1,0 +1,7 @@
+[
+  "$$('.parallelQ').length===2",
+  "$$('.parallelQ').length===6",
+  "$$('.equalQ').length===4&&!$('.rightQ')",
+  "$$('.rightQ').length===4&&$$('.equalQ').length===4",
+  "$$('#pinNames span').length===5"
+]

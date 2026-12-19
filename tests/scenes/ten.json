@@ -1,0 +1,7 @@
+[
+  "$$('.crate.left .vacant').length===2",
+  "$$('.crate.left .apple').length===1",
+  "$$('.crate.left .apple').length===2&&$$('.crate.right .apple').length===3",
+  "$('.sumSlot').textContent==='13'",
+  "$$('.staticApple').length===9&&$('.sumSlot').textContent==='?'"
+]

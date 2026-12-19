@@ -1,0 +1,7 @@
+[
+  "$$('.decTrack').length===1&&$('#dec1').textContent==='0.47'",
+  "$('#decTools').textContent.includes('0.01')",
+  "$('#dec0').textContent==='0.5000'&&$('#dec1').textContent==='0.4700'",
+  "$('#decTools').textContent.includes('0.0001')&&$('#dec1').textContent==='0.4999'",
+  "$('#decSign').textContent==='='&&$('#dec0').textContent==='0.5000'"
+]

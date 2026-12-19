@@ -1,0 +1,8 @@
+[
+  "$('#readM').textContent==='？'&&$('#totalM').textContent==='20'",
+  "$('.topLabel').textContent==='8'&&$('#totalM').textContent==='20'",
+  "$$('.topLabel').every(e=>e.textContent==='5')",
+  "$$('.topLabel').some(e=>e.textContent==='0')",
+  "$('#readM').textContent==='5'&&$$('.topLabel').some(e=>e.textContent==='0')",
+  "$$('.topLabel').every(e=>e.textContent==='5.5')"
+]

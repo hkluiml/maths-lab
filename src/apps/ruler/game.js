@@ -68,7 +68,7 @@ function moveStart(n){
  goBug(0);showLength=false;
  $('[data-act=leftR]').disabled=rStart===rCut;$('[data-act=rightR]').disabled=rStart+rLength===12;
  if(!state.challenge){
-  $('[data-act=zero]').disabled=rStart===0;
+  $('[data-act=zero]').disabled=rStart===rCut;
   $('#answerLen').textContent='?';
  }else clearResult()
 }
@@ -107,14 +107,14 @@ run({
   ${btn('jump','跳一格','btn yellow')}${btn('allJumps','數一數','btn primary')}
   ${btn('rightR',icon('forward'),'round','','向右移一格',rStart+rLength===12?'disabled':'')}</div>
   <div id="jumpCount" aria-live="polite" class="sr"></div>
-  ${c?`<div class="row rGuess">${rulerProblem.answers.map(n=>btn('selectLen',`${n} cm`,'btn',n)).join('')}</div>`:`<div class="row firstTick">${btn('zero','移到 0','btn','','',!rStart?'disabled':'')}${btn('length',`<b id="answerLen">${showLength?rLength:'?'}</b> cm ${icon('eye')}`,'btn')}</div>`}</div>`;
+  ${c?`<div class="row rGuess">${rulerProblem.answers.map(n=>btn('selectLen',`${n} cm`,'btn',n)).join('')}</div>`:`<div class="row firstTick">${btn('zero','移到 '+rCut,'btn','','',rStart===rCut?'disabled':'')}${btn('length',`<b id="answerLen">${showLength?rLength:'?'}</b> cm ${icon('eye')}`,'btn')}</div>`}</div>`;
   goBug(measured)
  },
  prompt:()=>rCut?'斷尺也可以量。':'留意起點在哪裏。',
  action(k,n){
   if(state.solved)return;
   if(k==='leftR'||k==='rightR')moveStart(rStart+(k==='leftR'?-1:1));
-  if(k==='zero')moveStart(0);
+  if(k==='zero')moveStart(rCut);
   if(k==='object'||k==='longer'){
    stopAnimation();
    if(k==='object')pattern=n;

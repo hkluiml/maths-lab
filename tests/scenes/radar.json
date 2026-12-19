@@ -1,0 +1,8 @@
+[
+  "$('#matchA').textContent.includes('頂點')",
+  "$('#matchA').classList.contains('ready')&&$('#valueA').textContent==='？'",
+  "$('#valueA').textContent==='65°'",
+  "$('#valueA').textContent==='65°'&&$('#dialA').getAttribute('transform').includes('-45')",
+  "$('#valueA').textContent==='？'&&$('#zoneA').getAttribute('d').includes(' 1 0 ')",
+  "$('#valueA').textContent==='295°'"
+]

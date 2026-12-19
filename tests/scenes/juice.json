@@ -1,0 +1,8 @@
+[
+  "$('#amount0').textContent==='？'&&$('#amount1').textContent==='？'",
+  "$('#amount0').textContent==='600 mL'&&$('#amount1').textContent==='600 mL'",
+  "$('#drink0').getAttribute('width')==='205'&&$('#amount0').textContent==='600 mL'",
+  "$('#amount0').textContent==='0 mL'&&$('#amount1').textContent==='1000 mL'",
+  "$('#amount1').textContent==='1030 mL'",
+  "$('#amount1').textContent==='1 L 30 mL'"
+]

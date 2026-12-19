@@ -1,0 +1,8 @@
+[
+  "$('#timeValue').textContent==='3:00'",
+  "$('#timeValue').textContent==='3:30'&&$('#hoursHand').getAttribute('transform')==='rotate(105)'",
+  "$('#timeValue').textContent==='8:50'&&$('#dayRange').min==='530'",
+  "$('#timeValue').textContent==='9:00'&&$('#passage').textContent.includes('10 分鐘')",
+  "$('#timeValue').textContent==='9:05'&&$('#elapsed').getAttribute('stroke-dasharray')==='15 61'",
+  "$('#timeValue').textContent==='24:00'"
+]

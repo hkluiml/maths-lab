@@ -6,7 +6,8 @@
   "views": {
     "desktop": {
       "status": "PASS",
-      "assertions": 62,
+      "scenes": 5,
+      "assertions": 123,
       "touch_actions": 0,
       "layout": [
         {
@@ -26,8 +27,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 231,
-      "bytes": 360617,
+      "navigation_ms": 151,
+      "bytes": 373983,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -38,8 +39,9 @@
     },
     "tablet": {
       "status": "PASS",
-      "assertions": 60,
-      "touch_actions": 39,
+      "scenes": 5,
+      "assertions": 105,
+      "touch_actions": 63,
       "layout": [
         {
           "mode": "explore",
@@ -58,8 +60,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 358,
-      "bytes": 360617,
+      "navigation_ms": 485,
+      "bytes": 373983,
       "errors": [],
       "browser": "webkit 26.5",
       "screen": [
@@ -68,38 +70,39 @@
       ],
       "touch": true
     },
-    "phone": {
+    "ipad-touch": {
       "status": "PASS",
-      "assertions": 60,
-      "touch_actions": 39,
+      "scenes": 5,
+      "assertions": 105,
+      "touch_actions": 67,
       "layout": [
         {
           "mode": "explore",
-          "width": 390,
-          "height": 844,
+          "width": 1180,
+          "height": 820,
           "outside": [],
           "overlap": [],
           "clips": []
         },
         {
           "mode": "challenge",
-          "width": 390,
-          "height": 844,
+          "width": 1180,
+          "height": 820,
           "outside": [],
           "overlap": [],
           "clips": []
         }
       ],
-      "navigation_ms": 136,
-      "bytes": 360617,
+      "navigation_ms": 106,
+      "bytes": 373983,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
-        390,
-        844
+        1180,
+        820
       ],
       "touch": true
     }
   },
-  "date_utc": "2026-12-19T18:50:17+00:00"
+  "date_utc": "2026-12-19T22:55:27+00:00"
 }

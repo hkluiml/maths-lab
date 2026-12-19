@@ -61,7 +61,7 @@ function feedback(good,text){
  state.solved=!!good;
  if(good){
   lab.classList.add('solved');updateNext();
-  if(!reduce()){
+  if(state.audio&&!reduce()){
    const el=$('#celebrate');
    el.innerHTML=repeat(15,i=>`<span style="--dx:${(i-7)*5}vw;--dy:${-(14+Math.random()*32)}vh; color:${['#ff8f51','#ffca35','#57cda8','#ff779a','#6c8aff'][i%5]}">★</span>`);
    setTimeout(()=>el.replaceChildren(),1050);
@@ -86,6 +86,7 @@ function updateLevel(){
  $('#level').hidden=!info.levels?.length;
 }
 function startRound(next=true){
+ endInk(true);
  cancelDrag();stopAnimation();state.round++;state.solved=false;
  $('#tip').hidden=true;
  lab.classList.toggle('challenge',state.challenge);lab.classList.remove('solved');
@@ -104,9 +105,9 @@ function drawAgain(){
  game.draw();
  if(key)$$('[data-act]',stage).find(b=>b.dataset.act===key[0]&&b.dataset.n===key[1])?.focus({preventScroll:true});
 }
-function setMode(on){if(state.challenge===on)return;state.challenge=on;startRound()}
+function setMode(on){if(state.challenge===on&&sceneNumber<0)return;sceneNumber=-1;state.challenge=on;startRound()}
 function chooseLevel(i){
- state.level=i;state.challenge=true;closeModal();startRound()
+ sceneNumber=-1;state.level=i;state.challenge=true;closeModal();startRound()
 }
 function levels(){
  return info.levels?.length?`<h3>挑戰難度</h3><div class="choices">${info.levels.map((l,i)=>btn('chooseLevel',l,'chip',i,'',`aria-pressed="${state.challenge&&state.level===i}"`)).join('')}</div>`:''
@@ -115,9 +116,11 @@ function teacher(){
  modal(`<h2>${info.title}</h2>
  <div class="muted">${info.units.join(' · ')}　${info.status}</div>
  <div class="box">${hintText(info.objective)}</div>
+ <div class="choices">${btn('openScenes',imageLabel('play','逐步示範'),'btn primary')}</div>
  <h3>課堂示範</h3><ol>${info.steps.map(t=>`<li>${hintText(t)}</li>`).join('')}</ol>
  <h3>留意</h3><p>${hintText(info.trap)}</p>
  ${game.controls?.()||''}${levels()}
+ <h3>投影操作</h3><p>按「示範」選擇例子，用左右箭嘴或簡報遙控器換步驟。按畫筆圈出重點，或選眼睛圖示拖出遮蓋範圍。完成標記後，點一下遮蓋就能揭開。重設或換步驟會清除標記。</p>
  <h3>課堂設定</h3><div class="choices">
  ${btn('sound',imageLabel(state.audio?'audio':'mute',state.audio?'音效開':'音效關'),'chip','','',`aria-pressed="${state.audio}"`)}
  ${btn('switch',state.challenge?'回到探索':'進入挑戰','chip')}
@@ -185,20 +188,23 @@ function run(options){
  $('#explore').onclick=()=>setMode(false);$('#challenge').onclick=()=>setMode(true);
  $('#full').onclick=full;setFullIcon();
  document.addEventListener('fullscreenchange',setFullIcon);document.addEventListener('webkitfullscreenchange',setFullIcon);
- guide.onclick=teacher;$('#reset').onclick=()=>startRound(false);
+ guide.onclick=teacher;$('#reset').onclick=()=>{sceneNumber=-1;startRound(false)};
  $('#answer').onclick=solution;$('#next').onclick=()=>startRound();
  $('#level').onclick=()=>modal(`<h2>選擇難度</h2>${levels()}`);
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const k=b.dataset.act,n=Number(b.dataset.n);
   switch(k){
+   case 'openScenes':sceneMenu();break;
+   case 'toScene':goScene(n);break;
+   case 'replay':goScene(sceneNumber);break;
    case 'chooseLevel':chooseLevel(n);break;
    case 'switch':closeModal();setMode(!state.challenge);break;
    case 'sound':state.audio=!state.audio;b.innerHTML=imageLabel(state.audio?'audio':'mute',state.audio?'音效開':'音效關');b.setAttribute('aria-pressed',String(state.audio));beep(true);break;
    case 'hideAnswer':closeModal();break;
    case 'copy':{
     const a=location.protocol==='file:'?`https://hkluiml.github.io/maths-lab/apps/${info.id}/`:location.href.split('#')[0];
-    const url=a+(state.challenge?'#play':'');
+    const url=a+(state.challenge?'#play':lessonKey(sceneNumber));
     const fail=()=>{b.parentElement.innerHTML=`<input type="text" readonly aria-label="教具連結" style="width:100%" value="${escapeHTML(url)}">`;$('#modalContent input[readonly]').select()};
     if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(()=>b.textContent='已複製',fail);else fail();
     break;
@@ -214,6 +220,8 @@ function run(options){
  });
  if(!window.frameElement)cache.use(info.id);
  if(location.hash==='#challenge')history.replaceState(null,'','#play');
- game.init?.();
- startRound()
+ initClassroom();game.init?.();
+ const requested=/^#demo-(\d+)$/.exec(location.hash);
+ if(requested&&Number(requested[1])>=1&&Number(requested[1])<=info.scenes.length)goScene(Number(requested[1])-1);
+ else startRound()
 }

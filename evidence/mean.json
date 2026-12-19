@@ -1,12 +1,13 @@
 {
   "math": {
-    "count": 16789,
+    "count": 16810,
     "cases": 1380
   },
   "views": {
     "desktop": {
       "status": "PASS",
-      "assertions": 58,
+      "scenes": 6,
+      "assertions": 123,
       "touch_actions": 0,
       "layout": [
         {
@@ -26,8 +27,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 282,
-      "bytes": 363066,
+      "navigation_ms": 91,
+      "bytes": 376635,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -38,8 +39,9 @@
     },
     "tablet": {
       "status": "PASS",
-      "assertions": 56,
-      "touch_actions": 46,
+      "scenes": 6,
+      "assertions": 103,
+      "touch_actions": 69,
       "layout": [
         {
           "mode": "explore",
@@ -58,8 +60,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 314,
-      "bytes": 363066,
+      "navigation_ms": 316,
+      "bytes": 376635,
       "errors": [],
       "browser": "webkit 26.5",
       "screen": [
@@ -68,38 +70,39 @@
       ],
       "touch": true
     },
-    "phone": {
+    "ipad-touch": {
       "status": "PASS",
-      "assertions": 53,
-      "touch_actions": 41,
+      "scenes": 6,
+      "assertions": 104,
+      "touch_actions": 76,
       "layout": [
         {
           "mode": "explore",
-          "width": 390,
-          "height": 844,
+          "width": 1180,
+          "height": 820,
           "outside": [],
           "overlap": [],
           "clips": []
         },
         {
           "mode": "challenge",
-          "width": 390,
-          "height": 844,
+          "width": 1180,
+          "height": 820,
           "outside": [],
           "overlap": [],
           "clips": []
         }
       ],
-      "navigation_ms": 154,
-      "bytes": 363066,
+      "navigation_ms": 76,
+      "bytes": 376635,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
-        390,
-        844
+        1180,
+        820
       ],
       "touch": true
     }
   },
-  "date_utc": "2026-12-19T19:06:24+00:00"
+  "date_utc": "2026-12-19T22:55:27+00:00"
 }

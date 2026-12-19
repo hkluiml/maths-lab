@@ -1,0 +1,7 @@
+[
+  "$('#when').textContent==='0'&&$('#progressClip').getAttribute('width')==='73'",
+  "$('#when').textContent==='4'&&$('#distance').textContent==='20'",
+  "$('#phase').textContent==='停站'&&$('#rate').textContent==='0'",
+  "$('#distance').textContent==='48'&&$('#rate').textContent==='2'",
+  "$('#distance').textContent==='56'&&$('#when').textContent==='20'"
+]

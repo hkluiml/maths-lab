@@ -1,0 +1,7 @@
+[
+  "$('#swing').value==='100'&&$('.rods output').textContent==='2'",
+  "$('#observeT').textContent.includes('一直線')",
+  "$('#observeT').textContent.includes('等腰')",
+  "$('#observeT').textContent.includes('等邊')&&$('#observeT').textContent.includes('等腰')",
+  "$('#observeT').textContent.includes('等腰直角')"
+]

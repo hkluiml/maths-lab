@@ -55,9 +55,9 @@ function loomChange(){
   $('#roller0').setAttribute('aria-valuenow',a);$('#roller1').setAttribute('aria-valuenow',b);
  }
  $('#boundA').setAttribute('d',`M${dx} 90V455`);$('#boundB').setAttribute('d',`M105 ${dy}H545`);
- if($('#lEq'))$('#lEq').innerHTML=threadEq(a,c,b,r);
- if($('#lOut'))$('#lOut').innerHTML=unveil?`${loomResult(countsL(a,c,b,r))}`:'？';
- if($('#lCount'))$('#lCount').textContent=unveil?`共 ${c*r} 格 · 重疊 ${filled} 格`:'重疊了多少？';
+ if($('#lEq'))$('#lEq').innerHTML=threadEq(a,c,hidePink?'?':b,r);
+ if($('#lOut'))$('#lOut').innerHTML=unveil&&!hidePink?`${loomResult(countsL(a,c,b,r))}`:'？';
+ if($('#lCount'))$('#lCount').textContent=hidePink?'先看直帶':unveil?`共 ${c*r} 格 · 重疊 ${filled} 格`:'重疊了多少？';
  if($('[data-act=lace]'))$('[data-act=lace]').textContent=hidePink?'放出橫帶':'藏起橫帶'
 }
 function loomDraw(){
@@ -120,7 +120,7 @@ run({
   if(k==='colsL'){colsL+=n;threadA=Math.min(threadA,colsL);drawAgain()}
   if(k==='rowsL'){rowsL+=n;threadB=Math.min(threadB,rowsL);drawAgain()}
   if(k==='lace'){hidePink=!hidePink;loomChange()}
-  if(k==='loomView'){unveil=!unveil;drawAgain()}
+  if(k==='loomView'){if(hidePink){hidePink=false;unveil=true}else unveil=!unveil;drawAgain()}
   if(k==='check')loomCheck()
  },
  solution(){

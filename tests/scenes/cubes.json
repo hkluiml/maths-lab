@@ -1,0 +1,8 @@
+[
+  "$('.cubeMath b').textContent==='?'",
+  "$('[data-act=separate]').textContent==='合起'",
+  "$('.cubeMath b').textContent==='12'",
+  "$('.cubeMath b').textContent==='9'",
+  "$('.cubeMath b').textContent==='6'",
+  "$('.cubeMath b').textContent==='27'&&$$('#solid text').length===12"
+]
