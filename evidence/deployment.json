@@ -1,93 +1,117 @@
 {
   "base": "https://hkluiml.github.io/maths-lab/",
-  "tree": "d1ca05ab2be006171c6170d85ee26248b0643e1e",
-  "verified_utc": "2026-12-19T15:25:13+00:00",
+  "tree": "36a897f13ce2adcd216dbff65008201db085b005",
+  "verified_utc": "2026-12-19T18:15:02+00:00",
   "method": "HTTPS via system CA, exact byte match, then Chromium navigation with fetched bodies",
-  "views": 3,
+  "views": 5,
   "errors": [],
   "paths": {
     "": {
-      "bytes": 362078,
-      "sha256": "9e5d4a3b068f2d3d1284e28088e20b73d957b42d11287dc1571318f7316c587a",
-      "ms": 221,
+      "bytes": 367323,
+      "sha256": "1e9c88e8ded8e060e8ac035391c6f49d2c1ddc2e89e00319d308791e70d696e3",
+      "ms": 395,
       "status": 200
     },
     "index.html": {
-      "bytes": 362078,
-      "sha256": "9e5d4a3b068f2d3d1284e28088e20b73d957b42d11287dc1571318f7316c587a",
-      "ms": 273,
-      "status": 200
-    },
-    "teacher.html": {
-      "bytes": 400002,
-      "sha256": "fe3e8b7f7c919fb9ed8c6a05af7786bff77a6be8c3906d3370a4919a9b682714",
-      "ms": 338,
-      "status": 200
-    },
-    "data/coverage.csv": {
-      "bytes": 42607,
-      "sha256": "933c654ce194816a01b421fcc80198362b4b2e88e04e5ee234b156b4e22be037",
-      "ms": 242,
-      "status": 200
-    },
-    "data/tools.csv": {
-      "bytes": 2009,
-      "sha256": "8d61185511136a725a76357060c6ab8c03b29a1fff5673c881b28a7c19d9399a",
-      "ms": 232,
-      "status": 200
-    },
-    "data/contents.csv": {
-      "bytes": 12374,
-      "sha256": "c19335451b7c8bc20bd13c0110eb76c7c18c495f7d3323ae47c3f0f1235cbda0",
-      "ms": 175,
-      "status": 200
-    },
-    "data/tools.json": {
-      "bytes": 3579,
-      "sha256": "05c88da66b2e362a72dc63c2d6a0c0f4a6f467e10c942f430963f7a21652e164",
-      "ms": 148,
-      "status": 200
-    },
-    "data/units.json": {
-      "bytes": 65998,
-      "sha256": "f9b00f0529b3252463ea4e110b8c222d9f807723f54edbcae2ae6d479ea56717",
-      "ms": 250,
-      "status": 200
-    },
-    "apps/ten/": {
-      "bytes": 362771,
-      "sha256": "dbfe7f268ef4ffc832393d882f851b617c7fedf499d472a7d65a6ed4678d17e6",
-      "ms": 383,
-      "status": 200
-    },
-    "apps/ten/index.html": {
-      "bytes": 362771,
-      "sha256": "dbfe7f268ef4ffc832393d882f851b617c7fedf499d472a7d65a6ed4678d17e6",
+      "bytes": 367323,
+      "sha256": "1e9c88e8ded8e060e8ac035391c6f49d2c1ddc2e89e00319d308791e70d696e3",
       "ms": 428,
       "status": 200
     },
+    "teacher.html": {
+      "bytes": 402534,
+      "sha256": "12e6232811b9e76ac32d0ac880651bbdc79465671d35f8df0c7d9b7170f8bd3d",
+      "ms": 454,
+      "status": 200
+    },
+    "data/coverage.csv": {
+      "bytes": 42634,
+      "sha256": "b5bbe161371780bd208b3d5bbe011120ef5d0bbdccbce8a7bfc5495eff1c1667",
+      "ms": 272,
+      "status": 200
+    },
+    "data/tools.csv": {
+      "bytes": 3657,
+      "sha256": "b6640ec27cb6fee700f4d2e1f521734edb94c002a6a92b6f7ad9c94bd60d5316",
+      "ms": 260,
+      "status": 200
+    },
+    "data/contents.csv": {
+      "bytes": 12491,
+      "sha256": "0ed4c471180fbf8347120e0fd1c87a955acef518356e818a7d472381ce9cd7d9",
+      "ms": 207,
+      "status": 200
+    },
+    "data/tools.json": {
+      "bytes": 6387,
+      "sha256": "e90b7c43b197155e26a3fa133a1f0b0553d6b6123bfacedd394227ef12023239",
+      "ms": 220,
+      "status": 200
+    },
+    "data/units.json": {
+      "bytes": 66027,
+      "sha256": "fc5f3ffb41b174bcc7fdab701faf40af4c72c49fe0dc8391be6ac63d2f12592a",
+      "ms": 236,
+      "status": 200
+    },
+    "apps/ten/": {
+      "bytes": 363035,
+      "sha256": "173c67a56fa3dc4e8382d62cc2fde595b3daca10144d62eefb603d50734e5f1c",
+      "ms": 195,
+      "status": 200
+    },
+    "apps/ten/index.html": {
+      "bytes": 363035,
+      "sha256": "173c67a56fa3dc4e8382d62cc2fde595b3daca10144d62eefb603d50734e5f1c",
+      "ms": 206,
+      "status": 200
+    },
     "apps/reef/": {
-      "bytes": 364680,
-      "sha256": "9e67cf0c0e24900de94fdb4ad24dd4c516d2aaffc328724ce101d2c9d520bda0",
-      "ms": 290,
+      "bytes": 364938,
+      "sha256": "579ed9a0944848d1f549f8e1b99d66252af377aedd3d28206134a23fa354a474",
+      "ms": 201,
       "status": 200
     },
     "apps/reef/index.html": {
-      "bytes": 364680,
-      "sha256": "9e67cf0c0e24900de94fdb4ad24dd4c516d2aaffc328724ce101d2c9d520bda0",
-      "ms": 293,
+      "bytes": 364938,
+      "sha256": "579ed9a0944848d1f549f8e1b99d66252af377aedd3d28206134a23fa354a474",
+      "ms": 346,
       "status": 200
     },
     "apps/garden/": {
-      "bytes": 364265,
-      "sha256": "72dfdc3b61fd2c2e7997fa013766fa785335567924abcb47cb491e1c353ab472",
-      "ms": 192,
+      "bytes": 364523,
+      "sha256": "5bb014339b139d64b763b7a069762305e2f83d1d9a22521499165006b0ab6464",
+      "ms": 273,
       "status": 200
     },
     "apps/garden/index.html": {
-      "bytes": 364265,
-      "sha256": "72dfdc3b61fd2c2e7997fa013766fa785335567924abcb47cb491e1c353ab472",
-      "ms": 193,
+      "bytes": 364523,
+      "sha256": "5bb014339b139d64b763b7a069762305e2f83d1d9a22521499165006b0ab6464",
+      "ms": 242,
+      "status": 200
+    },
+    "apps/balance/": {
+      "bytes": 363655,
+      "sha256": "519537276faba1cb6d76b9ee457edab89bba42f6935cc26a62989d15850a3b88",
+      "ms": 249,
+      "status": 200
+    },
+    "apps/balance/index.html": {
+      "bytes": 363655,
+      "sha256": "519537276faba1cb6d76b9ee457edab89bba42f6935cc26a62989d15850a3b88",
+      "ms": 252,
+      "status": 200
+    },
+    "apps/tide/": {
+      "bytes": 367985,
+      "sha256": "48941c9161fd4ec26b79ef659a7b059b62f194970de94191eb2df946f2d39f17",
+      "ms": 210,
+      "status": 200
+    },
+    "apps/tide/index.html": {
+      "bytes": 367985,
+      "sha256": "48941c9161fd4ec26b79ef659a7b059b62f194970de94191eb2df946f2d39f17",
+      "ms": 252,
       "status": 200
     }
   }
