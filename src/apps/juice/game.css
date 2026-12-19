@@ -1,0 +1,64 @@
+
+.lab::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.4;background:radial-gradient(ellipse at center,#fff 0 4px,transparent 5px);background-size:67px 56px}
+.juiceBar{display:flex;flex-direction:column;gap:clamp(12px,2dvh,29px);align-items:center;width:min(95%,1530px);margin:auto;padding:8px 0}
+.juiceLine{display:grid;grid-template-columns:1fr minmax(208px,.63fr) 1fr;align-items:center;max-width:100%;width:min(100%,calc(2.1 * var(--available)))}
+.cupColumn,.juiceAsk,.pourDesk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:0}
+.jar{width:100%;height:clamp(246px,calc(var(--available) - 246px),650px);touch-action:none}
+.juiceButtons{padding:7px 9px;background:#fffdf0;border:3px solid white;box-shadow:0 6px 0 #34777922;border-radius:29px}
+.juiceButtons output{min-width:6.1em;text-align:center;font-size:clamp(24px,2.16vw,34px);color:#12635c}
+.juiceButtons .round{background:#c5f4e9;box-shadow:none;color:#0a655d}
+.juiceAux .chip{background:#fff6d7;font-size:clamp(17px,1.45vw,23px);color:#7e4615;box-shadow:0 4px #c39b5c5e}
+.juiceStep{color:var(--accent);font-size:clamp(19px,1.75vw,26px)}
+.juiceStep .segment button{font-size:clamp(19px,1.7vw,28px);min-width:65px}
+.pourDesk{gap:20px}
+.juiceMascot{width:clamp(104px,11vw,172px)}
+.pourDesk .btn,.juiceAsk .btn{font-size:clamp(20px,1.8vw,27px)}
+.pourDesk .primary{min-width:82%}
+.challenge .juiceLine{grid-template-columns:1fr 1fr;gap:4.2vw;max-width:1250px}
+.challenge .jar{height:calc(var(--available) - 128px);max-height:610px;min-height:248px}
+.juiceAsk{padding:clamp(22px,3.3vw,50px);gap:clamp(16px,2.8dvh,36px)}
+.mlInput{font-size:clamp(26px,2.5vw,42px)}
+#orderMl{color:#9e4b10}
+@media(max-width:1020px){
+ .juiceBar{width:97%}
+ .juiceButtons output{font-size:21px;min-width:5.4em}
+ .juiceButtons,.juiceAux{gap:5px}
+ .juiceAux .chip{padding:7px 14px}
+ .juiceButtons{padding:5px}
+ .pourDesk .btn{font-size:18px}
+ .jar{height:auto;min-height:195px}
+ .challenge .jar{height:auto}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .juiceLine,.challenge .juiceLine{width:100%;grid-template-columns:1fr 1fr;gap:13px 5px}
+ .pourDesk{display:grid;grid-template-columns:auto auto;justify-items:center;grid-row:2;grid-column:1/-1;gap:9px}
+ .pourDesk .juiceMascot{width:63px}
+ .pourDesk .primary{width:100%;font-size:16px;grid-row:1}
+ .jar{height:auto;min-height:0}
+ .cupColumn{gap:9px}
+ .juiceButtons{display:grid;grid-template-columns:auto auto;gap:5px 21px;justify-items:center;width:96%;padding:4px;border-radius:21px}
+ .juiceButtons output{grid-row:1;grid-column:1/-1}
+ .juiceButtons .round{min-height:43px;min-width:43px}
+ .juiceAux .chip{font-size:15px;padding:4px 6px;min-width:44px;min-height:44px;border-radius:16px}
+ .juiceAux{gap:4px}
+ .juiceStep .segment button{min-width:51px;padding:5px 11px}
+ .challenge .juiceLine{display:flex;flex-direction:column;gap:9px}
+ .challenge .cupColumn{width:100%}
+ .challenge .jar{height:min(80vw,calc(var(--available) - 293px));min-height:205px}
+ .challenge .juiceButtons{display:flex;width:auto;padding:5px 9px;gap:11px}
+ .challenge .juiceAsk{padding:12px 24px 16px;gap:12px}
+ .juiceAsk .juiceMascot{display:none}
+ .juiceAsk .btn{min-height:45px;font-size:18px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .juiceBar{padding:4px;gap:7px}
+ .juiceLine{width:100%}
+ .jar,.challenge .jar{height:calc(var(--available) - 161px);min-height:128px}
+ .challenge .jar{height:calc(var(--available) - 64px)}
+ .juiceButtons,.juiceAsk{padding:3px 9px}
+ .cupColumn,.pourDesk,.juiceAsk{gap:6px}
+ .juiceMascot{display:none}
+ .juiceButtons .round,.juiceAux .chip,.juiceStep .segment button,.juiceAsk .btn{min-height:36px;min-width:39px;font-size:16px}
+ .juiceAsk{padding:10px}
+ .juiceStep .segment button{padding:4px 10px}
+}
