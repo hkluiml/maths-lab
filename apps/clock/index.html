@@ -377,6 +377,101 @@ body.inset .top{display:none}
  .credit{font-size:10px;padding-block:3px}
 }
 
+
+#controlBar,#lessonNav,#chalkPalette,#lessonNav button,#chalkPalette button{display:flex;align-items:center;justify-content:center}
+#controlBar{gap:10px}
+#lessonNav,#chalkPalette{gap:3px;border-radius:21px;background:#fffffff0;padding:4px;box-shadow:0 3px 8px #25436014}
+#lessonNav button,#chalkPalette button{min-width:42px;min-height:44px;border-radius:16px;color:var(--accent);font-size:clamp(16px,1.4vw,23px);gap:4px}
+#lessonNav button:hover:not(:disabled),#chalkPalette button:hover{background:var(--wash)}
+#lessonNav #chooseScene{padding:4px 8px;white-space:nowrap}
+#chooseScene small{font-size:.91em}
+#chooseScene span{max-width:8.5em;overflow:hidden;text-overflow:ellipsis}
+#lessonNav #goNext,#chalkPalette #inkDone,#ink[aria-pressed=true]{color:white;background:var(--accent)}
+#inkLayer{position:absolute;left:0;top:var(--bar);height:calc(100% - var(--bar) - 27px);width:100%;pointer-events:none;z-index:3;touch-action:none;overflow:hidden}
+#inkLayer.pencilOn{pointer-events:all;cursor:crosshair}
+#inkLayer .teacherMask{pointer-events:visiblePainted;cursor:pointer}
+#inkLayer.pencilOn .teacherMask{pointer-events:none}
+#chalkPalette [data-ink]{color:var(--ink);border:2px solid transparent}
+#chalkPalette button[aria-pressed=true]{border-color:var(--accent);background:var(--wash)}
+#chalkPalette i{width:22px;height:22px;border-radius:50%;display:block;pointer-events:none}
+#chalkPalette [data-ink=red] i{background:#d2153d}
+#chalkPalette [data-ink=blue] i{background:#1257d1}
+#chalkPalette [data-ink=yellow] i{background:#ffdb27;border:1px solid #daa91a;border-radius:5px;transform:rotate(-20deg)}
+#modalContent .sceneList{display:grid;gap:9px}
+.lessonRow{display:grid;grid-template-columns:40px 1fr 25px;align-items:center;gap:13px;text-align:left;background:#f2f6f9;border-radius:19px;padding:13px 12px}
+.lessonRow[aria-pressed=true],.lessonRow:hover{background:var(--wash)}
+.lessonRow>span{display:grid;place-items:center;height:40px;border-radius:14px;background:var(--accent);color:white;font-size:19px}
+.lessonRow b{font-size:20px}
+#modalContent .lessonRow p{font-size:16px;line-height:1.42;margin:2px 0 0;font-weight:700}
+.jumpRow{margin-top:15px}
+.sceneHelp{font-size:15px;color:var(--muted)}
+@media(max-width:1210px){
+ #chooseScene span{display:none}
+ .utilities{gap:8px}
+}
+@media(min-width:741px) and (max-width:1200px){
+ .top{padding-inline:12px;gap:8px}
+ .utilities,.name{gap:7px}
+ .utilities .round,.name .round{min-width:44px;min-height:44px}
+ #lessonNav button,#chalkPalette button{min-width:44px;min-height:44px}
+ .name h1{font-size:20px;white-space:normal}
+}
+@media(max-width:985px){
+ .modes button{padding-inline:10px;font-size:17px}
+ .modes button .ico{width:20px}
+ .top{padding-inline:10px;gap:6px}
+ .name,.utilities{gap:5px}
+ .name h1{font-size:18px;white-space:normal}
+ #lessonNav button,#chalkPalette button{min-width:40px}
+ #controlBar{gap:7px}
+}
+@media(max-width:840px){
+ .modes button{padding:5px 10px;gap:4px}
+ .utilities .round,.name .round{min-width:42px;min-height:42px}
+ .top{padding-inline:7px}
+ .name h1{font-size:17px}
+}
+@media(max-width:740px) and (min-height:551px), (max-width:740px) and (orientation:portrait){
+ #controlBar{grid-column:1/-1;grid-row:2;justify-self:center;gap:6px}
+ #controlBar .modes{grid-row:auto;grid-column:auto}
+ #controlBar.following .modes .ico{display:none}
+ #chalkPalette,#lessonNav{padding:3px;gap:1px}
+ #lessonNav button,#chalkPalette button{min-height:42px;min-width:40px}
+ #lessonNav #chooseScene{padding-inline:4px}
+ .top{gap:5px;padding:7px 9px 4px}
+ .name h1{font-size:clamp(15px,4.4vw,19px);max-width:9em}
+ .utilities{gap:4px}
+ .utilities .round,.name .round{min-width:41px;min-height:41px}
+}
+@media(max-width:380px){
+ #controlBar .modes .ico{display:none}
+ #controlBar .modes button{padding:4px 10px}
+ #chalkPalette button{min-width:38px}
+ .utilities .round,.name .round{min-width:40px;min-height:40px}
+ #modalContent .lessonRow{gap:7px;grid-template-columns:34px 1fr 23px;padding:10px}
+ #modalContent .lessonRow p{font-size:15px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #controlBar{grid-row:1;grid-column:2;gap:5px}
+ .top{padding:3px 6px}
+ .top .name h1{font-size:16px;white-space:normal}
+ .modes button{font-size:16px;padding:4px 9px}
+ #lessonNav button,#chalkPalette button{min-height:39px;min-width:37px}
+ .utilities .round,.name .round{min-width:39px;min-height:39px}
+ #chalkPalette{gap:1px}
+}
+
+
+@media(min-width:741px) and (max-width:985px) and (min-height:551px){
+ .name h1{font-size:18px}
+ .name .round,.utilities .round,#chalkPalette button,#lessonNav button,.modes button{min-height:44px;min-width:44px}
+ .top{grid-template-columns:minmax(153px,1fr) auto minmax(195px,1fr);padding:9px 10px;gap:6px}
+ .modes button{padding:5px 11px}
+ #controlBar.following .modes .ico{display:none}
+ .modes button .ico{width:21px}
+}
+
+
 #stage{overflow:hidden}
 .skyDay{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
 .skyDay svg{position:absolute;bottom:0;width:100%;height:auto}
@@ -455,8 +550,17 @@ body.inset .top{display:none}
 <body><div class="lab">
  <header class="top">
   <div class="name"><a class="round" id="home" href="../../index.html" aria-label="回到探索島" title="回到探索島"></a><h1></h1></div>
-  <div class="modes" role="group" aria-label="模式"><button id="explore"></button><button id="challenge"></button></div>
+  <div id="controlBar">
+   <div id="classModes" class="modes" role="group" aria-label="模式"><button id="explore"></button><button id="challenge"></button></div>
+   <div id="lessonNav" role="group" aria-label="逐步示範">
+    <button id="goBack" aria-label="上一步"></button>
+    <button id="chooseScene" aria-label="選擇示範步驟"></button>
+    <button id="goNext" aria-label="下一步"></button>
+   </div>
+   <div id="chalkPalette" role="group" aria-label="標記工具" hidden></div>
+  </div>
   <div class="utilities">
+   <button class="round" id="ink" title="畫筆及遮蓋" aria-label="畫筆及遮蓋" aria-pressed="false"></button>
    <button class="round" id="reset" aria-label="重設" title="重設"></button>
    <button class="round" id="full" aria-label="全螢幕" title="全螢幕"></button>
    <button class="round" id="teacher" aria-label="教師指引及設定" title="教師指引及設定"></button>
@@ -468,6 +572,7 @@ body.inset .top{display:none}
   <div id="msg" role="status" aria-live="polite" aria-atomic="true"></div>
   <div class="railBtns"><button class="round" id="answer" title="看解法" aria-label="看解法"></button><button class="btn primary" id="next"></button></div>
  </div>
+ <svg id="inkLayer" aria-label="投影標記"></svg>
  <footer class="credit">設計及開發：呂文樂</footer>
 </div>
 <div id="celebrate" aria-hidden="true"></div>
@@ -545,7 +650,7 @@ const sparkle=(x,y,r=12,c='#fff')=>group(x,y,r/12,`<path fill="${c}" d="M0-13Q2-
 const cloud=(x,y,z=1,c='#fff')=>group(x,y,z,`<path fill="${c}" d="M-62 8C-64-4-48-14-35-9-36-38 7-42 13-20Q40-30 47-7C70-8 73 12 62 13H-52Q-62 13-62 8"/>`);
 const face=(x,y,z=1,ink='#452d47')=>group(x,y,z,`<g fill="${ink}"><ellipse cx="-14" rx="3.1" ry="4.2"/><ellipse cx="14" rx="3.1" ry="4.2"/></g><g fill="#fb827d" opacity=".7"><ellipse cx="-20" cy="6" rx="5" ry="3"/><ellipse cx="20" cy="6" rx="5" ry="3"/></g><path d="M-4 3q4 6 8 0" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`);
 
-const info={"order":12,"title":"貓頭鷹時鐘屋","topic":"報時與時間間隔","units":["1M4","2M2","3M2","3M4"],"status":"已通過 AI 測試","objective":"連結時針和分針的位置，報讀整時、半時和時分，求 60 分鐘內的時距，並辨認 12 和 24 小時報時制。","activity":"拖動鐘針，看時針跟着分針走。記下起點，觀察跨過整時的弧線，切換日夜及報時制。","steps":["在小一示範 3 時至 3 時半，短針會否一直指着 3？先隱藏數字鐘再拖動長針。","小二從 8 時 50 分開始，按「記起點」，調快 15 分鐘，逐段看經過的刻度。小三可試從結束時間倒推。","換 24 小時制，辨認正午 12:00、一天開始 00:00 和一天結束 24:00。"],"trap":"時針在兩個數字之間時看它剛過了哪個數字。小一只讀整時和半時，小二以時、分及 60 分鐘內的時距為主。小三的 24 小時制練習只報時，不用來計算時距。","levels":["整時半時","時和分","相隔多久","24 小時制"],"theme":{"accent":"#724227","shadow":"#56321f","wash":"#ffeece","bg":"linear-gradient(#9ce4ff,#fff4c8)","credit":"#394a43"},"keywords":"鐘面 時間間隔 時針 分針 正午 午夜 時距 上午 下午 24小時制 報時 小時 半時 分鐘","id":"clock","years":[1,2,3],"strands":["度量"]};
+const info={"order":12,"title":"貓頭鷹時鐘屋","topic":"報時與時間間隔","units":["1M4","2M2","3M2","3M4"],"status":"已通過 AI 測試","objective":"連結時針和分針的位置，報讀整時、半時和時分，求 60 分鐘內的時距，並辨認 12 和 24 小時報時制。","activity":"拖動鐘針，看時針跟着分針走。記下起點，觀察跨過整時的弧線，切換日夜及報時制。","steps":["在小一示範 3 時至 3 時半，短針會否一直指着 3？先隱藏數字鐘再拖動長針。","小二從 8 時 50 分開始，按「記起點」，調快 15 分鐘，逐段看經過的刻度。小三可試從結束時間倒推。","換 24 小時制，辨認正午 12:00、一天開始 00:00 和一天結束 24:00。"],"trap":"時針在兩個數字之間時看它剛過了哪個數字。小一只讀整時和半時，小二以時、分及 60 分鐘內的時距為主。小三的 24 小時制練習只報時，不用來計算時距。","levels":["整時半時","時和分","相隔多久","24 小時制"],"theme":{"accent":"#724227","shadow":"#56321f","wash":"#ffeece","bg":"linear-gradient(#9ce4ff,#fff4c8)","credit":"#394a43"},"keywords":"鐘面 時間間隔 時針 分針 正午 午夜 時距 上午 下午 24小時制 報時 小時 半時 分鐘","id":"clock","scenes":[["整時與半時","3 時正的短針在哪裏？"],["長針轉半圈","半小時後，短針還有沒有對正 3？"],["跨整時起點","8 時 50 分開始，還有多少分鐘到 9 時？"],["走到 9 時","先走了 10 分鐘。要走滿 15 分鐘，還餘多少？"],["再過五分鐘","由 8 時 50 分至 9 時 5 分，長針走了多少小格？"],["一天的終點","24:00 和下一天的 00:00 指的是同一刻嗎？"]],"years":[1,2,3],"strands":["度量"]};
 
 const lab=$('.lab'),stage=$('#stage'),guide=$('#teacher');
 const fmt=(n,dp=3)=>String(+Number(n).toFixed(dp)).replace('-','−');
@@ -610,7 +715,7 @@ function feedback(good,text){
  state.solved=!!good;
  if(good){
   lab.classList.add('solved');updateNext();
-  if(!reduce()){
+  if(state.audio&&!reduce()){
    const el=$('#celebrate');
    el.innerHTML=repeat(15,i=>`<span style="--dx:${(i-7)*5}vw;--dy:${-(14+Math.random()*32)}vh; color:${['#ff8f51','#ffca35','#57cda8','#ff779a','#6c8aff'][i%5]}">★</span>`);
    setTimeout(()=>el.replaceChildren(),1050);
@@ -635,6 +740,7 @@ function updateLevel(){
  $('#level').hidden=!info.levels?.length;
 }
 function startRound(next=true){
+ endInk(true);
  cancelDrag();stopAnimation();state.round++;state.solved=false;
  $('#tip').hidden=true;
  lab.classList.toggle('challenge',state.challenge);lab.classList.remove('solved');
@@ -653,9 +759,9 @@ function drawAgain(){
  game.draw();
  if(key)$$('[data-act]',stage).find(b=>b.dataset.act===key[0]&&b.dataset.n===key[1])?.focus({preventScroll:true});
 }
-function setMode(on){if(state.challenge===on)return;state.challenge=on;startRound()}
+function setMode(on){if(state.challenge===on&&sceneNumber<0)return;sceneNumber=-1;state.challenge=on;startRound()}
 function chooseLevel(i){
- state.level=i;state.challenge=true;closeModal();startRound()
+ sceneNumber=-1;state.level=i;state.challenge=true;closeModal();startRound()
 }
 function levels(){
  return info.levels?.length?`<h3>挑戰難度</h3><div class="choices">${info.levels.map((l,i)=>btn('chooseLevel',l,'chip',i,'',`aria-pressed="${state.challenge&&state.level===i}"`)).join('')}</div>`:''
@@ -664,9 +770,11 @@ function teacher(){
  modal(`<h2>${info.title}</h2>
  <div class="muted">${info.units.join(' · ')}　${info.status}</div>
  <div class="box">${hintText(info.objective)}</div>
+ <div class="choices">${btn('openScenes',imageLabel('play','逐步示範'),'btn primary')}</div>
  <h3>課堂示範</h3><ol>${info.steps.map(t=>`<li>${hintText(t)}</li>`).join('')}</ol>
  <h3>留意</h3><p>${hintText(info.trap)}</p>
  ${game.controls?.()||''}${levels()}
+ <h3>投影操作</h3><p>按「示範」選擇例子，用左右箭嘴或簡報遙控器換步驟。按畫筆圈出重點，或選眼睛圖示拖出遮蓋範圍。完成標記後，點一下遮蓋就能揭開。重設或換步驟會清除標記。</p>
  <h3>課堂設定</h3><div class="choices">
  ${btn('sound',imageLabel(state.audio?'audio':'mute',state.audio?'音效開':'音效關'),'chip','','',`aria-pressed="${state.audio}"`)}
  ${btn('switch',state.challenge?'回到探索':'進入挑戰','chip')}
@@ -734,20 +842,23 @@ function run(options){
  $('#explore').onclick=()=>setMode(false);$('#challenge').onclick=()=>setMode(true);
  $('#full').onclick=full;setFullIcon();
  document.addEventListener('fullscreenchange',setFullIcon);document.addEventListener('webkitfullscreenchange',setFullIcon);
- guide.onclick=teacher;$('#reset').onclick=()=>startRound(false);
+ guide.onclick=teacher;$('#reset').onclick=()=>{sceneNumber=-1;startRound(false)};
  $('#answer').onclick=solution;$('#next').onclick=()=>startRound();
  $('#level').onclick=()=>modal(`<h2>選擇難度</h2>${levels()}`);
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const k=b.dataset.act,n=Number(b.dataset.n);
   switch(k){
+   case 'openScenes':sceneMenu();break;
+   case 'toScene':goScene(n);break;
+   case 'replay':goScene(sceneNumber);break;
    case 'chooseLevel':chooseLevel(n);break;
    case 'switch':closeModal();setMode(!state.challenge);break;
    case 'sound':state.audio=!state.audio;b.innerHTML=imageLabel(state.audio?'audio':'mute',state.audio?'音效開':'音效關');b.setAttribute('aria-pressed',String(state.audio));beep(true);break;
    case 'hideAnswer':closeModal();break;
    case 'copy':{
     const a=location.protocol==='file:'?`https://hkluiml.github.io/maths-lab/apps/${info.id}/`:location.href.split('#')[0];
-    const url=a+(state.challenge?'#play':'');
+    const url=a+(state.challenge?'#play':lessonKey(sceneNumber));
     const fail=()=>{b.parentElement.innerHTML=`<input type="text" readonly aria-label="教具連結" style="width:100%" value="${escapeHTML(url)}">`;$('#modalContent input[readonly]').select()};
     if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(()=>b.textContent='已複製',fail);else fail();
     break;
@@ -763,8 +874,148 @@ function run(options){
  });
  if(!window.frameElement)cache.use(info.id);
  if(location.hash==='#challenge')history.replaceState(null,'','#play');
- game.init?.();
- startRound()
+ initClassroom();game.init?.();
+ const requested=/^#demo-(\d+)$/.exec(location.hash);
+ if(requested&&Number(requested[1])>=1&&Number(requested[1])<=info.scenes.length)goScene(Number(requested[1])-1);
+ else startRound()
+}
+
+// UI for the teacher at the projector. Only the local demonstration state is shared.
+let sceneNumber=-1, penMode=false, inkHue='red', currentInk=null;
+const lessonKey=n=>n>=0?'#demo-'+(n+1):'';
+function showNavigator(){
+ $('#lessonNav').hidden=state.challenge||penMode||!info.scenes.length;
+ $('#classModes').hidden=penMode;
+ $('#controlBar').classList.toggle('following',sceneNumber>=0&&!state.challenge);
+ if(state.challenge||!info.scenes.length)return;
+ const data=info.scenes,n=sceneNumber;
+ $('#chooseScene').innerHTML=(n<0?'示範':'<small>'+(n+1)+'/'+data.length+'</small><span>'+escapeHTML(data[n][0])+'</span>')+icon('down',17);
+ $('#chooseScene').title=n<0?'選擇示範例子':data[n][1];
+ $('#goBack').hidden=n<0;
+ $('#goBack').disabled=n<0;
+ $('#goNext').disabled=n===data.length-1;
+ $('#goNext').title=n===data.length-1?'最後一步':'下一步 · '+data[n+1][0];
+ $('#goBack').title=n<=0?'自由示範':'上一步 · '+data[n-1][0];
+}
+function sceneMenu(){
+ const rows=info.scenes.map(([name,question],i)=>
+  '<button class="lessonRow" data-act="toScene" data-n="'+i+'" aria-pressed="'+(sceneNumber===i)+'"><span>'+(i+1)+'</span><div><b>'+escapeHTML(name)+'</b><p>'+escapeHTML(question)+'</p></div>'+icon('forward',20)+'</button>').join('');
+ modal('<h2>'+escapeHTML(info.topic)+'</h2><div class="sceneList">'+rows+'</div>'+
+  '<div class="row wrap jumpRow">'+btn('toScene','自由示範','chip',-1)+
+  btn('replay',imageLabel('reset','重播這一步'),'chip',0,'',sceneNumber<0?'disabled':'')+'</div>'+
+  '<p class="sceneHelp">用左右箭嘴或簡報遙控器逐步示範。可直接在圖上繼續操作。</p>','sceneModal');
+}
+function goScene(n){
+ if(n<-1||n>=info.scenes.length)return;
+ closeModal();
+ endInk(true);
+ sceneNumber=n;state.challenge=false;
+ startRound();
+ if(n!==-1)present(n);
+ showNavigator();
+}
+function openInk(){
+ penMode=true;
+ $('#ink').setAttribute('aria-pressed','true');
+ $('#chalkPalette').hidden=false;
+ $('#inkLayer').classList.add('pencilOn');
+ showNavigator();
+}
+function endInk(clear=false){
+ penMode=false;
+ $('#ink').setAttribute('aria-pressed','false');
+ $('#chalkPalette').hidden=true;
+ $('#inkLayer').classList.remove('pencilOn');
+ if(clear)$('#inkLayer').replaceChildren();
+ currentInk=null;
+ showNavigator()
+}
+function colourInk(c){
+ inkHue=c;
+ $$('[data-ink]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.ink===c)))
+}
+function initClassroom(){
+ const sheet=$('#inkLayer');
+ $('#goBack').innerHTML=icon('back',23);
+ $('#goNext').innerHTML=icon('forward',24);
+ $('#goBack').onclick=()=>goScene(sceneNumber-1);
+ $('#goNext').onclick=()=>goScene(sceneNumber+1);
+ $('#chooseScene').onclick=sceneMenu;
+ $('#ink').innerHTML=icon('pencil');
+ $('#ink').onclick=()=>penMode?endInk():openInk();
+ $('#chalkPalette').innerHTML=['red','blue','yellow','mask'].map((v,i)=>
+   '<button data-ink="'+v+'" aria-label="'+['紅筆','藍筆','螢光筆','遮蓋數值'][i]+'" title="'+['紅筆','藍筆','螢光筆','拖出一個遮蓋範圍，關筆後按一下揭開'][i]+'">'+(i===3?icon('eyeoff',22):'<i></i>')+'</button>').join('')+
+   '<button id="inkUndo" aria-label="復原上一筆" title="復原">'+icon('undo',22)+'</button>'+
+   '<button id="inkClear" aria-label="清除全部標記" title="清除全部">'+icon('clear',21)+'</button>'+
+   '<button id="inkDone" aria-label="完成標記" title="完成">'+icon('check',23)+'</button>';
+ colourInk('red');
+ $('#chalkPalette').onclick=e=>{
+  const el=e.target.closest('button');if(!el)return;
+  if(el.dataset.ink)colourInk(el.dataset.ink);
+  if(el.id==='inkUndo')sheet.lastElementChild?.remove();
+  if(el.id==='inkClear')sheet.replaceChildren();
+  if(el.id==='inkDone')endInk();
+ };
+ const pt=e=>{const box=sheet.getBoundingClientRect();return [e.clientX-box.x,e.clientY-box.y]};
+ const create=(tag,p={})=>{const a=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(p))a.setAttribute(k,v);return a};
+ for(const type of ['touchstart','touchmove']){
+  sheet.addEventListener(type,e=>{
+   if(penMode&&e.touches.length===1&&e.cancelable)e.preventDefault()
+  },{passive:false})
+ }
+ sheet.addEventListener('pointerdown',e=>{
+  if(!penMode||currentInk||!e.isPrimary||e.button!==0)return;
+  e.preventDefault();sheet.setPointerCapture(e.pointerId);
+  const [x,y]=pt(e),cover=inkHue==='mask';
+  let obj;
+  if(cover){
+   obj=create('rect',{rx:10,ry:10,x,y,width:1,height:1,fill:'#224365',stroke:'#ffffff','stroke-width':2,'class':'teacherMask',tabindex:0,role:'button','aria-label':'揭開遮蓋'});
+   obj.addEventListener('click',()=>{if(!penMode)obj.remove()});
+   obj.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' ')obj.remove()});
+  }else{
+   const col={red:'#d2153d',blue:'#1257d1',yellow:'#ffd422'}[inkHue];
+   obj=create('path',{d:'M'+x+' '+y+'l.01 0',fill:'none',stroke:col,'stroke-linecap':'round','stroke-linejoin':'round','stroke-width':inkHue==='yellow'?25:5,opacity:inkHue==='yellow' ? .46 : 1})
+  }
+  sheet.append(obj);currentInk={obj,cover,x,y,id:e.pointerId}
+ });
+ const update=e=>{
+  if(!currentInk||e.pointerId!==currentInk.id)return;
+  const {obj,x,y,cover}=currentInk,[u,v]=pt(e);
+  if(cover){
+   for(const [k,value] of Object.entries({x:Math.min(x,u),y:Math.min(y,v),width:Math.abs(x-u),height:Math.abs(y-v)}))obj.setAttribute(k,value);
+  }else obj.setAttribute('d',obj.getAttribute('d')+'L'+Math.round(u)+' '+Math.round(v));
+ };
+ sheet.addEventListener('pointermove',update);
+ sheet.addEventListener('pointerup',e=>{
+  if(!currentInk||e.pointerId!==currentInk.id)return;
+  update(e);
+  if(currentInk.cover&&(+currentInk.obj.getAttribute('width')<8||+currentInk.obj.getAttribute('height')<8))currentInk.obj.remove();
+  currentInk=null
+ });
+ sheet.addEventListener('pointercancel',()=>{currentInk?.obj.remove();currentInk=null});
+ document.addEventListener('keydown',e=>{
+  if($('#dialog').open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  if(penMode&&e.key==='Escape'){endInk();return}
+  if(e.target.closest?.('input,select,textarea,[role=slider],[contenteditable=true],[data-pin],[data-tower]'))return;
+  if(state.challenge||penMode||e.defaultPrevented||gesture)return;
+  if(['ArrowRight','PageDown','ArrowLeft','PageUp'].includes(e.key)){
+   e.preventDefault();goScene(sceneNumber+(['ArrowRight','PageDown'].includes(e.key)?1:-1))
+  }
+ });
+ // The ink layer uses physical screen coordinates. Do not leave a cover over an unrelated number.
+ let last=sheet.getBoundingClientRect();
+ new ResizeObserver(()=>{
+  const box=sheet.getBoundingClientRect();
+  if(Math.abs(box.width-last.width)>2||Math.abs(box.height-last.height)>2)sheet.replaceChildren();
+  last=box
+ }).observe(sheet);
+}
+
+
+function present(n){
+minutes=[180,180,530,530,540,1440][n];show24=n===5;mark=n>=2&&n<=4?530:null;guideDots=mark!==null;
+ clockView();
+ if(n===1||n===3||n===4)adjust([0,210,0,540,545,0][n])
 }
 
 let clockTask,minutes,show24,showDigital,guideDots,mark,hop;
