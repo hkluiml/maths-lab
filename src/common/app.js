@@ -133,6 +133,8 @@ function cancelDrag(){
  if(!gesture)return;
  let g=gesture;gesture=null;g.cancel?.();
 }
+// Suppress synthetic scroll/fling only while a captured manipulative is being moved.
+for (const ev of ['touchstart','touchmove']) stage.addEventListener(ev,e=>{if(gesture&&e.touches.length===1&&e.cancelable)e.preventDefault()},{passive:false});
 function drag(selector,factory){
  stage.addEventListener('pointerdown',e=>{
   const target=e.target.closest(selector);

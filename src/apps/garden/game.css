@@ -1,0 +1,65 @@
+body[data-app=garden] .lab{overflow:hidden}
+.fields{position:absolute;bottom:-115px;z-index:-1;height:calc(100% + 236px);width:100%;overflow:hidden;pointer-events:none}
+.gardenScene{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,72px);padding:46px 15px 24px}
+.gardenGrid{width:min(54vw,calc((var(--available) - 100px)*1.333),910px);min-width:292px;position:relative;border:5px solid #995730;border-radius:22px;background:#edab5e;padding:clamp(12px,1.45vw,24px);box-shadow:0 7px #734824,0 13px 15px #52743148,inset 0 5px #ffd892}
+.canvasBox,.plots{position:relative;width:100%;aspect-ratio:4/3}
+.plots{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr);box-shadow:0 0 0 4px #bc8149}
+#fences{position:absolute;inset:0;pointer-events:none;overflow:visible;width:100%;height:100%}
+.plot{position:relative;display:grid;place-items:center;border:1px solid #e7c691;background:#fff3cf;min-width:0;min-height:0;overflow:hidden;touch-action:none}
+.plot:active{transform:none!important}
+.plot::after{content:"";width:9%;aspect-ratio:1;border-radius:50%;position:absolute;background:#edc68d;top:45%;left:45%}
+.plot[aria-pressed=true]{background:linear-gradient(150deg,#9be668,#68c865);border-color:#50af59}
+.plot[aria-pressed=true]::after{display:none}
+.plot svg{visibility:hidden;pointer-events:none;width:95%;height:95%}
+.plot[aria-pressed=true] svg{visibility:visible;animation:pop .25s ease-out}
+.plot:focus-visible{outline-offset:-5px;z-index:2}
+@media(hover:hover){.plot:hover{box-shadow:inset 0 0 0 4px #277e5b}}
+.measure{position:absolute;bottom:calc(100% + 11px);left:clamp(12px,1.45vw,24px);width:calc((100% - clamp(24px,2.9vw,48px))/8);text-align:center;font-size:clamp(17px,1.65vw,24px);line-height:1.1;padding-bottom:4px;border-bottom:2px solid;white-space:nowrap}
+.measure:after,.measure:before{content:"";position:absolute;bottom:-4px;height:9px;width:2px;background:currentColor;left:0}.measure:after{right:0;left:auto}
+.plan{width:min(34vw,480px);display:flex;flex-direction:column;align-items:stretch;gap:clamp(16px,2.7dvh,32px);position:relative}
+.gardenStats{display:flex;position:relative;justify-content:center;align-items:stretch;padding:clamp(22px,3vw,42px) 10px}
+.metric{flex:1;display:flex;flex-direction:column;gap:8px;align-items:center;line-height:1.25}
+.metric+.metric{border-left:3px dashed #e1d5bb;color:#a84724}
+.metric small{font-size:clamp(18px,1.75vw,28px);display:flex;align-items:center;gap:9px}
+.metric b{font-size:clamp(25px,2.8vw,47px);white-space:nowrap}
+.metric i{display:inline-block;width:.94em;height:.94em;border-radius:4px;background:#89d862;border:2px solid #418941}
+.metric+.metric i{border-color:#a84724;background:none;border-width:3px}
+#cover{position:absolute;right:-15px;top:-19px}
+.plantTools .btn{flex:1 0 0;padding-inline:.32em;white-space:nowrap}
+.targetGarden{font-size:clamp(20px,2.05vw,29px);display:flex;align-items:center;gap:10px;justify-content:center;color:#57401b;text-align:center;line-height:1.32}
+.plantHint,#countNote{text-align:center;font-size:clamp(18px,1.5vw,26px)}
+#countNote:empty{display:none}
+#saved{display:flex;align-items:center;justify-content:space-between;background:#f9fff2e8;box-shadow:0 4px #32705432;border-radius:22px;padding:8px 14px;gap:8px;font-size:clamp(17px,1.65vw,25px)}
+.miniGrid{width:25%;max-width:100px}
+#solution .miniGrid{width:80%;max-width:260px;margin:8px auto}
+@media(max-width:750px) and (orientation:portrait){
+ .gardenScene{flex-direction:column;gap:20px;padding:36px 0 10px}
+ .gardenGrid{width:min(93vw,65dvh);border-width:4px;padding:11px}
+ .plan{width:min(89vw,460px);gap:11px}
+ .gardenStats{padding:10px}
+ .metric{gap:3px;flex-direction:row;justify-content:center;align-items:center}
+ .metric i{display:none}
+ .metric small{font-size:15px}.metric b{font-size:20px}
+ #cover{min-height:40px;min-width:40px;top:-22px;right:-13px}
+ .plantTools .btn{font-size:17px}
+ .plantHint,#countNote{font-size:16px}
+ .targetGarden{font-size:19px;position:absolute;bottom:calc(100% + min(69.75vw,48.75dvh) + 30px);align-self:end;white-space:nowrap}
+ .targetGarden .ico{width:19px}
+ .challenge .gardenGrid{width:min(91vw,60dvh)}
+ .challenge .targetGarden{bottom:calc(100% + min(68.25vw,45dvh) + 30px)}
+ #saved{padding:6px 10px}
+ .miniGrid{width:65px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ .gardenScene{padding:28px 5px 10px}
+ .gardenGrid{width:min(46vw,calc((var(--available) - 43px)*1.333));border-width:3px;padding:8px;min-width:250px}
+ .measure{font-size:14px;bottom:calc(100% + 6px);left:8px}
+ .plan{width:38vw;gap:10px}
+ .gardenStats{padding:8px}
+ .metric small,.plantHint,.targetGarden{font-size:16px}
+ .metric{gap:1px}.metric b{font-size:22px}
+ .plan .btn{font-size:16px;min-height:42px}
+ #saved{padding:4px 10px}
+ .miniGrid{width:48px}
+ #countNote{font-size:14px}
+}
