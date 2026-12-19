@@ -1,0 +1,39 @@
+
+.lab{background-image:linear-gradient(90deg,#fff3 50%,transparent 50%),linear-gradient(#fff3 50%,transparent 50%);background-size:70px 70px}
+.fruitLab{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;width:min(96%,1340px);padding:7px 0}
+.boardC{height:calc(var(--available) - 228px);max-height:665px;min-height:284px;aspect-ratio:2.06;max-width:100%;background:repeating-linear-gradient(0deg,#edc18430 0px 3px,transparent 3px 44px),#fff3d1;box-shadow:inset 0 0 0 5px #c7843e30,0 7px 0 #c18249,0 14px 19px #15675024;border:8px solid #e6b16d;border-radius:40px}
+.orangeImage{width:100%;height:100%}
+.fruitTools{display:grid;grid-template-columns:auto auto;align-items:center;justify-items:center;gap:12px 40px;padding:13px 28px 17px;background:#fffff0ef;border-radius:29px;box-shadow:0 5px #4a985e55;font-size:clamp(18px,1.65vw,27px)}
+.sortC{width:100%}
+#unfold{flex:1;--track:#95d8aa}
+#formulaResult{font-size:clamp(19px,1.86vw,30px);color:#0b6755;grid-column:1/-1;min-height:1.15em;line-height:1.15}
+.fruitTools .segment button{min-width:48px;font-size:clamp(19px,1.72vw,27px);padding:4px .55em}
+.challenge .boardC{height:calc(var(--available) - 140px);min-height:232px}
+.fruitAsk{font-size:clamp(22px,2vw,34px);text-align:center}
+.fruitAsk small{display:block;color:#ae501d;font-size:.8em}
+.answerC input{width:4.65em}
+@media(max-width:840px){
+ .fruitTools{gap:10px 16px;font-size:18px;padding:11px 14px}
+ .fruitTools .segment button{min-width:41px;padding:3px 7px}
+}
+@media(max-width:746px) and (orientation:portrait){
+ .boardC,.challenge .boardC{height:56vw;min-height:0;min-width:99%;border-width:5px;border-radius:25px}
+ .fruitTools{display:flex;flex-direction:column;gap:11px;max-width:100%;padding:15px 9px}
+ .fruitLab{gap:22px;width:98%}
+ .fruitTools .row{gap:6px}
+ .fruitTools .segment{gap:2px}
+ .fruitTools .segment button{font-size:18px;min-width:42px}
+ .sortC{width:95%}
+ .fruitTools .btn{min-height:45px;font-size:17px}
+ #formulaResult{font-size:18px}
+ #formulaResult:empty{display:none}
+ .challenge .fruitTools{padding:21px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .fruitLab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+ .fruitTools{display:flex;flex-direction:column;padding:8px;gap:7px;font-size:16px}
+ .boardC,.challenge .boardC{min-height:150px;height:100%;width:100%;border-width:5px;border-radius:20px;aspect-ratio:auto}
+ .fruitTools .segment button,.fruitTools .btn,.stepper button{min-height:37px;min-width:37px;font-size:16px}
+ .fruitTools .segment button{padding:2px}
+ #formulaResult{font-size:16px}
+}

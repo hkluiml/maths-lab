@@ -1,0 +1,48 @@
+#stage{overflow:hidden}
+.wharf{position:absolute;inset:0;overflow:hidden;display:flex;align-items:end;z-index:-1;pointer-events:none}
+.wharf svg{width:100%;height:auto}
+.wheelSet{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(365px,1fr);gap:4vw;width:min(92%,1510px);margin:auto;align-items:center;padding:6px 0}
+.wheelSet.pane1{display:flex;flex-direction:column;gap:15px}
+#wheelGraphic{touch-action:none;height:calc(var(--available) - 50px);min-height:305px;max-height:720px;width:100%}
+.pane1 #wheelGraphic{height:calc(var(--available) - 208px);max-height:531px;min-height:201px}
+.wheelDesk{display:flex;flex-direction:column;gap:clamp(17px,3.2dvh,32px);align-items:center;background:#fff9edec;border:4px solid white;border-radius:34px;padding:clamp(20px,3.5dvh,44px);box-shadow:0 7px #b0753d50}
+.wheelDesk .segment button{font-size:clamp(20px,1.75vw,26px)}
+.radControl,.slideW,#ratio,#lengthBar,.approx{font-size:clamp(19px,1.71vw,26px)}
+.slideW{width:min(100%,400px)}
+.slideW span{min-width:3.3em}
+.slideW input,.rollControls input{flex:1;--track:#eacc96}
+#angleLine{--track:#ffb8a4;--accent:#d74930}
+#moveChord{--track:#a6e5ea;--accent:#0a7794}
+#lengthBar{color:#14688c}
+.pane1 .wheelDesk{display:grid;grid-template-columns:auto auto;align-items:center;justify-items:center;gap:14px 36px;padding:14px 32px 19px;width:min(96%,897px)}
+.pane1 .rollControls{width:100%;min-width:285px}
+.wheelGuess{font-size:clamp(20px,2.26vw,34px)}
+.wheelGuess input{width:4.12em}
+.approx{color:#885028}
+@media(max-width:1020px){
+ .wheelSet{width:96%;gap:17px}
+ .wheelDesk{padding:22px 16px}
+ .pane1 .wheelDesk{gap:11px 23px}
+}
+@media(max-width:820px) and (orientation:portrait){
+ .wheelSet{display:flex;flex-direction:column;gap:12px}
+ .wheelDesk,.pane1 .wheelDesk{display:flex;flex-direction:column;width:min(97%,524px);gap:12px;padding:12px 16px 19px}
+ #wheelGraphic{height:min(85vw,calc(var(--available) - 380px));min-height:275px}
+ .challenge #wheelGraphic{height:min(85vw,calc(var(--available) - 259px));min-height:236px}
+ .pane1 #wheelGraphic,.challenge .pane1 #wheelGraphic{height:min(42vw,calc(var(--available) - 285px));min-height:155px}
+ .wharf svg{width:175%;max-width:none}
+ .wheelDesk .segment button{font-size:18px}
+ .wheelDesk .btn{font-size:18px}
+ .slideW{width:94%}
+ .wheelSet .wheelGuess input{width:4.2em}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #wheelGraphic{height:var(--available);min-height:200px}
+ .wheelDesk{padding:7px;gap:6px}
+ .wheelDesk .btn,.wheelDesk .segment button,.wheelDesk .stepper button{font-size:16px;min-height:38px}
+ .radControl,.slideW,#lengthBar,.approx,#ratio{font-size:16px}
+ .pane1.wheelSet{display:grid;grid-template-columns:1fr 345px}
+ .pane1 .wheelDesk{display:flex;gap:8px;padding:8px}
+ .pane1 #wheelGraphic{height:auto;min-height:120px}
+}
+

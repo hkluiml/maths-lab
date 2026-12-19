@@ -1,7 +1,9 @@
 const cn='零一二三四五六',yearText=y=>y?'小'+cn[y]:'全部';
 const selectYear=$('#years'),strands=$('#strands'),topic=$('#topic'),search=$('#find input'),cards=$('#cards');
 const yearColors=['#13796f','#d5483d','#ae5b10','#397e3b','#1476a7','#7054b8','#b54476'];
-const oldInfo={};
+function curriculum(a,subject=''){
+ return a.units.filter(k=>(!year||+k[0]===year)&&(!subject||topics[k][0]===subject));
+}
 let saved=new Set(cache.read('stars')),recent=cache.read('recent');
 let year=0,mode='',phrase='';
 function hero(){
@@ -42,15 +44,16 @@ function fillSelect(select,all,items){
 function filters(){
  selectYear.innerHTML=repeat(7,y=>`<button data-year="${y}" style="--yc:${yearColors[y]}" aria-pressed="${y===year}">${yearText(y)}</button>`);
  const eligible=apps.filter(a=>!year||a.years.includes(year));
- fillSelect(strands,'所有範疇',eligible.flatMap(a=>a.strands));
- fillSelect(topic,'所有課題',eligible.filter(a=>!strands.value||a.strands.includes(strands.value)).map(a=>a.topic));
+ fillSelect(strands,'所有範疇',eligible.flatMap(a=>curriculum(a).map(k=>topics[k][0])));
+ fillSelect(topic,'所有課題',eligible.filter(a=>curriculum(a,strands.value).length).map(a=>a.topic));
 }
 function active(){
  const q=phrase.normalize('NFKC').toLowerCase().split(/\s+/u).filter(Boolean);
  const a=apps.filter(a=>{
   if(mode==='stars'&&!saved.has(a.id)||mode==='recent'&&!recent.includes(a.id))return false;
-  if(year&&!a.years.includes(year)||strands.value&&!a.strands.includes(strands.value)||topic.value&&a.topic!==topic.value)return false;
-  let bag=[a.title,a.topic,a.keywords,a.objective,a.activity,...a.units,...a.strands,...a.years.flatMap(y=>[yearText(y),'p'+y,'小'+y])].join(' ').normalize('NFKC').toLowerCase();
+  const unitKeys=curriculum(a,strands.value);
+  if(!unitKeys.length||topic.value&&a.topic!==topic.value)return false;
+  let bag=[a.title,a.topic,a.keywords,a.objective,a.activity,...unitKeys.flatMap(k=>[k,...topics[k],yearText(+k[0]),'p'+k[0],'小'+k[0]])].join(' ').normalize('NFKC').toLowerCase();
   return q.every(t=>bag.includes(t))
  });
  return mode==='recent'?a.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id)):a;

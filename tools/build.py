@@ -110,6 +110,7 @@ def build():
         if not (SRC/'home'/(k+'.html')).exists():continue
         code='const apps='+js(apps)+';\n'
         if k=='index':
+            code+='const topics='+js({k:[r['strand'],r['name']] for k,r in units.items() if r['apps']})+';\n'
             code+=read('art/panda.js')+read('art/boat.js')+read('art/bus.js')+'\nconst covers={};\n'+arts
         else:
             code+='const units='+js(list(units.values()))+';\n'
