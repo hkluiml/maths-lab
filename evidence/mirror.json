@@ -1,0 +1,105 @@
+{
+  "math": {
+    "count": 2857,
+    "cases": 1940
+  },
+  "views": {
+    "desktop": {
+      "status": "PASS",
+      "assertions": 52,
+      "touch_actions": 0,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "navigation_ms": 240,
+      "bytes": 363135,
+      "errors": [],
+      "browser": "chromium 151.0.7922.34",
+      "screen": [
+        1280,
+        720
+      ],
+      "touch": false
+    },
+    "tablet": {
+      "status": "PASS",
+      "assertions": 50,
+      "touch_actions": 59,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "navigation_ms": 243,
+      "bytes": 363135,
+      "errors": [],
+      "browser": "webkit 26.5",
+      "screen": [
+        1024,
+        768
+      ],
+      "touch": true
+    },
+    "phone": {
+      "status": "PASS",
+      "assertions": 50,
+      "touch_actions": 55,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 390,
+          "height": 844,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 390,
+          "height": 844,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "navigation_ms": 114,
+      "bytes": 363135,
+      "errors": [],
+      "browser": "chromium 151.0.7922.34",
+      "screen": [
+        390,
+        844
+      ],
+      "touch": true
+    }
+  },
+  "date_utc": "2026-12-19T18:41:30+00:00"
+}
