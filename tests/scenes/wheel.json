@@ -1,7 +1,0 @@
-[
-  "$('#angleLine').value==='320'",
-  "$('#lengthBar').textContent==='直徑 10 cm'",
-  "$('#rollSlide').value==='0'",
-  "$('#rollSlide').value==='100'&&$('#ratio').textContent.includes('3.14')",
-  "$('#rollSlide').value==='100'&&$('#wheelGraphic').textContent.includes('直徑 20 cm')"
-]

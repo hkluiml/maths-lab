@@ -94,3 +94,7 @@
 .bundle{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:min(100%,calc(var(--n)*14px));gap:1px}
 .bundle .cargo{width:100%;min-width:0}
 @media(max-width:560px){.bundle{width:min(100%,calc(var(--n)*10px))}}
+
+@media(min-width:986px) and (orientation:landscape){
+ .trainData .stepper button{min-width:44px}
+}

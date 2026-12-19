@@ -1,8 +1,0 @@
-[
-  "$('#workline').textContent==='2x + 3 = 11'",
-  "$('#workline').textContent==='2x + 2 < 11'",
-  "$('#workline').textContent==='2x + 2 = 10'",
-  "$('#workline').textContent==='2x = 8'",
-  "$$('.pair').length===4",
-  "$('#workline').textContent==='x = 4'"
-]

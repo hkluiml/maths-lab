@@ -49,12 +49,8 @@ def catalog(units):
     for f in sorted((SRC/'apps').glob('*/meta.json')):
         a=json.loads(f.read_text())
         a['id']=f.parent.name
-        cue=f.with_name('scenes.json')
-        a['scenes']=json.loads(cue.read_text()) if cue.exists() else []
-        if a['scenes']:
-            assert all(len(s)==2 and s[0] and s[1] for s in a['scenes']) and f.with_name('lesson.js').exists()
         assert re.fullmatch('[a-z0-9-]+',a['id'])
-        assert a['status'] in STATUSES and a['objective'] and a['steps'] and a['trap'] and a['units']
+        assert a['status'] in STATUSES and a['objective'] and a['activity'] and a['trap'] and a['units']
         if a['status']==STATUSES[-1]:
             assert (ROOT/'approvals'/(a['id']+'.md')).is_file(), 'Owner approval is required'
         if a['status']==STATUSES[0] and '--dev' not in sys.argv:continue
@@ -72,8 +68,8 @@ def exports(units,apps):
       [[r['year'],r['strand'],r['code'],r['name'],r['page'],r['hours'],'、'.join(f'{b} {j} {t}' for b,j,t in r['books']) or '跨課題',r['goal'],r['trap'],r['load'],r['teach'],r['choice'],r['prior'],names(r),'有新教具' if r['apps'] else '沿用原站' if r['prior'] else '未設獨立教具'] for r in units.values()])
     export_csv('data/contents.csv',['冊別','課次','目錄課題','主要單位','官方名稱','新教具（所屬單位）','原站參考'],
        sorted([[b,j,t,r['code'],r['name'],names(r),r['prior']] for r in units.values() for b,j,t in r['books']],key=lambda r:(r[0],r[1])))
-    export_csv('data/tools.csv',['教具','課題','狀態','年級','單位','學習目標','操作','教師步驟','易錯提醒','相對路徑','逐步示範及追問'],
-       [[a['title'],a['topic'],a['status'],'、'.join(map(str,a['years'])),'、'.join(a['units']),a['objective'],a['activity'],' '.join(a['steps']),a['trap'],'apps/'+a['id']+'/index.html',' '.join(str(j+1)+'. '+s+'　'+q for j,(s,q) in enumerate(a['scenes']))] for a in apps])
+    export_csv('data/tools.csv',['教具','課題','狀態','年級','單位','學習目標','操作','易錯提醒','相對路徑'],
+       [[a['title'],a['topic'],a['status'],'、'.join(map(str,a['years'])),'、'.join(a['units']),a['objective'],a['activity'],a['trap'],'apps/'+a['id']+'/index.html'] for a in apps])
     save('data/units.json',json.dumps(list(units.values()),ensure_ascii=False,indent=1))
     save('data/tools.json',json.dumps(apps,ensure_ascii=False,indent=1))
 def font_css():
@@ -105,8 +101,7 @@ def build():
     for a in apps:
         p='apps/'+a['id']+'/'
         helpers='\n'.join(read('art/'+k+'.js') for k in a.get('art',[]))
-        lesson=read(p+'lesson.js') if a['scenes'] else ''
-        code='const info='+js(a)+';\n'+helpers+'\n'+read('common/app.js')+'\n'+read('common/classroom.js')+'\n'+lesson+'\n'+read(p+'game.js')
+        code='const info='+js(a)+';\n'+helpers+'\n'+read('common/app.js')+'\n'+read('common/classroom.js')+'\n'+read(p+'game.js')
         css=read('common/app.css')+'\n'+read('common/classroom.css')+'\n'+read(p+'game.css')
         save(p+'index.html',page(a['title']+' · 數學探索島',read('common/app.html'),css,code,fonts))
         if (SRC/p/'cover.js').exists():

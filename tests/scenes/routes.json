@@ -1,7 +1,0 @@
-[
-  "$$('.station.a.b').length===0",
-  "$('.station.hit')?.dataset.n==='12'",
-  "$('#mathTrain0').textContent==='4 × 6 = 24'",
-  "$$('#pack0 .extra').length===0&&$$('#pack1 .extra').length===2",
-  "$('.station.hit')?.dataset.n==='6'&&$$('.extra').length===0"
-]

@@ -1,7 +1,0 @@
-[
-  "$$('#pad [aria-pressed=true]').length===1",
-  "$$('#pad [aria-pressed=true]').length===2",
-  "$('#mirrorNote').textContent.includes('完全重合')",
-  "$('#mirrorNote').textContent.includes('1 對未重合')",
-  "$$('#pad [aria-pressed=true]').length===3&&$('[data-act=axis][data-n=\"2\"]').getAttribute('aria-pressed')==='true'"
-]

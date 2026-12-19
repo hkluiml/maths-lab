@@ -1,7 +1,0 @@
-[
-  "$$('.slice').length===4&&$('#unfold').value==='0'",
-  "$$('.slice').length===4&&$('#unfold').value==='100'",
-  "$$('.slice').length===8&&$('#unfold').value==='100'",
-  "$$('.slice').length===64&&$('#unfold').value==='100'&&!$('#reference rect')",
-  "!!$('#reference rect')&&$('#formulaResult').textContent.includes('113.04')"
-]

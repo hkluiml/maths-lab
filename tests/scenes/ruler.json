@@ -1,7 +1,0 @@
-[
-  "$('#item').getAttribute('aria-valuenow')==='0'",
-  "$('#item').getAttribute('aria-valuenow')==='3'&&$('#answerLen').textContent==='?'",
-  "$('#jumpCount').textContent==='5'",
-  "$('#answerLen').textContent==='5'",
-  "$('#item').getAttribute('aria-valuemin')==='2'"
-]

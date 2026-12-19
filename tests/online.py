@@ -8,6 +8,9 @@ from hashlib import sha256
 from concurrent.futures import ThreadPoolExecutor
 BASE='https://hkluiml.github.io/maths-lab/'
 tree=subprocess.check_output(['git','rev-parse','HEAD:docs'],cwd=ROOT,text=True).strip()
+def published_file(path):
+    # Compare against the committed release even when a subsequent lesson is being built locally.
+    return subprocess.check_output(['git','show',tree+':'+path],cwd=ROOT)
 def fetch(key):
     url=BASE+key
     start=time.monotonic()
@@ -15,12 +18,12 @@ def fetch(key):
         assert r.status==200 and r.geturl()==url,url
         body=r.read()
         mimetype=r.headers.get('Content-Type')
-    expect=(DOCS/(key+'index.html' if key=='' or key.endswith('/') else key)).read_bytes()
+    expect=published_file(key+'index.html' if key=='' or key.endswith('/') else key)
     digest=sha256(body).hexdigest()
     if digest!=sha256(expect).hexdigest():raise ValueError('Published bytes differ from local site at '+url)
     return body,mimetype,dict(bytes=len(body),sha256=digest,ms=round(1000*(time.monotonic()-start)),status=200)
 def main():
-    apps=json.loads((DOCS/'data/tools.json').read_text())
+    apps=json.loads(published_file('data/tools.json'))
     paths=['','index.html','teacher.html','data/coverage.csv','data/tools.csv','data/contents.csv','data/tools.json','data/units.json']
     for a in apps:paths.extend(['apps/'+a['id']+'/','apps/'+a['id']+'/index.html'])
     pages={}

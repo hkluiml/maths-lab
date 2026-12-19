@@ -116,7 +116,7 @@ class Test:
         }""")
         self.layout.append({'mode':part,**shape})
         self.ok(shape['width']<=self.p.viewport_size['width']+1 and not shape['overlap'] and not shape['outside'] and not shape['clips'],shape)
-        if self.view=='desktop':self.ok(shape['height']<=self.p.viewport_size['height']+1,shape)
+        self.ok(shape['height']<=self.p.viewport_size['height']+1,shape)
         raw=self.p.screenshot(full_page=True,animations='disabled')
         out=EVIDENCE/'views'/self.meta['id']
         out.mkdir(parents=True,exist_ok=True)
@@ -144,14 +144,14 @@ class Test:
             self.click('#exitInset' if self.count('#exitInset') else '#full')
             self.p.wait_for_function("!document.fullscreenElement&&!document.body.classList.contains('inset')")
         self.click('#reset')
-        nscenes=classroom.teaching(self,base) if self.meta.get('scenes') else 0
+        classroom.pen(self)
         fn=name.replace('-','_')
         if hasattr(flows,fn):getattr(flows,fn)(self)
         else:importlib.import_module('actions.'+fn).exercise(self)
         self.click('#explore')
         self.eq(self.attr('#explore','aria-pressed'),'true')
         self.eq(self.errors+self.console,[])
-        return {'status':'PASS','scenes':nscenes,'assertions':self.assertions,'touch_actions':self.touches,'layout':self.layout,'navigation_ms':metrics['load'],'bytes':metrics['bytes'],'errors':self.errors+self.console}
+        return {'status':'PASS','assertions':self.assertions,'touch_actions':self.touches,'layout':self.layout,'navigation_ms':metrics['load'],'bytes':metrics['bytes'],'errors':self.errors+self.console}
 def main():
     TEMP.mkdir(exist_ok=True)
     apps=json.loads((DOCS/'data/tools.json').read_text())

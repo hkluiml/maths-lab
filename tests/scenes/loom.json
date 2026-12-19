@@ -1,7 +1,0 @@
-[
-  "$$('.pieceL[fill=\"#68cce6\"]').length===9&&$$('.motifL[opacity=\"1\"]').length===0",
-  "$$('.motifL[opacity=\"1\"]').length===6&&$('#lOut').textContent==='？'",
-  "$('#lCount').textContent.includes('重疊 6 格')&&$$('#lOut .frac').length===2",
-  "$$('.motifL[opacity=\"1\"]').length===9",
-  "$('#lCount').textContent.includes('重疊 0 格')"
-]

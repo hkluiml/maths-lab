@@ -4,7 +4,7 @@ const books=units.flatMap(u=>u.books.map(([b,j,t])=>({b,j,t,u}))).sort((x,y)=>x.
 let mode='map';
 const labels={
  map:['coverage','項','97 項包括五個範疇的 79 個單位、6 個進階學習單位和 12 個增潤課題。配對只代表相關目標。'],
- tools:['tools','件','按教具名稱查看課堂步驟和易錯處，選擇任何一步即可開始示範。'],
+ tools:['tools','件','按教具名稱查看目標、操作和易錯處。按「課程依據」查看測試狀態的說明。'],
  books:['contents','課','每課列出主要對應的課程單位。教具可能只適用於同一單位的部分課次，選用前請核對目標。']
 };
 function sources(){
@@ -37,10 +37,8 @@ function unit(u,b){
  return entry(b?b.b:u.code,b?`第${b.j}課　${b.t}`:u.name,badge,ref+teach+prior+(u.apps.length?`<div class="toolrow">${u.apps.map(i=>link(byID.get(i))).join('')}</div>`:''))
 }
 function app(a){
- const steps='<ol>'+a.steps.map(s=>'<li>'+hintText(s)+'</li>').join('')+'</ol>';
- const examples='<div class="classLinks">'+a.scenes.map(([s,q],i)=>`<a data-open="${a.id}" href="apps/${a.id}/index.html#demo-${i+1}"><b>${i+1}　${escapeHTML(s)} ${icon('forward',18)}</b><span>${escapeHTML(q)}</span></a>`).join('')+'</div>';
  return entry(a.years.map(grade).join(' · '),a.title,`<small class="state">${a.status}</small>`,
- dl([['課題',a.topic],['課程單位',a.units.map(k=>k+' '+byCode.get(k).name).join('、')],['學習目標',hintText(a.objective)],['操作',a.activity],['課堂步驟',steps],['從這一步開始',examples],['易錯處',hintText(a.trap)],['挑戰',a.levels.join(' · ')]])+`<div class="toolrow">${link(a,true)}</div>`)
+ dl([['課題',a.topic],['課程單位',a.units.map(k=>k+' '+byCode.get(k).name).join('、')],['學習目標',hintText(a.objective)],['操作',a.activity],['易錯處',hintText(a.trap)],['挑戰',a.levels.join(' · ')]])+`<div class="toolrow">${link(a,true)}</div>`)
 }
 function render(){
  $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
@@ -53,7 +51,7 @@ function render(){
  let html=[];
  if(mode==='map')html=units.filter(u=>filter(u)&&match(bag(u)+' '+u.books.map(([t,j,s])=>t+' 第'+j+'課 '+s).join(' '))).map(u=>unit(u));
  if(mode==='books')html=books.filter(b=>filter(b.u)&&match(bag(b.u)+' '+b.b+' 第'+b.j+'課 '+b.t)).map(b=>unit(b.u,b));
- if(mode==='tools')html=apps.filter(a=>a.units.some(k=>valid(byCode.get(k)))&&match([a.title,a.topic,a.keywords,a.objective,...a.scenes.flat(),...a.units.map(k=>bag(byCode.get(k)))].join(' '))).map(app);
+ if(mode==='tools')html=apps.filter(a=>a.units.some(k=>valid(byCode.get(k)))&&match([a.title,a.topic,a.keywords,a.objective,...a.units.map(k=>bag(byCode.get(k)))].join(' '))).map(app);
  $('#count').textContent=`共 ${html.length} ${n}`;
  $('#csv').href='data/'+file+'.csv';$('#csv').innerHTML=imageLabel('download','完整 CSV');
  $('#note').textContent=note;

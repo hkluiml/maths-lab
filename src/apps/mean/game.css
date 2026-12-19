@@ -65,3 +65,7 @@
  .lineM b{font-size:12px}
  .meanActions .btn,.meanCtrls .segment button{font-size:15px;padding:2px 7px;min-height:39px}
 }
+
+@media(min-width:986px) and (orientation:landscape){
+ .challenge .boardM{height:clamp(190px,calc(var(--available) - 295px),520px)}
+}

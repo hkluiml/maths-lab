@@ -1,8 +1,0 @@
-[
-  "$('#bunSum').textContent==='？'&&$$('.looseRack .bunPiece').length===14",
-  "$$('.packed').length===2&&$$('.looseRack .bunPiece').length===4",
-  "$('#bunSum').textContent==='24'&&$('#trayCount').textContent==='2 盤'",
-  "$('#bunSum').textContent==='24'&&$('#oneCount').textContent==='14 個'",
-  "$('#bunSum').textContent==='30'&&$$('.bunPiece').length===30",
-  "$('#bunSum').textContent==='31'"
-]

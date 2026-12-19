@@ -1,7 +1,0 @@
-[
-  "$('#formula').textContent.includes('?')&&$('#slant').value==='2'",
-  "$('#process').value==='100'&&$('#formula').textContent==='6 × 4 = 24 cm²'",
-  "$('#slant').value==='4'&&$('#formula').textContent.includes('24')",
-  "$('#process').value==='100'&&$('#formula').textContent.includes('12 cm²')",
-  "$('#process').value==='100'&&$('#formula').textContent.includes('18 cm²')"
-]

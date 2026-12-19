@@ -67,10 +67,3 @@ footer.credit{position:fixed;bottom:0;right:0;background:#f8fffcdd;border-radius
  #note,.footnote{font-size:14px}
 }
 @media(max-width:390px){header .btn span{display:none}header #home{width:44px}#summary .chip{font-size:14px;min-height:42px}nav .btn{font-size:15px}}
-
-.classLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:10px;margin:3px 0}
-.classLinks a{display:flex;flex-direction:column;text-decoration:none;background:#e2f5ee;border-radius:16px;padding:10px 16px;gap:5px;color:#135650}
-.classLinks a:hover{background:#cff2e7}
-.classLinks b{font-size:18px}
-.classLinks span{font-weight:700;color:#284662;font-size:16px;line-height:1.4}
-

@@ -53,7 +53,7 @@ function active(){
   if(mode==='stars'&&!saved.has(a.id)||mode==='recent'&&!recent.includes(a.id))return false;
   const unitKeys=curriculum(a,strands.value);
   if(!unitKeys.length||topic.value&&a.topic!==topic.value)return false;
-  let bag=[a.title,a.topic,a.keywords,a.objective,a.activity,...a.scenes.flat(),...unitKeys.flatMap(k=>[k,...topics[k],yearText(+k[0]),'p'+k[0],'小'+k[0]])].join(' ').normalize('NFKC').toLowerCase();
+  let bag=[a.title,a.topic,a.keywords,a.objective,a.activity,...unitKeys.flatMap(k=>[k,...topics[k],yearText(+k[0]),'p'+k[0],'小'+k[0]])].join(' ').normalize('NFKC').toLowerCase();
   return q.every(t=>bag.includes(t))
  });
  return mode==='recent'?a.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id)):a;
@@ -72,7 +72,7 @@ function drawCards(){
  cards.innerHTML=list.map(a=>`<article class="portalCard" data-id="${a.id}">
  <a class="openApp" href="${route(a)}" data-open="${a.id}" aria-label="開啟${a.title}">
   <div class="picture">${cover(a)}<span class="gradeTag" style="color:${yearColors[a.years[0]]}">${school(a)}</span></div>
-  <div class="nameBox"><h2>${a.topic}</h2><span>${a.title}　·　${a.scenes.length} 步示範</span></div>
+  <div class="nameBox"><h2>${a.title}</h2><span>${a.topic}</span></div>
  </a>
  <button class="mark round" data-star="${a.id}" aria-label="收藏${a.title}" aria-pressed="${saved.has(a.id)}">${icon('star',24)}</button>
  <button class="peek" data-preview="${a.id}" aria-label="預覽${a.title}" title="預覽及學習目標">${imageLabel('eye','預覽')}</button>
@@ -82,9 +82,9 @@ function drawCards(){
  try{sessionStorage.setItem('lab.filters',JSON.stringify({year,mode,phrase,s:strands.value,t:topic.value}))}catch{}
 }
 function preview(a){
- modal(`<h2>${a.topic}</h2><div class="sample"><iframe src="${route(a)}" title="${a.title}操作預覽" loading="eager" tabindex="-1" inert></iframe></div>
- <p class="previewMeta">${a.title} · ${school(a)} · ${a.units.join('、')}　${a.status}</p>
- <p>${a.objective}</p><div class="demoShortcuts">${a.scenes.map(([s,q],j)=>`<a href="${route(a)}#demo-${j+1}" data-open="${a.id}" class="jumpDemo" title="${escapeHTML(q)}"><b>${j+1}</b> ${escapeHTML(s)}</a>`).join('')}</div><div class="row wrap go">
+ modal(`<h2>${a.title}</h2><div class="sample"><iframe src="${route(a)}" title="${a.title}操作預覽" loading="eager" tabindex="-1" inert></iframe></div>
+ <p class="previewMeta">${school(a)} · ${a.units.join('、')}　${a.status}</p>
+ <p>${a.objective}</p><div class="row wrap go">
  <a class="chip" href="${route(a)}" download="${a.title}.html">${imageLabel('download','下載')}</a>
  <a class="btn primary" href="${route(a)}" data-open="${a.id}">${imageLabel('play','開啟教具')}</a></div>`,'preview');
 }

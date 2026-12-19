@@ -92,3 +92,7 @@
 }
 @media(max-width:370px){.report{gap:6px}#outputTide{font-size:19px}#wet{font-size:14px;padding:4px}}
 
+
+@media(min-width:986px) and (orientation:landscape){
+ .operations .stepper button{min-width:44px}
+}

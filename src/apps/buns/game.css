@@ -86,3 +86,7 @@
  .bunTruth{font-size:18px}
 }
 
+
+@media(min-width:986px) and (orientation:landscape){
+ .bunTotalBtn{min-height:44px}
+}

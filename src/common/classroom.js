@@ -1,43 +1,11 @@
-// UI for the teacher at the projector. Only the local demonstration state is shared.
-let sceneNumber=-1, penMode=false, inkHue='red', currentInk=null;
-const lessonKey=n=>n>=0?'#demo-'+(n+1):'';
-function showNavigator(){
- $('#lessonNav').hidden=state.challenge||penMode||!info.scenes.length;
- $('#classModes').hidden=penMode;
- $('#controlBar').classList.toggle('following',sceneNumber>=0&&!state.challenge);
- if(state.challenge||!info.scenes.length)return;
- const data=info.scenes,n=sceneNumber;
- $('#chooseScene').innerHTML=(n<0?'示範':'<small>'+(n+1)+'/'+data.length+'</small><span>'+escapeHTML(data[n][0])+'</span>')+icon('down',17);
- $('#chooseScene').title=n<0?'選擇示範例子':data[n][1];
- $('#goBack').hidden=n<0;
- $('#goBack').disabled=n<0;
- $('#goNext').disabled=n===data.length-1;
- $('#goNext').title=n===data.length-1?'最後一步':'下一步 · '+data[n+1][0];
- $('#goBack').title=n<=0?'自由示範':'上一步 · '+data[n-1][0];
-}
-function sceneMenu(){
- const rows=info.scenes.map(([name,question],i)=>
-  '<button class="lessonRow" data-act="toScene" data-n="'+i+'" aria-pressed="'+(sceneNumber===i)+'"><span>'+(i+1)+'</span><div><b>'+escapeHTML(name)+'</b><p>'+escapeHTML(question)+'</p></div>'+icon('forward',20)+'</button>').join('');
- modal('<h2>'+escapeHTML(info.topic)+'</h2><div class="sceneList">'+rows+'</div>'+
-  '<div class="row wrap jumpRow">'+btn('toScene','自由示範','chip',-1)+
-  btn('replay',imageLabel('reset','重播這一步'),'chip',0,'',sceneNumber<0?'disabled':'')+'</div>'+
-  '<p class="sceneHelp">用左右箭嘴或簡報遙控器逐步示範。可直接在圖上繼續操作。</p>','sceneModal');
-}
-function goScene(n){
- if(n<-1||n>=info.scenes.length)return;
- closeModal();
- endInk(true);
- sceneNumber=n;state.challenge=false;
- startRound();
- if(n!==-1)present(n);
- showNavigator();
-}
+// Optional projection pen. It never changes the mathematical model.
+let penMode=false, inkHue="red", currentInk=null;
 function openInk(){
  penMode=true;
  $('#ink').setAttribute('aria-pressed','true');
  $('#chalkPalette').hidden=false;
  $('#inkLayer').classList.add('pencilOn');
- showNavigator();
+ $('#classModes').hidden=penMode;;
 }
 function endInk(clear=false){
  penMode=false;
@@ -46,7 +14,7 @@ function endInk(clear=false){
  $('#inkLayer').classList.remove('pencilOn');
  if(clear)$('#inkLayer').replaceChildren();
  currentInk=null;
- showNavigator()
+ $('#classModes').hidden=penMode;
 }
 function colourInk(c){
  inkHue=c;
@@ -54,11 +22,6 @@ function colourInk(c){
 }
 function initClassroom(){
  const sheet=$('#inkLayer');
- $('#goBack').innerHTML=icon('back',23);
- $('#goNext').innerHTML=icon('forward',24);
- $('#goBack').onclick=()=>goScene(sceneNumber-1);
- $('#goNext').onclick=()=>goScene(sceneNumber+1);
- $('#chooseScene').onclick=sceneMenu;
  $('#ink').innerHTML=icon('pencil');
  $('#ink').onclick=()=>penMode?endInk():openInk();
  $('#chalkPalette').innerHTML=['red','blue','yellow','mask'].map((v,i)=>
@@ -114,11 +77,6 @@ function initClassroom(){
  document.addEventListener('keydown',e=>{
   if($('#dialog').open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
   if(penMode&&e.key==='Escape'){endInk();return}
-  if(e.target.closest?.('input,select,textarea,[role=slider],[contenteditable=true],[data-pin],[data-tower]'))return;
-  if(state.challenge||penMode||e.defaultPrevented||gesture)return;
-  if(['ArrowRight','PageDown','ArrowLeft','PageUp'].includes(e.key)){
-   e.preventDefault();goScene(sceneNumber+(['ArrowRight','PageDown'].includes(e.key)?1:-1))
-  }
  });
  // The ink layer uses physical screen coordinates. Do not leave a cover over an unrelated number.
  let last=sheet.getBoundingClientRect();
@@ -129,3 +87,10 @@ function initClassroom(){
  }).observe(sheet);
 }
 
+
+function markModeURL(){
+ const next=state.challenge?'#play':'';
+ if(next===location.hash||location.protocol==='file:')return;
+ // Avoid filling the Back stack, and tolerate restricted preview frames.
+ try{history.replaceState(null,'',location.href.split('#')[0]+next)}catch{}
+}
