@@ -11,9 +11,9 @@ function segment(act,labels,i,label){
  return `<div class="segment" role="group" aria-label="${label}">${labels.map((t,j)=>btn(act,t,'',j,'',`aria-pressed="${i===j}"`)).join('')}</div>`
 }
 function field(key,label,digits=3,decimal=false,v=''){
- return `<input id="${key}" class="numeric" autocomplete="off" inputmode="${decimal?'decimal':'numeric'}" aria-label="${label}" maxlength="${digits}" value="${v}" placeholder="?" data-number="${decimal?'decimal':'int'}">`
+ return `<input type="text" id="${key}" class="numeric" autocomplete="off" inputmode="${decimal?'decimal':'numeric'}" aria-label="${label}" maxlength="${digits}" value="${escapeHTML(v)}" placeholder="?" data-number="${decimal?'decimal':'int'}">`
 }
-function numberOf(k){let s=$('#'+k)?.value.trim().replace(',','.');return /^(?:\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN}
+function numberOf(k){const el=$('#'+k),s=el?.value.normalize('NFKC').trim().replace(',','.');return (el?.dataset.number==='int'?/^\d+$/:/^(?:\d+\.?\d*|\.\d+)$/).test(s)?Number(s):NaN}
 function fresh(make,previous){
  let next;
  for(let i=0;i<20;i++){
@@ -124,7 +124,7 @@ function teacher(){
  </div>
  <h3>分享教具</h3><div class="choices">
  ${btn('copy',imageLabel('link','複製連結'),'chip')}
- <a class="chip" href="index.html" download="${info.title}.html">${imageLabel('download','下載單頁')}</a></div>`)
+ <a class="chip" href="${escapeHTML(location.href.split('#')[0])}" download="${info.title}.html">${imageLabel('download','下載單頁')}</a></div>`)
 }
 function solution(){
  modal(`<h2>看看解法</h2><div id="solution" class="box">${game.solution()}</div><div class="center">${btn('hideAnswer','收起解法','btn primary')}</div>`)
@@ -177,6 +177,7 @@ function run(options){
  document.body.dataset.app=info.id;
  Object.entries(info.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
  $('h1').textContent=info.title;
+ if(location.protocol==='file:'&&!location.pathname.includes('/apps/'+info.id+'/'))$('#home').href='https://hkluiml.github.io/maths-lab/';
  $('#home').innerHTML=icon('home');guide.innerHTML=icon('help');
  $('#reset').innerHTML=icon('reset');$('#answer').innerHTML=icon('eye');
  $('#explore').innerHTML=imageLabel('compass',info.exploreLabel||'探索');

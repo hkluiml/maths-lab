@@ -529,7 +529,7 @@ const sparkle=(x,y,r=12,c='#fff')=>group(x,y,r/12,`<path fill="${c}" d="M0-13Q2-
 const cloud=(x,y,z=1,c='#fff')=>group(x,y,z,`<path fill="${c}" d="M-62 8C-64-4-48-14-35-9-36-38 7-42 13-20Q40-30 47-7C70-8 73 12 62 13H-52Q-62 13-62 8"/>`);
 const face=(x,y,z=1,ink='#452d47')=>group(x,y,z,`<g fill="${ink}"><ellipse cx="-14" rx="3.1" ry="4.2"/><ellipse cx="14" rx="3.1" ry="4.2"/></g><g fill="#fb827d" opacity=".7"><ellipse cx="-20" cy="6" rx="5" ry="3"/><ellipse cx="20" cy="6" rx="5" ry="3"/></g><path d="M-4 3q4 6 8 0" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`);
 
-const info={"order":1,"title":"湊十果園","topic":"湊十法","units":["1N2"],"status":"已通過 AI 測試","objective":"把第二個加數分成兩部分，先補成10，再合起來求18以內的和。","activity":"把黃果移入十格箱，看兩個加數怎樣拆合。","steps":["先遮住答案，請學生指出左箱還有幾個空位。","拖動或點按黃果，逐個補空位。說出第二個加數分成哪兩部分。","按問號核對總數，再移回一個黃果。請解釋總數為何不變。"],"trap":"若學生把用來補十的黃果再加一次，請他只數右箱餘下的黃果。","levels":["補 1、2","補 3 至 5"],"theme":{"accent":"#087968","shadow":"#095c56","wash":"#dff7e9","bg":"linear-gradient(#a7e6fc,#e1f8f3 66%,#d8ef97 66%)","ink":"#303e56","credit":"#324e36"},"keywords":"加法 口算 分解 合成 十格框 補十 18以內","id":"ten","years":[1],"strands":["數"]};
+const info={"order":1,"title":"湊十果園","topic":"湊十法","units":["1N2"],"status":"已通過 AI 測試","objective":"把第二個加數分成兩部分，先補成10，再合起來求18以內的和。","activity":"把黃果移入十格箱，看兩個加數怎樣拆合。","steps":["先遮住答案，請學生指出紅果箱還有幾個空位。","拖動或點按黃果，逐個補空位。說出第二個加數分成哪兩部分。","按問號核對總數，再移回一個黃果。請解釋總數為何不變。"],"trap":"若學生把用來補十的黃果再加一次，請他只數另一箱餘下的黃果。","levels":["補 1、2","補 3 至 5"],"theme":{"accent":"#087968","shadow":"#095c56","wash":"#dff7e9","bg":"linear-gradient(#a7e6fc,#e1f8f3 66%,#d8ef97 66%)","ink":"#303e56","credit":"#324e36"},"keywords":"加法 口算 分解 合成 十格框 補十 18以內","id":"ten","years":[1],"strands":["數"]};
 
 const lab=$('.lab'),stage=$('#stage'),guide=$('#teacher');
 const fmt=(n,dp=3)=>String(+Number(n).toFixed(dp)).replace('-','−');
@@ -544,9 +544,9 @@ function segment(act,labels,i,label){
  return `<div class="segment" role="group" aria-label="${label}">${labels.map((t,j)=>btn(act,t,'',j,'',`aria-pressed="${i===j}"`)).join('')}</div>`
 }
 function field(key,label,digits=3,decimal=false,v=''){
- return `<input id="${key}" class="numeric" autocomplete="off" inputmode="${decimal?'decimal':'numeric'}" aria-label="${label}" maxlength="${digits}" value="${v}" placeholder="?" data-number="${decimal?'decimal':'int'}">`
+ return `<input type="text" id="${key}" class="numeric" autocomplete="off" inputmode="${decimal?'decimal':'numeric'}" aria-label="${label}" maxlength="${digits}" value="${escapeHTML(v)}" placeholder="?" data-number="${decimal?'decimal':'int'}">`
 }
-function numberOf(k){let s=$('#'+k)?.value.trim().replace(',','.');return /^(?:\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN}
+function numberOf(k){const el=$('#'+k),s=el?.value.normalize('NFKC').trim().replace(',','.');return (el?.dataset.number==='int'?/^\d+$/:/^(?:\d+\.?\d*|\.\d+)$/).test(s)?Number(s):NaN}
 function fresh(make,previous){
  let next;
  for(let i=0;i<20;i++){
@@ -657,7 +657,7 @@ function teacher(){
  </div>
  <h3>分享教具</h3><div class="choices">
  ${btn('copy',imageLabel('link','複製連結'),'chip')}
- <a class="chip" href="index.html" download="${info.title}.html">${imageLabel('download','下載單頁')}</a></div>`)
+ <a class="chip" href="${escapeHTML(location.href.split('#')[0])}" download="${info.title}.html">${imageLabel('download','下載單頁')}</a></div>`)
 }
 function solution(){
  modal(`<h2>看看解法</h2><div id="solution" class="box">${game.solution()}</div><div class="center">${btn('hideAnswer','收起解法','btn primary')}</div>`)
@@ -710,6 +710,7 @@ function run(options){
  document.body.dataset.app=info.id;
  Object.entries(info.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
  $('h1').textContent=info.title;
+ if(location.protocol==='file:'&&!location.pathname.includes('/apps/'+info.id+'/'))$('#home').href='https://hkluiml.github.io/maths-lab/';
  $('#home').innerHTML=icon('home');guide.innerHTML=icon('help');
  $('#reset').innerHTML=icon('reset');$('#answer').innerHTML=icon('eye');
  $('#explore').innerHTML=imageLabel('compass',info.exploreLabel||'探索');

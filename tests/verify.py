@@ -3,7 +3,7 @@ import contextlib, datetime, functools, http.server, io, json, os, subprocess, s
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from PIL import Image
-import flows
+import flows, importlib
 ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/'docs'
 EVIDENCE=ROOT/'evidence'
@@ -143,7 +143,9 @@ class Test:
             self.click('#exitInset' if self.count('#exitInset') else '#full')
             self.p.wait_for_function("!document.fullscreenElement&&!document.body.classList.contains('inset')")
         self.click('#reset')
-        getattr(flows,name.replace('-','_'))(self)
+        fn=name.replace('-','_')
+        if hasattr(flows,fn):getattr(flows,fn)(self)
+        else:importlib.import_module('actions.'+fn).exercise(self)
         self.click('#explore')
         self.eq(self.attr('#explore','aria-pressed'),'true')
         self.eq(self.errors+self.console,[])

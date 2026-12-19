@@ -26,8 +26,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 194,
-      "bytes": 362761,
+      "navigation_ms": 190,
+      "bytes": 363035,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -39,7 +39,7 @@
     "tablet": {
       "status": "PASS",
       "assertions": 46,
-      "touch_actions": 34,
+      "touch_actions": 33,
       "layout": [
         {
           "mode": "explore",
@@ -58,8 +58,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 245,
-      "bytes": 362761,
+      "navigation_ms": 260,
+      "bytes": 363035,
       "errors": [],
       "browser": "webkit 26.5",
       "screen": [
@@ -71,7 +71,7 @@
     "phone": {
       "status": "PASS",
       "assertions": 46,
-      "touch_actions": 34,
+      "touch_actions": 33,
       "layout": [
         {
           "mode": "explore",
@@ -90,8 +90,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 200,
-      "bytes": 362761,
+      "navigation_ms": 130,
+      "bytes": 363035,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -101,5 +101,5 @@
       "touch": true
     }
   },
-  "date_utc": "2026-12-19T15:16:13+00:00"
+  "date_utc": "2026-12-19T15:29:55+00:00"
 }

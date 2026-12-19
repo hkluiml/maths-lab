@@ -72,6 +72,9 @@ const tests={
  assert(perimeter(forms[0])===14&&perimeter(forms[1])===16,'counterexample');
  `
 };
+for(const f of fs.readdirSync(path.join(__dirname,'maths')).sort()){
+ if(f.endsWith('.js'))tests[f.slice(0,-3)]=fs.readFileSync(path.join(__dirname,'maths',f),'utf8');
+}
 const report={};
 for(const [k,t] of Object.entries(tests)){
  if(process.argv.length>2&&!process.argv.slice(2).includes(k))continue;
