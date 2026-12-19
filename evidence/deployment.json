@@ -1,165 +1,189 @@
 {
   "base": "https://hkluiml.github.io/maths-lab/",
-  "tree": "4dc2f727e3335c1c628572c8bc522f674287ffdc",
-  "verified_utc": "2026-12-19T18:29:15+00:00",
+  "tree": "cfd8047a9549684112a87cf10d051b91f6d952b5",
+  "verified_utc": "2026-12-19T18:36:29+00:00",
   "method": "HTTPS via system CA, exact byte match, then Chromium navigation with fetched bodies",
-  "views": 9,
+  "views": 11,
   "errors": [],
   "paths": {
     "": {
-      "bytes": 376809,
-      "sha256": "891c24bce05b8ff38846dab277b1a2bc6eafac712c3b481886c2efd5f745f7b1",
-      "ms": 530,
+      "bytes": 381912,
+      "sha256": "f3ea136a88416ad7f6d61f566d24c99ce8d30d251d0e29edf5e304852269f445",
+      "ms": 379,
       "status": 200
     },
     "index.html": {
-      "bytes": 376809,
-      "sha256": "891c24bce05b8ff38846dab277b1a2bc6eafac712c3b481886c2efd5f745f7b1",
-      "ms": 496,
+      "bytes": 381912,
+      "sha256": "f3ea136a88416ad7f6d61f566d24c99ce8d30d251d0e29edf5e304852269f445",
+      "ms": 341,
       "status": 200
     },
     "teacher.html": {
-      "bytes": 407171,
-      "sha256": "33dee163438e8c7815e93cc2c73f02e4b078659bd9cc084fad09e2ed40003688",
-      "ms": 532,
+      "bytes": 409812,
+      "sha256": "4ecbd44a5a9435d5508c7a740f815034b60489cfde8074f01b66eab0c6dade83",
+      "ms": 337,
       "status": 200
     },
     "data/coverage.csv": {
-      "bytes": 42679,
-      "sha256": "4328b550867d197154625740faa407d9074163bc8f2223fbdd3a9f535cc1d307",
-      "ms": 455,
+      "bytes": 42712,
+      "sha256": "a29f8e26e295a6469cb481051b3cd74af0a410d9bbfc90fb68df04ddd1889c02",
+      "ms": 280,
       "status": 200
     },
     "data/tools.csv": {
-      "bytes": 6594,
-      "sha256": "d12948e69d4e8f1821c4f079bd183be193aecfcce842329e74e1eef688772942",
-      "ms": 462,
+      "bytes": 8308,
+      "sha256": "32d713b5e4808eae75234cf6e18786ccbf1b91a66baf6a5bc972a2426cccb9c4",
+      "ms": 279,
       "status": 200
     },
     "data/contents.csv": {
-      "bytes": 12737,
-      "sha256": "8734058ab7b660aa6fcdb00b0d0c86faa4798234da431efe67a94fb2aa8d8fea",
-      "ms": 215,
+      "bytes": 12872,
+      "sha256": "88fff3a2f0ac2b2490daa7de07158a9e948beb48d331b7e26b395605dc37bf04",
+      "ms": 237,
       "status": 200
     },
     "data/tools.json": {
-      "bytes": 11580,
-      "sha256": "2ebb0e6fc78240734118a21d0783b46d95a57fcbe81aea607bfc449459c0f749",
-      "ms": 217,
+      "bytes": 14487,
+      "sha256": "dbd8a89f02e9a17ada92ad06ba8232984ae0f4aa4ed8b0e46954c4d506cda3c7",
+      "ms": 230,
       "status": 200
     },
     "data/units.json": {
-      "bytes": 66082,
-      "sha256": "00546947451e2eea4dd0f4f3b16b26a87e5e83bed41022736b318000b8966b39",
-      "ms": 268,
+      "bytes": 66127,
+      "sha256": "a149018bddeead9373a3d9454d158cee11dcd079a352496490235992a4ccfc5c",
+      "ms": 135,
       "status": 200
     },
     "apps/ten/": {
       "bytes": 363035,
       "sha256": "173c67a56fa3dc4e8382d62cc2fde595b3daca10144d62eefb603d50734e5f1c",
-      "ms": 212,
+      "ms": 193,
       "status": 200
     },
     "apps/ten/index.html": {
       "bytes": 363035,
       "sha256": "173c67a56fa3dc4e8382d62cc2fde595b3daca10144d62eefb603d50734e5f1c",
-      "ms": 274,
+      "ms": 534,
       "status": 200
     },
     "apps/reef/": {
       "bytes": 364938,
       "sha256": "579ed9a0944848d1f549f8e1b99d66252af377aedd3d28206134a23fa354a474",
-      "ms": 493,
+      "ms": 421,
       "status": 200
     },
     "apps/reef/index.html": {
       "bytes": 364938,
       "sha256": "579ed9a0944848d1f549f8e1b99d66252af377aedd3d28206134a23fa354a474",
-      "ms": 493,
+      "ms": 209,
       "status": 200
     },
     "apps/garden/": {
       "bytes": 364523,
       "sha256": "5bb014339b139d64b763b7a069762305e2f83d1d9a22521499165006b0ab6464",
-      "ms": 245,
+      "ms": 144,
       "status": 200
     },
     "apps/garden/index.html": {
       "bytes": 364523,
       "sha256": "5bb014339b139d64b763b7a069762305e2f83d1d9a22521499165006b0ab6464",
-      "ms": 246,
+      "ms": 163,
       "status": 200
     },
     "apps/balance/": {
       "bytes": 363655,
       "sha256": "519537276faba1cb6d76b9ee457edab89bba42f6935cc26a62989d15850a3b88",
-      "ms": 248,
+      "ms": 244,
       "status": 200
     },
     "apps/balance/index.html": {
       "bytes": 363655,
       "sha256": "519537276faba1cb6d76b9ee457edab89bba42f6935cc26a62989d15850a3b88",
-      "ms": 458,
+      "ms": 187,
       "status": 200
     },
     "apps/tide/": {
       "bytes": 367985,
       "sha256": "48941c9161fd4ec26b79ef659a7b059b62f194970de94191eb2df946f2d39f17",
-      "ms": 446,
+      "ms": 265,
       "status": 200
     },
     "apps/tide/index.html": {
       "bytes": 367985,
       "sha256": "48941c9161fd4ec26b79ef659a7b059b62f194970de94191eb2df946f2d39f17",
-      "ms": 398,
+      "ms": 222,
       "status": 200
     },
     "apps/speed/": {
       "bytes": 363946,
       "sha256": "47a94ebf4c98b81acf270d6fddbb159448af609935f143d8fb769ee457941c21",
-      "ms": 254,
+      "ms": 322,
       "status": 200
     },
     "apps/speed/index.html": {
       "bytes": 363946,
       "sha256": "47a94ebf4c98b81acf270d6fddbb159448af609935f143d8fb769ee457941c21",
-      "ms": 294,
+      "ms": 289,
       "status": 200
     },
     "apps/cubes/": {
       "bytes": 363565,
       "sha256": "2752b46a5a394c76543694bcf85426789ccf210131539558e5f9121a232f4064",
-      "ms": 288,
+      "ms": 293,
       "status": 200
     },
     "apps/cubes/index.html": {
       "bytes": 363565,
       "sha256": "2752b46a5a394c76543694bcf85426789ccf210131539558e5f9121a232f4064",
-      "ms": 225,
+      "ms": 317,
       "status": 200
     },
     "apps/ruler/": {
       "bytes": 361070,
       "sha256": "53a2e903c09685ae968d46b91de09b350ae78c2f370cdcd116d20f6c26fb070b",
-      "ms": 266,
+      "ms": 167,
       "status": 200
     },
     "apps/ruler/index.html": {
       "bytes": 361070,
       "sha256": "53a2e903c09685ae968d46b91de09b350ae78c2f370cdcd116d20f6c26fb070b",
-      "ms": 367,
+      "ms": 310,
       "status": 200
     },
     "apps/fold/": {
       "bytes": 362398,
       "sha256": "3705b02d3f3787fca200ed645c923a9cb80ee4b0245739ccef9ffac34e590465",
-      "ms": 241,
+      "ms": 275,
       "status": 200
     },
     "apps/fold/index.html": {
       "bytes": 362398,
       "sha256": "3705b02d3f3787fca200ed645c923a9cb80ee4b0245739ccef9ffac34e590465",
-      "ms": 229,
+      "ms": 297,
+      "status": 200
+    },
+    "apps/tripod/": {
+      "bytes": 363627,
+      "sha256": "3a3a7cbdf857e5490b3259e51c2391600a55ed937359f4b2d843172d92639c8f",
+      "ms": 539,
+      "status": 200
+    },
+    "apps/tripod/index.html": {
+      "bytes": 363627,
+      "sha256": "3a3a7cbdf857e5490b3259e51c2391600a55ed937359f4b2d843172d92639c8f",
+      "ms": 158,
+      "status": 200
+    },
+    "apps/routes/": {
+      "bytes": 363463,
+      "sha256": "53ebc84ccddebd2274e61e6b26fcb5b87c27a49db888fe3b93b7dee47f6dfeec",
+      "ms": 186,
+      "status": 200
+    },
+    "apps/routes/index.html": {
+      "bytes": 363463,
+      "sha256": "53ebc84ccddebd2274e61e6b26fcb5b87c27a49db888fe3b93b7dee47f6dfeec",
+      "ms": 150,
       "status": 200
     }
   }
