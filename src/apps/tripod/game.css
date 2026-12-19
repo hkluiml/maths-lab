@@ -1,0 +1,68 @@
+#stage{overflow:hidden}
+.hills{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hills svg{width:100%;height:100%;opacity:.87}
+.camp{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(395px,1fr);align-items:center;gap:3vw;width:min(92%,1520px);margin:auto}
+.sketchTent,.choicesT{display:flex;align-items:center;flex-direction:column;gap:clamp(14px,2.5dvh,32px)}
+.tent{width:100%;height:calc(var(--available) - 115px);min-height:292px;max-height:610px}
+.motionT{width:90%;max-width:540px;background:#fffdf4d9;padding:8px 16px 10px 10px;border-radius:24px;gap:20px}
+.motionT input{width:100%;flex:1;min-width:0;--track:#a1c88d}
+.choicesT{background:#fffdf2f2;border:4px solid white;border-radius:36px;padding:clamp(18px,2.9vw,38px) 18px;box-shadow:0 7px 0 #43634b32}
+.rods{flex-direction:column;gap:10px}
+.rods .stepper{position:relative;padding-left:77px}
+.rods .stepper:before{content:'';position:absolute;left:11px;width:50px;height:15px;border:3px solid #885239;background:#ff9961;border-radius:99px}
+.rods .stepper:nth-child(2):before{background:#6ed3da}
+.rods .stepper:nth-child(3):before{background:#ffcf58}
+.rods .stepper output{min-width:2.4em}
+#observeT{font-size:clamp(19px,1.65vw,26px);text-align:center;color:#176651}
+.choicesT .wrap{gap:9px}
+.choicesT .wrap .btn{font-size:17px;background:#fbebd2;color:#75421f}
+.namesT .chip{font-size:21px}
+.missingT b{font-size:27px}
+@media(max-width:1100px){
+ .camp{width:96%;gap:12px;grid-template-columns:minmax(0,1fr) minmax(351px,.8fr)}
+ .choicesT{padding:18px 12px;border-radius:25px}
+ .choicesT .wrap .btn{padding-inline:12px}
+}
+@media(max-width:845px) and (orientation:portrait){
+ .hills svg{width:150%;max-width:none;height:auto}
+ .camp{display:flex;flex-direction:column;width:100%}
+ .sketchTent{width:94%;gap:5px}
+ .tent{height:min(60vw,calc(var(--available) - 392px));min-height:187px}
+ .challenge .tent{height:min(60vw,calc(var(--available) - 314px))}
+ .choicesT{padding:15px;gap:15px;width:min(96%,570px)}
+ .rods{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-top:22px}
+ .rods .stepper{padding:3px;gap:0;justify-content:space-between}
+ .rods .stepper:before{left:50%;top:-26px;transform:translateX(-50%);height:10px;width:46px}
+ .rods .stepper output{min-width:0}
+ .rods .stepper button{min-width:37px}
+ .motionT{padding:4px 12px 8px 5px}
+ .choicesT .wrap{gap:8px}
+ .choicesT .wrap .btn{font-size:16px;padding-inline:10px}
+ .namesT .chip{font-size:18px}
+}
+@media(max-width:455px){
+ .choicesT{padding:13px 8px 16px}
+ #stage .choicesT h2{font-size:22px}
+ .rods .stepper button{min-width:31px}
+ .rods .stepper output{font-size:19px}
+ .choicesT .wrap .btn{font-size:15px;padding:6px 8px}
+ .tent{min-height:172px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .tent{height:calc(var(--available) - 79px);min-height:160px}
+ .sketchTent,.choicesT{gap:7px}
+ .motionT{padding:4px 6px 7px;gap:7px}
+ #stage .choicesT h2{font-size:19px}
+ .camp{grid-template-columns:1fr 355px;gap:8px}
+ .choicesT{padding:8px}
+ .rods{flex-direction:row;padding-top:23px;gap:5px}
+ .rods .stepper{padding:0;gap:0}
+ .rods .stepper:before{top:-22px;left:26px;height:9px}
+ .rods .stepper button{min-width:35px;min-height:38px}
+ .rods .stepper output{font-size:16px;min-width:23px}
+ .choicesT .wrap .btn,.motionT .btn,.namesT .chip{min-height:39px;font-size:15px;padding-inline:8px}
+ #observeT{font-size:15px}
+}
+
+.rods .stepper:nth-child(n):before{background:var(--rod)}
+@media(max-width:845px) and (orientation:portrait){.hills{background:linear-gradient(#c2f0fd 0%,#d4f7fa 43%,#a9d377 43%,#9ed279)}.hills svg{width:175%}}

@@ -1,0 +1,96 @@
+#stage{overflow:hidden}
+.rw{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(422px,1fr);gap:3.5vw;width:min(94%,1510px);align-items:center;margin:auto;padding-block:8px}
+.yard{display:grid;grid-template-columns:repeat(7,1fr);background:#3f5c6c;padding:clamp(9px,1.3vw,20px);gap:clamp(6px,.8vw,14px);border-radius:28px;box-shadow:0 7px #233f56,0 14px 0 #ebc88e;position:relative;isolation:isolate}
+.yard.groupYard{grid-template-columns:repeat(6,1fr)}
+.station{position:relative;background:#fdf8e8;border-radius:15px;font-size:clamp(23px,min(3.2vw,4.55dvh),42px);font-weight:900;line-height:1.05;min-height:clamp(49px,calc((var(--available) - 178px)/6),86px);border:0;box-shadow:0 3px 0 #a3b8bb;transition:background .16s,transform .16s}
+.station.a{background:#ffd4a7;color:#802e1a;box-shadow:0 4px #dc693b}
+.station.b{background:#a6e3ff;color:#12496e;box-shadow:0 4px #4191d8}
+.station.a.b{background:#fff28e;color:#462060;box-shadow:0 4px #b98b2a}
+.station.a::before,.station.b::after{content:"";position:absolute;left:9%;top:9%;width:.32em;height:.32em;border-radius:50%;background:#cc4126}
+.station.b::after{left:auto;right:9%;background:#2366b3;border-radius:2px}
+.station[aria-pressed=true]{outline:4px solid #52fabe;outline-offset:1px;z-index:1;transform:scale(1.03)}
+.station.hit:active{transform:scale(.95)}
+.legend{margin-top:24px;gap:25px;font-size:18px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span:before{content:'';display:inline-block;width:.79em;height:.79em;border-radius:50%;background:#cc4126}
+.legend span:nth-child(2):before{background:#2366b3;border-radius:2px}
+.legend span:nth-child(3):before{background:#fff28e;border:2px solid #ab7b06}
+.platform{display:flex;flex-direction:column;align-items:center;gap:clamp(13px,2.8dvh,34px)}
+.platform .segment button{font-size:clamp(20px,1.9vw,30px)}
+.platform h2{color:#25475e}
+.trains{width:100%;align-items:stretch;gap:14px}
+.trainData{background:#fffff4e6;border-radius:26px;box-shadow:0 5px var(--line);padding:12px 7px 16px;flex:1;text-align:center;min-width:0;color:var(--line)}
+.coach0{--line:#a73726;--crate:#ef7651;--wash:#ffe6d9;--accent:#ad3826}
+.coach1{--line:#17507d;--crate:#3a93d0}
+.engine{flex-direction:column;gap:4px}
+.locomotive{width:clamp(112px,10.3vw,177px)}
+.mathTrain{font-size:clamp(17px,1.57vw,25px);margin-top:10px;line-height:1.28;min-height:1.3em}
+.trainData strong{font-size:clamp(32px,3.6vw,52px);line-height:1}
+.parcelLine{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;margin:10px auto 0}
+.cargo{display:block;background:var(--crate);height:16px;width:12px;border-radius:3px;border:1px solid var(--line)}
+.cargo.first:not(:first-child){margin-left:6px}
+.cargo.extra{background:#fff;border:2px dashed var(--line)}
+#consoleTrain{text-align:center;min-height:1.4em;font-size:clamp(19px,1.7vw,27px)}
+@media(max-width:1050px){
+ .rw{grid-template-columns:1.26fr 1fr;gap:2.5vw;width:96%}
+ .station{border-radius:10px}
+ .platform{gap:17px}
+ .trainData{padding-inline:6px}
+ .trainData .stepper button{min-width:39px}
+}
+@media(max-width:865px) and (orientation:portrait){
+ .rw{display:flex;flex-direction:column;gap:15px;padding:3px 0}
+ .numbersRail{width:min(95%,570px)}
+ .platform{display:contents}
+ .platform>:first-child{order:-2}.platform>.trains{order:-1}
+ .trains{width:min(98%,630px)}
+ .trainData{padding:5px 10px 9px}
+ .engine{flex-direction:row}
+ .locomotive{width:88px}
+ .mathTrain{margin:4px 0 0}
+ .station{min-height:clamp(40px,5.15dvh,58px)}
+ .legend{margin-top:18px;font-size:16px}
+ .yard{border-radius:19px;gap:8px;padding:11px;box-shadow:0 5px #233f56,0 9px #ebc88e}
+}
+@media(max-width:560px){
+ .platform .segment button{font-size:17px}
+ .rw{gap:12px;padding-block:8px}
+ .trains{gap:9px}
+ .engine{flex-direction:column;gap:0}
+ .trainData{padding:1px 4px 6px;border-radius:19px}
+ .locomotive{width:70px}
+ .challenge .engine{flex-direction:row;gap:12px}
+ .trainData .stepper{padding:1px}
+ .mathTrain{font-size:16px}
+ .cargo{width:8px;height:12px}
+ .parcelLine{margin-top:4px}
+ .station{min-height:42px;font-size:21px}
+ .numbersRail{width:98%}
+ .station[aria-pressed=true]{outline-width:3px;outline-offset:0}
+ .station.a:before,.station.b:after{width:6px;height:6px}
+ .yard{padding:9px;gap:7px}
+ .legend{font-size:15px}
+ .platform h2{font-size:20px}
+ #consoleTrain{font-size:17px}
+}
+@media(max-width:370px){.yard{gap:5px;padding:6px}.station{font-size:19px;min-height:39px}.trainData .stepper button{min-width:36px}}
+@media(max-height:550px) and (orientation:landscape){
+ .rw{gap:2vw;width:98%;grid-template-columns:1.2fr 1fr}
+ .yard{grid-template-columns:repeat(7,1fr);padding:6px;gap:6px;border-radius:15px;box-shadow:0 4px #233f56}
+ .station{min-height:33px;font-size:20px}
+ .legend{font-size:14px;margin-top:9px}
+ .trainData{padding:0 4px 5px}
+ .locomotive{width:72px}
+ .challenge .engine{flex-direction:row}
+ .trainData .stepper{padding:0}
+ .trainData .stepper button{min-height:36px}
+ .trains{gap:8px}.mathTrain{font-size:15px;margin-top:2px}
+ .platform{gap:8px}
+ .platform .btn,.platform .segment button{font-size:16px;min-height:39px}
+ .platform #consoleTrain{font-size:15px}
+}
+
+.parcelLine{gap:5px 7px}
+.bundle{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:min(100%,calc(var(--n)*14px));gap:1px}
+.bundle .cargo{width:100%;min-width:0}
+@media(max-width:560px){.bundle{width:min(100%,calc(var(--n)*10px))}}
