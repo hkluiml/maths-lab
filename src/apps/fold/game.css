@@ -1,0 +1,74 @@
+.papercut{width:min(94%,1540px);margin:auto;display:grid;align-items:center;grid-template-columns:minmax(0,1.65fr) minmax(355px,1fr);gap:3.3vw;padding-block:6px}
+.sheet,.paperSettings,.sides{display:flex;flex-direction:column;align-items:center;gap:clamp(11px,2.1dvh,26px)}
+.sheet{position:relative}
+.sheet::before,.sheet::after{content:'';position:absolute;width:17%;height:28px;top:-4px;left:0;transform:translate(-15%,-15%) rotate(-26deg);background:repeating-linear-gradient(-35deg,#ffca5dd2,#ffca5dd2 8px,#ffe191d1 8px,#ffe191d1 16px);z-index:1;pointer-events:none}
+.sheet::after{left:auto;right:0;transform:translate(15%,-15%) rotate(26deg)}
+#paper{display:block;width:100%;height:auto;max-height:calc(var(--available) - 145px);filter:drop-shadow(0 7px 0 #5c436328);overflow:visible}
+#point:hover circle+circle{fill:#fff283}
+.paperSettings{position:relative;gap:clamp(12px,2.55dvh,33px)}
+.paperSettings .segment{background:#fffaf2}
+.paperSettings .segment button{padding-inline:.78em}
+.paperSettings h2{color:#593973}
+.foldSlider{width:100%;margin-top:8px}
+.foldSlider input,.shiftControl input{flex:1;min-width:0;--track:#c6aedb}
+.shiftControl{width:min(90%,360px);font-size:21px;color:#4b3867}
+.sides{gap:clamp(7px,1.2dvh,14px)}
+.sides span{font-size:clamp(19px,1.84vw,26px);width:2.4em;text-align:center}
+.sides .stepper{padding:3px}
+.sides .stepper output{min-width:2.7em}
+#formula,.squareAnswer{font-size:clamp(22px,2.08vw,33px);font-weight:900}
+.squareAnswer input{width:4em}
+#interpret{font-size:clamp(17px,1.55vw,25px);text-align:center;color:#4a395b}
+.paperSettings small{font-size:16px;color:#644970}
+.paperSettings [data-act=formula]{min-width:164px;white-space:nowrap}
+@media(max-width:1100px){
+ .papercut{width:95%;gap:2vw}
+ .paperSettings .segment button{font-size:17px}
+}
+@media(max-width:850px) and (orientation:portrait){
+ .papercut{display:flex;flex-direction:column;gap:20px;padding:21px 0 10px}
+ .sheet{width:100%;max-width:735px}
+ .paperSettings{gap:12px;width:100%}
+ .sides{display:flex;flex-direction:row;gap:9px}
+ .sides .row{flex-direction:column;gap:4px}
+ .sides .stepper output{min-width:1.7em}
+ .foldSlider{gap:9px}
+ .sheet{gap:10px}
+ .shiftControl{width:min(100%,520px)}
+}
+@media(max-width:590px){
+ .sheet::before,.sheet::after{height:18px;width:20%}
+ .papercut{gap:17px}
+ .shiftControl{font-size:18px}
+ .sides{width:100%;justify-content:center;gap:6px}
+ .sides .row{width:31%}
+ .sides .stepper{width:100%;justify-content:space-between;padding:1px;gap:0}
+ .sides .stepper button{min-width:36px}
+ .sides .stepper output{min-width:16px}
+ .sides span{font-size:16px}
+ .foldSlider .btn{font-size:16px;padding:5px 11px}
+ .paperSettings .segment button{font-size:16px;padding-inline:11px}
+ #formula{font-size:20px}.paperSettings small{font-size:14px}
+ #paper text{font-size:35px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .papercut{width:97%;gap:1vw;grid-template-columns:1fr 345px}
+ #paper{max-height:calc(var(--available) - 77px)}
+ .sheet{gap:5px}
+ .sheet::before,.sheet::after{height:17px}
+ .sides{flex-direction:row;gap:9px}
+ .sides .row{flex-direction:column;gap:2px}
+ .sides .row>span{font-size:15px}
+ .sides .stepper{padding:1px;gap:1px}
+ .sides .stepper button{min-width:35px;min-height:38px}
+ .sides .stepper output{min-width:18px;font-size:18px}
+ .paperSettings{gap:6px}.paperSettings small{display:none}
+ .paperSettings .segment button,.foldSlider .btn{font-size:15px;padding:5px 9px;min-height:40px}
+ #formula{font-size:17px}.paperSettings .btn{min-height:39px;padding:4px 9px}
+ #interpret{font-size:15px}.shiftControl{font-size:16px}
+}
+
+#stage{overflow:hidden}
+@media(max-width:850px) and (orientation:portrait){
+ .sheet::after{right:2%}.sheet::before{left:2%}
+}
