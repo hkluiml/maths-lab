@@ -1,5 +1,5 @@
 {
-  "date_utc": "2026-12-19T23:01:32+00:00",
+  "date_utc": "2026-12-19T23:09:26+00:00",
   "status": "PASS",
   "browser": "Chromium 151.0.7922.34",
   "viewport": [
@@ -162,6 +162,20 @@
       "reset": true
     },
     "pegs": {
+      "plain": true,
+      "pens": 4,
+      "palette": true,
+      "challenge": true,
+      "reset": true
+    },
+    "summit": {
+      "plain": true,
+      "pens": 4,
+      "palette": true,
+      "challenge": true,
+      "reset": true
+    },
+    "ribbon": {
       "plain": true,
       "pens": 4,
       "palette": true,

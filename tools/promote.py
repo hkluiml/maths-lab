@@ -8,6 +8,9 @@ for key in sys.argv[1:]:
     data=json.loads((root/'evidence'/(key+'.json')).read_text())
     assert a['status']=='待測試'
     assert data['math']['cases']>0
+    wide=json.loads((root/'evidence/landscape'/(key+'.json')).read_text())
+    assert len(wide['screens'])==5 and not wide['errors'] and wide['status']=='PASS'
+    assert all(not item['failures'] for item in wide['screens'].values())
     assert set(data['views'])=={'desktop','tablet','ipad-touch'}
     for k,r in data['views'].items():
         assert r['status']=='PASS' and not r['errors'] and r['assertions']>0

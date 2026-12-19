@@ -1,0 +1,105 @@
+{
+  "math": {
+    "count": 26990,
+    "cases": 3510
+  },
+  "views": {
+    "desktop": {
+      "status": "PASS",
+      "assertions": 80,
+      "touch_actions": 0,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "navigation_ms": 705,
+      "bytes": 370288,
+      "errors": [],
+      "browser": "chromium 151.0.7922.34",
+      "screen": [
+        1280,
+        720
+      ],
+      "touch": false
+    },
+    "tablet": {
+      "status": "PASS",
+      "assertions": 78,
+      "touch_actions": 43,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "navigation_ms": 515,
+      "bytes": 370288,
+      "errors": [],
+      "browser": "webkit 26.5",
+      "screen": [
+        1024,
+        768
+      ],
+      "touch": true
+    },
+    "ipad-touch": {
+      "status": "PASS",
+      "assertions": 78,
+      "touch_actions": 53,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1180,
+          "height": 820,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1180,
+          "height": 820,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "navigation_ms": 311,
+      "bytes": 370288,
+      "errors": [],
+      "browser": "chromium 151.0.7922.34",
+      "screen": [
+        1180,
+        820
+      ],
+      "touch": true
+    }
+  },
+  "date_utc": "2026-12-19T23:05:30+00:00"
+}

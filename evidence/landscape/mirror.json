@@ -1,37 +1,37 @@
 {
   "browser": "WebKit 26.5",
-  "date_utc": "2026-12-19T22:57:47+00:00",
+  "date_utc": "2026-12-19T23:01:50+00:00",
   "status": "PASS",
   "screens": {
     "1024x665": {
       "failures": [],
       "small": [],
-      "views": 10,
-      "controls": 888
+      "views": 5,
+      "controls": 426
     },
     "1133x744": {
       "failures": [],
       "small": [],
-      "views": 10,
-      "controls": 888
+      "views": 5,
+      "controls": 426
     },
     "1180x704": {
       "failures": [],
       "small": [],
-      "views": 10,
-      "controls": 888
+      "views": 5,
+      "controls": 426
     },
     "1194x834": {
       "failures": [],
       "small": [],
-      "views": 10,
-      "controls": 888
+      "views": 5,
+      "controls": 426
     },
     "1366x1024": {
       "failures": [],
       "small": [],
-      "views": 10,
-      "controls": 888
+      "views": 5,
+      "controls": 426
     }
   },
   "errors": []

@@ -55,6 +55,9 @@ def main():
             p.locator('[data-open="'+a['id']+'"]').click()
             p.wait_for_selector('#stage>*',state='attached',timeout=6000)
             assert p.locator('h1').inner_text()==a['title']
+            assert p.locator('#explore').is_visible() and p.locator('#challenge').is_visible()
+            assert p.locator('#lessonNav, [data-act=openScenes]').count()==0
+            assert p.locator('#ink').is_visible()
             p.locator('#challenge').click()
             assert p.locator('#rail').is_visible()
             p.locator('#home').click()

@@ -6,8 +6,7 @@
   "views": {
     "desktop": {
       "status": "PASS",
-      "scenes": 6,
-      "assertions": 132,
+      "assertions": 86,
       "touch_actions": 0,
       "layout": [
         {
@@ -27,8 +26,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 144,
-      "bytes": 378894,
+      "navigation_ms": 211,
+      "bytes": 372218,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -39,9 +38,8 @@
     },
     "tablet": {
       "status": "PASS",
-      "scenes": 6,
-      "assertions": 113,
-      "touch_actions": 66,
+      "assertions": 84,
+      "touch_actions": 53,
       "layout": [
         {
           "mode": "explore",
@@ -60,8 +58,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 379,
-      "bytes": 378894,
+      "navigation_ms": 294,
+      "bytes": 372218,
       "errors": [],
       "browser": "webkit 26.5",
       "screen": [
@@ -72,9 +70,8 @@
     },
     "ipad-touch": {
       "status": "PASS",
-      "scenes": 6,
-      "assertions": 113,
-      "touch_actions": 71,
+      "assertions": 84,
+      "touch_actions": 58,
       "layout": [
         {
           "mode": "explore",
@@ -93,8 +90,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 310,
-      "bytes": 378894,
+      "navigation_ms": 101,
+      "bytes": 372218,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -104,5 +101,5 @@
       "touch": true
     }
   },
-  "date_utc": "2026-12-19T22:53:14+00:00"
+  "date_utc": "2026-12-19T23:09:36+00:00"
 }

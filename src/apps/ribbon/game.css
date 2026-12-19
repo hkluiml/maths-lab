@@ -1,0 +1,32 @@
+.wrapR{display:flex;flex-direction:column;gap:clamp(9px,2dvh,24px);align-items:center;margin:auto;padding:6px 0;width:min(97%,1480px)}
+.ribbonTop,.lengthR,.ribbonFoot,.restR,.solveR{display:flex;align-items:center;justify-content:center;gap:clamp(15px,2.7vw,46px)}
+.giftR{width:clamp(70px,10dvh,133px);max-height:95px}
+.lengthR{gap:10px;font-size:clamp(23px,2.4vw,36px);background:white;color:var(--accent);border-radius:20px;border:3px solid #f7a6bb;padding:6px 21px;box-shadow:0 4px #e68e96}
+.lengthR span{font-size:.79em}
+.lengthR b{font-size:1.27em}
+.shortR{color:#116a69;border-color:#63d4c3;box-shadow:0 4px #6eb9a7}
+.plankR{width:99%;padding:9px 0 15px;background:#fffdf6;border-color:#cb8554;border-width:6px;box-shadow:0 7px #a65c31;display:flex;flex-direction:column;align-items:center;gap:6px}
+.measureR{width:100%;height:clamp(200px,calc(var(--available) - 320px),425px);touch-action:none}
+.ribbonFoot{font-size:clamp(26px,min(3.3vw,5.2dvh),50px);min-height:clamp(78px,11dvh,130px);width:100%;white-space:nowrap;color:#632341}
+.ansR{font-size:1.08em}
+.ansR b{background:white;padding:.15em .32em;border-radius:14px;display:inline-block}
+.restR{font-size:.93em;gap:12px}
+.zoomR{display:flex;box-shadow:0 0 0 3px #9a5421;border-radius:8px;width:clamp(138px,15vw,280px);height:clamp(43px,5.2dvh,72px);overflow:hidden;background:white}
+.zoomR i{flex:1;border-right:1.5px solid #a36543}
+.zoomR i:last-child{border-right:0}
+.solidR{background:#ffac30}
+#modalContent .editR{margin:24px 0;gap:40px}
+.editR>.row{gap:8px;font-size:39px}
+.presetsR{gap:10px;margin:28px auto}
+.presetsR button{font-size:27px;min-width:71px;padding:6px 17px;background:var(--wash)}
+.solveR{font-size:clamp(20px,2.15vw,32px)}
+.optionR{font-size:clamp(23px,2.1vw,33px);padding:7px 21px;min-height:63px}
+@media(max-height:749px) and (orientation:landscape){
+ .wrapR{gap:11px}
+ .lengthR{padding-block:4px}
+ .measureR{height:clamp(178px,calc(var(--available) - 285px),370px)}
+ .plankR{padding:6px 0 10px}
+ .ribbonFoot{min-height:72px}
+ .challenge .lengthR{font-size:22px}
+ .challenge .giftR{width:66px}
+}
