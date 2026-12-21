@@ -53,7 +53,7 @@ function active(){
   if(mode==='stars'&&!saved.has(a.id)||mode==='recent'&&!recent.includes(a.id))return false;
   const unitKeys=curriculum(a,strands.value);
   if(!unitKeys.length||topic.value&&a.topic!==topic.value)return false;
-  let bag=[a.title,a.topic,a.keywords,a.objective,a.activity,...unitKeys.flatMap(k=>[k,...topics[k],yearText(+k[0]),'p'+k[0],'小'+k[0]])].join(' ').normalize('NFKC').toLowerCase();
+  let bag=[a.title,a.topic,a.keywords,a.objective,a.activity,lessonTerms[a.id]||'',...unitKeys.flatMap(k=>[k,...topics[k],yearText(+k[0]),'p'+k[0],'小'+k[0]])].join(' ').normalize('NFKC').toLowerCase();
   return q.every(t=>bag.includes(t))
  });
  return mode==='recent'?a.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id)):a;

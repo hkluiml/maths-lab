@@ -1,12 +1,15 @@
 const grade=y=>'小'+'〇一二三四五六'[y],q=$('#q'),yr=$('#year'),st=$('#strand'),show=$('#show'),list=$('#items');
 const byID=new Map(apps.map(a=>[a.id,a])),byCode=new Map(units.map(u=>[u.code,u]));
-const books=units.flatMap(u=>u.books.map(([b,j,t])=>({b,j,t,u}))).sort((x,y)=>x.u.year-y.u.year||'上下'.indexOf(x.b[1])-'上下'.indexOf(y.b[1])||x.j-y.j);
+const books=units.flatMap(u=>u.books.map(([b,j,t])=>{
+ const exact=u.lessons?.[b+'-'+j];
+ return {b,j,t,guide:exact?.guide,u:exact?{...u,apps:exact.apps}:u}
+})).sort((x,y)=>x.u.year-y.u.year||'上下'.indexOf(x.b[1])-'上下'.indexOf(y.b[1])||x.j-y.j);
 const initQuery=new URL(location.href).searchParams;
 let mode=['tools','books'].includes(initQuery.get('view'))?initQuery.get('view'):'map';
 const labels={
  map:['coverage','項','97 項包括五個範疇的 79 個單位、6 個進階學習單位和 12 個增潤課題。配對只代表相關目標。'],
  tools:['tools','件','按教具名稱查看目標、操作和易錯處。按「課程依據」查看測試狀態的說明。'],
- books:['contents','課','每課列出主要對應的課程單位。教具可能只適用於同一單位的部分課次，選用前請核對目標。']
+ books:['contents','課','小一 34 課各有課堂提問及按課題選配的教具。其餘年級列出同一課程單位的相關教具，選用前請核對目標。']
 };
 function sources(){
  modal(`<h2>課程依據</h2>
@@ -34,8 +37,11 @@ function unit(u,b){
  const badge=u.apps.length?`<small class="ok">${u.apps.length} 件教具</small>`:u.prior?'<small class="prior">原站已有</small>':'<small class="crumb">未配對</small>';
  const ref=`<p class="ref">${b?u.code+' '+u.name+' · ':''}${grade(u.year)} · ${u.strand} · 第 ${u.page} 頁 · ${u.hours==='-'?'選用':u.hours+' 小時'}</p>`;
  const teach=dl([['學習目標',u.goal],['可能誤解',u.trap],['學習難點',u.load],['示範與追問',u.teach],['選用建議',u.choice],['教材對照',u.books.map(([t,j,n])=>`${t} 第${j}課　${n}`).join('<br>')||'跨課題安排']]);
+ const links=u.apps.length?`<div class="toolrow">${u.apps.map(i=>link(byID.get(i))).join('')}</div>`:'';
+ if(b?.guide)return entry(b.b,`第${b.j}課　${b.t}`,badge,ref+links+
+   dl([['本課提問',escapeHTML(b.guide)],['單位目標',u.goal],['可能誤解',u.trap],['學習難點',u.load],['選用建議',u.choice]]));
  const prior=u.prior?`<div class="stub">${u.prior} · <a target="_blank" rel="noopener" href="https://github.com/hkluiml/maths-lab/blob/main/notes/p2-inventory.md">查閱已有教具</a></div>`:'';
- return entry(b?b.b:u.code,b?`第${b.j}課　${b.t}`:u.name,badge,ref+teach+prior+(u.apps.length?`<div class="toolrow">${u.apps.map(i=>link(byID.get(i))).join('')}</div>`:''))
+ return entry(b?b.b:u.code,b?`第${b.j}課　${b.t}`:u.name,badge,ref+teach+prior+links)
 }
 function app(a){
  return entry(a.years.map(grade).join(' · '),a.title,`<small class="state">${a.status}</small>`,
@@ -51,10 +57,11 @@ function render(){
  const bag=u=>[grade(u.year),u.code,u.name,u.strand,u.goal,...u.apps.map(i=>byID.get(i).title)].join(' ');
  let html=[];
  if(mode==='map')html=units.filter(u=>filter(u)&&match(bag(u)+' '+u.books.map(([t,j,s])=>t+' 第'+j+'課 '+s).join(' '))).map(u=>unit(u));
- if(mode==='books')html=books.filter(b=>filter(b.u)&&match(bag(b.u)+' '+b.b+' 第'+b.j+'課 '+b.t)).map(b=>unit(b.u,b));
+ if(mode==='books')html=books.filter(b=>filter(b.u)&&match(bag(b.u)+' '+b.b+'第'+b.j+'課 '+b.t+' '+(b.guide||''))).map(b=>unit(b.u,b));
  if(mode==='tools')html=apps.filter(a=>a.units.some(k=>valid(byCode.get(k)))&&match([a.title,a.topic,a.keywords,a.objective,...a.units.map(k=>bag(byCode.get(k)))].join(' '))).map(app);
  $('#count').textContent=`共 ${html.length} ${n}`;
- $('#csv').href='data/'+file+'.csv';$('#csv').innerHTML=imageLabel('download','完整 CSV');
+ const first=mode==='books'&&yr.value==='1';
+ $('#csv').href='data/'+(first?'primary1':file)+'.csv';$('#csv').innerHTML=imageLabel('download',first?'小一 CSV':'完整 CSV');
  $('#note').textContent=note;
  list.innerHTML=html.join('')||'<p class="no"><button class="btn primary" data-all>清除篩選</button></p>';
 }

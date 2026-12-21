@@ -25,7 +25,7 @@ def fetch(key):
     return body,mimetype,dict(bytes=len(body),sha256=digest,ms=round(1000*(time.monotonic()-start)),status=200)
 def main():
     apps=json.loads(published_file('data/tools.json'))
-    paths=['','index.html','teacher.html','data/coverage.csv','data/tools.csv','data/contents.csv','data/tools.json','data/units.json','?grade=1','teacher.html?grade=1&view=books','teacher.html?grade=1&view=tools']
+    paths=['','index.html','teacher.html','data/coverage.csv','data/tools.csv','data/contents.csv','data/primary1.csv','data/tools.json','data/units.json','?grade=1','teacher.html?grade=1&view=books','teacher.html?grade=1&view=tools']
     for a in apps:paths.extend(['apps/'+a['id']+'/','apps/'+a['id']+'/index.html'])
     pages={}
     with ThreadPoolExecutor(max_workers=5) as pool:

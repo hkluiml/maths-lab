@@ -60,14 +60,39 @@ def catalog(units):
             units[k]['apps'].append(a['id'])
         apps.append(a)
     return sorted(apps,key=lambda a:a['order'])
+def lesson_links(units):
+    lessons={(b,j): (r,t) for r in units.values() for b,j,t in r['books']}
+    linked=set()
+    search=defaultdict(list)
+    for b,num,selected,guide in table('lesson-links'):
+        key=(b,int(num))
+        assert key in lessons and key not in linked and guide,key
+        linked.add(key)
+        r,t=lessons[key]
+        ids=selected.split(',') if selected else []
+        assert set(ids).issubset(r['apps']) and len(ids)==len(set(ids)),(key,ids,r['apps'])
+        r.setdefault('lessons',{})[b+'-'+str(key[1])]=dict(apps=ids,guide=guide)
+        for k in ids:
+            search[k].append(f'{b}第{num}課 {t}')
+    assert {k for k in lessons if k[0][0]=='1'}.issubset(linked)
+    return {k:' '.join(v) for k,v in search.items()}
 def exports(units,apps):
     index={a['id']:a for a in apps}
     def names(r):
         return '、'.join(index[i]['title'] for i in r['apps'])
     export_csv('data/coverage.csv',['級別','範疇或類別','課程編號','官方名稱','學習內容印刷起頁','參考小時','教材對應','學習目標摘要','可診斷的錯誤想法','認知負荷來源','策略與追問','教學媒介選擇','原站參考','新教具（部分目標）','開發情況'],
       [[r['year'],r['strand'],r['code'],r['name'],r['page'],r['hours'],'、'.join(f'{b} {j} {t}' for b,j,t in r['books']) or '跨課題',r['goal'],r['trap'],r['load'],r['teach'],r['choice'],r['prior'],names(r),'有新教具' if r['apps'] else '沿用原站' if r['prior'] else '未設獨立教具'] for r in units.values()])
-    export_csv('data/contents.csv',['冊別','課次','目錄課題','主要單位','官方名稱','新教具（所屬單位）','原站參考'],
-       sorted([[b,j,t,r['code'],r['name'],names(r),r['prior']] for r in units.values() for b,j,t in r['books']],key=lambda r:(r[0],r[1])))
+    headers=['冊別','課次','目錄課題','主要單位','官方名稱','新教具','原站參考','配對範圍','課堂操作和提問','試用站連結']
+    rows=[]
+    for r in units.values():
+        for b,j,t in r['books']:
+            detail=r.get('lessons',{}).get(b+'-'+str(j))
+            matched=detail or r
+            urls=' '.join('https://hkluiml.github.io/maths-lab/apps/'+i+'/' for i in matched['apps'])
+            rows.append([b,j,t,r['code'],r['name'],names(matched),r['prior'],'本課' if detail else '所屬單位',matched.get('guide',''),urls])
+    rows.sort(key=lambda row:(row[0],row[1]))
+    export_csv('data/contents.csv',headers,rows)
+    export_csv('data/primary1.csv',headers,[row for row in rows if row[0][0]=='1'])
     export_csv('data/tools.csv',['教具','課題','狀態','年級','單位','學習目標','操作','易錯提醒','相對路徑'],
        [[a['title'],a['topic'],a['status'],'、'.join(map(str,a['years'])),'、'.join(a['units']),a['objective'],a['activity'],a['trap'],'apps/'+a['id']+'/index.html'] for a in apps])
     save('data/units.json',json.dumps(list(units.values()),ensure_ascii=False,indent=1))
@@ -95,6 +120,7 @@ def page(title,html,css,code,fonts,mobile='#f3f8ef'):
 def build():
     units=make_units()
     apps=catalog(units)
+    lesson_terms=lesson_links(units)
     exports(units,apps)
     fonts=font_css()
     arts=''
@@ -113,6 +139,7 @@ def build():
         if not (SRC/'home'/(k+'.html')).exists():continue
         code='const apps='+js(apps)+';\n'
         if k=='index':
+            code+='const lessonTerms='+js(lesson_terms)+';\n'
             code+='const topics='+js({k:[r['strand'],r['name']] for k,r in units.items() if r['apps']})+';\n'
             art_names=list(dict.fromkeys(['panda','boat','bus']+[key for a in apps for key in a.get('art',[])]))
             code+='\n'.join(read('art/'+key+'.js') for key in art_names)+'\nconst covers={};\n'+arts

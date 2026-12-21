@@ -4,7 +4,7 @@
 
 [試用站網址](https://hkluiml.github.io/maths-lab/) · [教師專區](https://hkluiml.github.io/maths-lab/teacher.html) · [開發及上線紀錄](PROGRESS.md) · [按批次下載網頁](https://github.com/hkluiml/maths-lab/archive/refs/heads/gh-pages.zip)
 
-[小一教具](https://hkluiml.github.io/maths-lab/?grade=1) · [小一 34 課](https://hkluiml.github.io/maths-lab/teacher.html?grade=1&view=books) · [小一教師指引](https://hkluiml.github.io/maths-lab/teacher.html?grade=1&view=tools)
+[小一教具](https://hkluiml.github.io/maths-lab/?grade=1) · [小一 34 課](https://hkluiml.github.io/maths-lab/teacher.html?grade=1&view=books) · [小一教師指引](https://hkluiml.github.io/maths-lab/teacher.html?grade=1&view=tools) · [小一對照表及提問](docs/data/primary1.csv)
 
 ## 上課前
 
@@ -18,7 +18,7 @@
 
 [課程覆蓋表](docs/data/coverage.csv) · [238 課教材對照](docs/data/contents.csv) · [教具功能、目標和狀態](docs/data/tools.csv) · [依據和教學取捨](notes/sources.md) · [小二現有教具清單](notes/p2-inventory.md)
 
-CSV 使用 UTF-8 BOM。教師專區的每一項可展開查閱。目標為摘要，配對某課程編號只表示教具支援當中指定的內容。
+CSV 使用 UTF-8 BOM。小一 34 課按課次選配教具，各有課堂操作及提問，可在教具入口或教師專區搜尋「1上A第4課」等冊別課次。其餘課次標明配對範圍。教師專區的每一項可展開查閱。目標為摘要，配對某課程編號只表示教具支援當中指定的內容。
 
 ## 建置和驗證
 
