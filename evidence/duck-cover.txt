@@ -1,0 +1,7 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+0 Enter OK
+0 Space OK
+0 tap OK
+1 Enter OK
+1 Space OK
+1 tap OK

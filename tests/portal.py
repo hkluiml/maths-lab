@@ -2,7 +2,7 @@
 from verify import *
 def shot(t,name):
     t.p.evaluate('document.fonts.ready')
-    data=t.p.screenshot(animations='disabled')
+    data=t.p.screenshot(animations='disabled',timeout=15000)
     dest=EVIDENCE/'views/portal'
     dest.mkdir(exist_ok=True,parents=True)
     Image.open(io.BytesIO(data)).convert('RGB').save(dest/(name+'-'+t.view+'.webp'),quality=87)
@@ -17,6 +17,11 @@ def check(t,base):
     t.eq(p.eval_on_selector_all('.openApp','els=>els.map(e=>e.getAttribute("href"))'),['apps/'+a['id']+'/index.html' for a in catalog])
     load=p.evaluate("Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd)")
     shot(t,'home')
+    t.ok(t.count('.picture .cover')>=min(6,n))
+    p.locator('.portalCard').last.scroll_into_view_if_needed()
+    p.locator('.portalCard').last.locator('.picture .cover').wait_for(state='visible',timeout=10000)
+    t.ok(p.locator('.portalCard').last.locator('.picture .cover').bounding_box()['width']>180)
+    p.evaluate('window.scrollTo(0,0)')
     t.click('#recent')
     t.eq(t.count('.empty'),1)
     t.click('[data-all]')
@@ -122,7 +127,8 @@ def main():
                 results[view]=res
                 print(view,res,flush=True)
             except Exception:
-                p.screenshot(path=TEMP/('portal-'+view+'-error.png'))
+                traceback.print_exc()
+                p.screenshot(path=TEMP/('portal-'+view+'-error.png'),timeout=15000)
                 print(t.errors,t.console)
                 raise
             finally:browser.close()

@@ -1,11 +1,11 @@
 {
-  "date_utc": "2026-12-21T17:42:47+00:00",
+  "date_utc": "2026-12-21T17:56:05+00:00",
   "views": {
     "desktop": {
       "status": "PASS",
       "actions": 0,
-      "assertions": 46,
-      "load_ms": 1104,
+      "assertions": 48,
+      "load_ms": 976,
       "browser_errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -16,8 +16,8 @@
     "tablet": {
       "status": "PASS",
       "actions": 27,
-      "assertions": 46,
-      "load_ms": 3259,
+      "assertions": 48,
+      "load_ms": 1374,
       "browser_errors": [],
       "browser": "webkit 26.5",
       "screen": [
@@ -28,8 +28,8 @@
     "ipad-touch": {
       "status": "PASS",
       "actions": 27,
-      "assertions": 46,
-      "load_ms": 973,
+      "assertions": 48,
+      "load_ms": 849,
       "browser_errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [

@@ -42,7 +42,7 @@ h1 span:nth-child(5){transform:rotate(-4deg);color:#7860cf}
 .portalCard{min-width:0;position:relative;background:#fff;border-radius:29px;border:5px solid white;box-shadow:0 5px 0 #e8dcc6,0 13px 23px #826e4820;transition:transform .24s,box-shadow .24s}
 .portalCard:hover{transform:translateY(-4px);box-shadow:0 6px 0 #e8dcc6,0 17px 24px #826e4828}
 .openApp{display:block;border-radius:24px}
-.picture{position:relative;overflow:hidden;border-radius:23px 23px 17px 17px;background:#e5f7fa}
+.picture{position:relative;overflow:hidden;aspect-ratio:360/190;border-radius:23px 23px 17px 17px;background:#e5f7fa}
 .cover{width:100%;height:auto;display:block;transition:transform .36s}
 .openApp:hover .cover{transform:scale(1.035)}
 .gradeTag{position:absolute;left:11px;top:12px;display:inline-block;border-radius:22px;padding:5px 12px;font-size:clamp(14px,1.2vw,18px);background:#fffffff0;box-shadow:0 3px 6px #1f395215}

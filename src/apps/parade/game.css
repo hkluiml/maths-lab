@@ -1,0 +1,22 @@
+.festQ{width:min(97vw,1650px);margin:auto;height:var(--available);padding:9px 0 10px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(15px,2.5dvh,29px)}
+.boothQ,.signsQ,.targetQ,.checkQ{gap:clamp(14px,2vw,37px)}
+.boothQ .packQ{font-size:clamp(20px,2vw,36px);gap:10px}
+.boothQ .segment button{font-size:clamp(19px,1.9vw,32px)}
+.fieldQ{flex:auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.avenueQ{aspect-ratio:1112/365;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:29px;overflow:hidden;border:5px solid white;background:#a6e6ff;box-shadow:0 7px #4d9e6a61}
+.marchQ{cursor:pointer}
+.marchQ[aria-pressed=true]{cursor:grab}
+.signsQ .btn,.checkQ .btn{font-size:clamp(20px,2vw,36px)}
+.signsQ [aria-pressed=true]{background:#ad4050;color:#fff}
+.whichQ{display:flex;gap:.4em;align-items:center;justify-content:center;font-size:clamp(28px,min(3.35vw,5.4dvh),58px);background:#fffdf2;color:#a9324a;padding:.1em .53em;border-radius:25px;line-height:1.14;min-width:6.3em;box-shadow:0 5px #9950302e}
+.whichQ b{font-size:1.35em;min-width:1em;text-align:center}
+.signsQ .round{min-width:54px}
+.targetQ{font-size:clamp(28px,3vw,55px)}
+.targetQ .whichQ{min-width:4.6em;font-size:1.04em}
+@media(max-height:740px){.festQ{gap:13px;padding:4px 0 6px}.boothQ .segment button{padding-block:5px}.checkQ .btn{padding-block:.42em}}
+
+.marchQ[aria-pressed=false] .pickQ{visibility:hidden}
+.marchQ[aria-pressed=true] .tagQ{fill:#ad4050}
+.marchQ[aria-pressed=true] .indexQ{fill:#fff}
+.avenueQ{touch-action:none}
+

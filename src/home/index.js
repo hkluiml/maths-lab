@@ -59,7 +59,23 @@ function active(){
  return mode==='recent'?a.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id)):a;
 }
 function route(a){return 'apps/'+a.id+'/index.html'}
-function cover(a){return svg('0 0 360 190',covers[a.id](),'cover')}
+const drawnCovers=new Map();
+function cover(a){
+ if(!drawnCovers.has(a.id))drawnCovers.set(a.id,svg('0 0 360 190',covers[a.id](),'cover'));
+ return drawnCovers.get(a.id)
+}
+const coverWatch=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  const tile=entry.target;
+  if(!entry.isIntersecting||!tile.isConnected)continue;
+  const app=apps.find(a=>a.id===tile.dataset.waiting);
+  if(app){
+   tile.insertAdjacentHTML('afterbegin',cover(app));
+   tile.removeAttribute('data-waiting')
+  }
+  coverWatch.unobserve(tile)
+ }
+},{rootMargin:'490px 0px'});
 function school(a){return a.years.map(yearText).join(' · ')}
 function drawCards(){
  const list=active();
@@ -70,9 +86,10 @@ function drawCards(){
  bar.hidden=!(mode||year||phrase||strands.value||topic.value);
  bar.innerHTML=`<span>${mode==='recent'?'最近使用':mode==='stars'?'我的收藏':year?yearText(year):'搜尋結果'}　${list.length} 件</span><button id="clear" class="chip">${icon('close',18)} 顯示全部</button>`;
  $('#resultCount').textContent=`共有 ${list.length} 件教具`;
- cards.innerHTML=list.map(a=>`<article class="portalCard" data-id="${a.id}">
+ coverWatch?.disconnect();
+ cards.innerHTML=list.map((a,i)=>`<article class="portalCard" data-id="${a.id}">
  <a class="openApp" href="${route(a)}" data-open="${a.id}" aria-label="開啟${a.title}">
-  <div class="picture">${cover(a)}<span class="gradeTag" style="color:${yearColors[a.years[0]]}">${school(a)}</span></div>
+  <div class="picture"${i<6||!coverWatch?'':` data-waiting="${a.id}"`}>${i<6||!coverWatch?cover(a):''}<span class="gradeTag" style="color:${yearColors[a.years[0]]}">${school(a)}</span></div>
   <div class="nameBox"><h2>${a.title}</h2><span>${a.topic}</span></div>
  </a>
  <button class="mark round" data-star="${a.id}" aria-label="收藏${a.title}" aria-pressed="${saved.has(a.id)}">${icon('star',24)}</button>
@@ -80,6 +97,7 @@ function drawCards(){
  </article>`).join('')||
  `<div class="empty">${svg('-105 -108 210 191',panda(0,0,.98,{rot:-9}))}<h2>${mode==='stars'&&!saved.size?'按星星收藏喜愛的教具':mode==='recent'&&!recent.length?'開啟過的教具會放在這裏':'找不到相符的教具'}</h2>
  <button class="btn primary" data-all>顯示全部</button></div>`;
+ if(coverWatch)$$('[data-waiting]',cards).forEach(el=>coverWatch.observe(el));
  try{sessionStorage.setItem('lab.filters',JSON.stringify({year,mode,phrase,s:strands.value,t:topic.value}))}catch{}
 }
 function preview(a){
