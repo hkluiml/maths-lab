@@ -1,0 +1,30 @@
+.lab:before{content:'';position:absolute;z-index:-1;inset:0 0 auto;height:115px;background:repeating-linear-gradient(90deg,#f895833b 0 62px,#fff7ce57 62px 124px);mask-image:linear-gradient(black,transparent)}
+.factoryC{display:grid;grid-template-columns:2.05fr 1fr;gap:2.5vw;align-items:center;margin:auto;width:min(95%,1580px);padding:9px 0}
+.benchC{display:flex;flex-direction:column;gap:clamp(13px,2.5dvh,27px);align-items:center}
+.orderC{gap:2.1vw}
+.orderC .segment button{font-size:clamp(19px,1.8vw,28px)}
+.numbersC,.numbersC button{font-size:clamp(30px,min(3.4vw,5.6dvh),48px);font-weight:900;line-height:1.1}
+.numbersC button{padding:6px 13px 6px 20px;border-radius:20px;color:#b52e53;gap:5px}
+.numbersC button:last-child{color:#106f92}
+.mouldC{width:100%;padding:7px;border:5px solid #b16b3a;background:#d9935d;border-radius:33px;box-shadow:0 7px #8d512e;width:min(100%,calc((var(--available) - 214px)*1.87))}
+.batchC{width:100%;display:block;touch-action:none}
+.toolsC{gap:18px;min-height:54px}
+.toolsC .btn,.toolsC strong{font-size:clamp(20px,1.9vw,28px)}
+.toolsC strong{color:#764525}
+.notepadC{padding:clamp(13px,2dvh,24px) 1.45vw;display:flex;flex-direction:column;gap:2.5dvh;align-items:center;background:#fffdf3}
+.verticalC{width:98%;display:grid;grid-template-columns:.55fr 1fr 1fr;align-items:center;justify-items:center;line-height:1.07;text-align:center;font-size:clamp(52px,min(6.45vw,10.2dvh),102px);font-weight:950}
+.verticalC small{color:#73412d;font-size:.38em;line-height:1.45}
+.verticalC .ruleC{grid-column:1/-1;width:100%;height:5px;border-radius:6px;background:#654b49;margin:.1em 0 .15em}
+#carryC{height:1.37em;font-size:.56em;min-width:1.4em;display:grid;place-items:center;border-radius:.35em;color:#883312}
+#carryC:not(:empty){background:#ffd661;box-shadow:0 3px #dd8b37;animation:pop .3s}
+.littleC{border-radius:22px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#ffe8d4;padding:8px 4px;font-size:clamp(17px,1.6vw,26px);color:#913d29}
+.littleC svg{width:26%}
+.optionsC{width:100%;gap:8px}
+.optionsC .btn{font-size:clamp(24px,2.55vw,39px);flex:1;padding:7px 3px;background:var(--wash);color:var(--accent)}
+@media(max-height:727px) and (orientation:landscape){
+ .factoryC{padding:3px 0;gap:1.9vw}
+ .benchC{gap:16px}
+ .mouldC{width:min(100%,calc((var(--available) - 190px)*1.87))}
+ .challenge .verticalC{font-size:9.8dvh}
+ .notepadC{gap:1.5dvh}
+}

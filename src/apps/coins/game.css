@@ -1,0 +1,60 @@
+.counterK{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:min(95%,1530px);margin:auto;gap:clamp(12px,2dvh,27px);min-height:calc(var(--available) - 3px);padding:7px 0 8px}
+.switchK{gap:3vw}
+.switchK .segment button,.switchK .btn,.fromK .segment button{font-size:clamp(18px,1.7vw,29px)}
+.saleK,.pairK,.recogniseK{display:flex;align-items:stretch;justify-content:center;gap:2vw;width:100%;height:clamp(260px,calc(var(--available) - 305px),490px)}
+.challenge .saleK{height:clamp(235px,calc(var(--available) - 221px),570px)}
+.recogniseK{height:clamp(270px,calc(var(--available) - 125px),620px)}
+.askK{gap:3vw}
+.askK .btn{font-size:clamp(24px,2.5vw,44px)}
+.stallK,.trayK,.coinLightK{position:relative;border:6px solid #ab6128;border-radius:32px;box-shadow:0 7px #83431e;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.coinLightK{flex-direction:row;gap:1vw;width:43%;background:radial-gradient(ellipse at 40% 28%,#fff,#fff5dd);border-color:#fff9ed;box-shadow:0 7px #d5a868;padding:8px 12px}
+.coinLightK[aria-pressed=true]{border-color:#198375;box-shadow:0 7px #116a64}
+.coinLightK div{display:grid;justify-items:center;gap:1vw}
+.coinLightK b{font-size:clamp(34px,4vw,64px);white-space:nowrap}
+.coinLightK span{background:#ffdd82;padding:4px 14px;font-size:clamp(23px,2.3vw,41px);border-radius:13px;min-width:3.6em;white-space:nowrap}
+.coinLightK .largeK{width:54%;height:84%;animation:pop .22s}
+.recogniseK .largeK{width:78%}
+.stallK,.fromK{width:32%;background:#fff2ca}
+.stallK{gap:5px;padding:37px 10px 9px}
+.eavesK{position:absolute;top:-9px;left:-12px;right:-12px;height:clamp(32px,5.2dvh,62px);border-radius:18px;background:repeating-linear-gradient(90deg,#ff744e 0 40px,#fff2b6 40px 80px);box-shadow:inset 0 -7px #92332732,0 3px #804a2757}
+.shopK{width:96%;min-height:0;flex:1}
+.priceK{display:flex;align-items:center;justify-content:center;border-radius:18px;background:#fffef4;border:3px solid #f9bc62;gap:12px;font-size:clamp(35px,min(4.2vw,6.35dvh),70px);color:#a53b1a;line-height:1.1;min-height:54px;padding:5px 22px;font-weight:900}
+.sayK{font-size:clamp(18px,1.7vw,29px);color:#084f50;background:#cef4df;min-height:46px;line-height:1.1}
+.editK strong{font-size:48px;color:#92371b}
+.editK>.row{font-size:25px}
+.fromK{gap:10px;justify-content:space-evenly;padding:9px}
+.fromK.trayK{flex:0 0 34%;background:#fff7d4}
+.fromK .largeK{width:70%;min-height:0;flex:1}
+.fromK strong,.summaryK{font-size:clamp(23px,2.15vw,37px)}
+.equalsK{font-size:clamp(41px,5vw,77px);align-self:center;color:#77431e}
+.trayK{flex:1;min-width:0;background:#f7c477;padding:11px;gap:10px}
+.insideK{width:100%;min-height:0;flex:1;background:#ffebbc;border-radius:23px;box-shadow:inset 0 4px #9e571c55;display:flex;justify-content:center;gap:5px;align-items:center;flex-wrap:wrap;align-content:center}
+#trayK.hoverK .insideK{outline:5px solid #299974;background:#fffadf}
+.dropK{font-size:clamp(22px,2.25vw,35px);color:#865928}
+.looseK{height:min(95%,146px);width:18%;min-width:44px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.doubleK .looseK{height:46%}
+.looseK .moneyK{width:100%;height:100%;min-height:0}
+.compactK .looseK{height:min(98%,125px);width:12%}
+.compactK .looseK span{white-space:nowrap;font-size:clamp(16px,1.7vw,26px);color:#643b23}
+.newK{animation:cashDrop .24s ease-out}
+@keyframes cashDrop{from{transform:translateY(14px);opacity:.35}}
+.summaryK{gap:2vw;color:#613d22;min-height:48px}
+.sumK{font-size:1em;line-height:1.1;padding:8px 16px}
+.walletK{gap:min(1.25vw,28px);padding:10px 18px;background:#fffdf3;border:4px solid #eaaf63;border-radius:28px;box-shadow:0 6px #ba743a;min-width:50%}
+.payK{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:clamp(18px,1.8vw,30px);line-height:1.3;color:#633f1e;min-height:44px;min-width:44px}
+.payK .moneyK{width:clamp(65px,min(10.2vw,13.4dvh),147px)}
+.ghostK{position:fixed;left:0;top:0;z-index:10;pointer-events:none;width:80px;filter:drop-shadow(0 8px 6px #704c3a52)}
+.answerCoinK{width:156px;margin:12px auto}
+.sampleK{margin:14px auto}
+.sampleK svg{width:70px}
+@media(max-height:740px) and (orientation:landscape){
+ .counterK{gap:12px;padding:6px 0 10px}
+ .walletK{padding-block:7px}
+ .payK .moneyK{width:min(9vw,11.5dvh)}
+ .saleK,.pairK{height:clamp(231px,calc(var(--available) - 259px),430px)}
+ .challenge .saleK{height:clamp(224px,calc(var(--available) - 191px),390px)}
+ .stallK{padding-top:28px}
+ .sayK{min-height:44px}
+ .fromK,.trayK{gap:6px;padding:8px}
+}
+.equalsK{min-width:1em;text-align:center}.equalsK small{font-size:.43em;display:block}
