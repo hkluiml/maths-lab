@@ -1,0 +1,40 @@
+.valleyH{position:relative;height:var(--available);width:min(96vw,calc(1.94 * var(--available)),1610px);margin:auto;display:grid;grid-template-rows:1fr auto;gap:1.6dvh;padding:3px 0 2px}
+.skyH{position:absolute;left:0;top:6%;width:100%;opacity:.67;pointer-events:none}
+.clocksH{position:relative;display:grid;min-height:0;grid-template-columns:minmax(0,1fr) minmax(28%,282px) minmax(0,1fr);gap:1.8vw;justify-content:center}
+.stationH,.stubH{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;gap:clamp(6px,1.25dvh,18px)}
+.dialH{min-height:0;flex:1;display:grid;place-items:center;width:100%;grid-template-rows:minmax(0,1fr)}
+.clockH{aspect-ratio:1;max-height:100%;height:100%;width:100%;filter:drop-shadow(0 7px 0 #17467522)}
+.captionH{background:#fff;box-shadow:0 4px #27445526;border-radius:21px;font-size:clamp(19px,1.86vw,30px);gap:.55em;padding:5px .45em 5px .7em;white-space:nowrap;min-height:58px}
+.captionH span[id]{font-size:clamp(28px,2.85vw,48px);color:#12717e}
+.finishH .captionH span[id]{color:#bb293a}
+.timeBtnH{padding:1px .45em;min-height:46px;border-radius:15px;background:var(--wash);display:flex;align-items:center;gap:.38em;color:var(--accent)}
+.finishH .timeBtnH{background:#ffeaeb;color:#b8353d}
+.cardH{border-radius:25px;background:#fffaf0;border:4px solid white;box-shadow:0 6px 0 #d5a166;text-align:center;min-width:84%;padding:4px 8px 12px}
+.stubH{gap:clamp(13px,2.75dvh,33px)}
+.stubH .segment button{font-size:clamp(18px,1.7vw,28px)}
+.shadeH{background:#e3edf6;box-shadow:none}
+.changeH{background:#ffdc91;box-shadow:0 3px #e1a659;color:#803d1c}
+.overH{font-size:clamp(20px,1.9vw,31px);border-bottom:3px dashed #e8ca9b;padding-bottom:6px;margin-bottom:4px}
+.durationH{font-size:clamp(24px,2.3vw,39px);color:#79421e;gap:.53em;white-space:nowrap}
+#gapH{font-size:1.92em;line-height:1.25;color:#ad470e;vertical-align:-.07em}
+.driveH{min-width:6.2em;font-size:clamp(20px,2vw,34px);padding-block:.45em}
+.choicesH{gap:8px}
+.choicesH .btn{font-size:clamp(23px,2.28vw,35px);padding-inline:.44em;min-width:2.8em;white-space:nowrap}
+.setH{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:7px}
+.setH .btn{font-size:clamp(21px,2vw,30px);padding-inline:6px;background:#e5f2f9}
+.setH .primary{background:var(--accent)}
+.railH{z-index:1;max-width:100%;width:100%;margin:auto}
+.journeyH{width:100%;height:auto;aspect-ratio:1178/199;border-radius:20px;overflow:hidden}
+@media(max-height:760px){
+ .valleyH{gap:1.2dvh}
+ .stubH{gap:11px}
+ .overH{padding-bottom:4px}
+ .cardH{padding:4px 8px 8px}
+ .stationH{gap:3px}
+ .choicesH .btn{padding-block:8px}
+}
+.pinH{background:#f9eaff;color:#6d3499;font-size:clamp(17px,1.65vw,27px);padding-inline:.62em}
+.motorH{gap:.65vw}
+.motorH .driveH{min-width:5.4em;padding-inline:.6em}
+@media(max-width:1100px){.motorH .driveH{font-size:19px}}
+
