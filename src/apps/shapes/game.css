@@ -1,0 +1,22 @@
+.rackP{display:grid;grid-template-columns:clamp(100px,13vw,185px) minmax(0,min(54vw,calc(var(--available) - 14px))) clamp(217px,22vw,355px);align-items:center;justify-content:center;gap:clamp(16px,2.9vw,44px);width:96vw;height:var(--available);margin:auto;min-height:0}
+.plateP{width:100%;position:relative;filter:drop-shadow(0 8px 0 #9869364b)}
+.geoP{width:100%;aspect-ratio:1;touch-action:none}
+.edgeP{cursor:pointer}
+.gripP{cursor:grab}.gripP:active{cursor:grabbing}
+.paletteP,.adjustP{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2dvh,28px)}
+.paletteP{padding:.8em;width:max-content;margin:auto;background:#61994833;border-radius:30px;gap:clamp(9px,1.5dvh,17px)}
+.pieceP{display:flex;align-items:center;justify-content:center;background:#fffdf5;border-radius:22px;box-shadow:0 5px #36523632;min-height:52px;min-width:70px;padding:2px 10px}
+.pieceP[aria-pressed=true]{outline:4px solid var(--accent);background:white}
+.previewP{height:clamp(50px,10dvh,105px);width:auto;aspect-ratio:1}
+.challenge .pieceP{width:100%;border-radius:18px;gap:.36em;font-size:clamp(18px,1.7vw,25px);white-space:nowrap;padding-right:.75em}
+.challenge .paletteP{padding:9px;gap:clamp(9px,1.6dvh,15px)}
+.challenge .previewP{height:clamp(40px,7.1dvh,72px)}
+.pairP{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:clamp(10px,1.1vw,16px)}
+.pairP .btn{font-size:clamp(18px,1.73vw,28px);padding-inline:.48em;min-height:50px}
+.pairP .ico{width:1.1em}
+.friendP{width:74%;max-height:15dvh;margin-bottom:-2dvh}
+.nameP,.amountP{width:100%;font-size:clamp(26px,2.55vw,46px);line-height:1.2;padding:.42em .34em;text-align:center}
+.nameP{font-size:clamp(34px,3.16vw,54px);background:white;border-radius:24px;color:#125952}
+.amountP:not(button){background:#ffdb76;border-radius:16px;color:#634322}
+@media(max-width:1070px){.challenge .rackP{grid-template-columns:158px minmax(0,min(52vw,calc(var(--available) - 14px))) 219px;gap:1.8vw}}
+@media(max-height:690px){.paletteP{padding:8px}.challenge .paletteP{gap:9px}.challenge .pieceP{min-height:48px}.pieceP{border-radius:17px}.nameP,.amountP{padding-block:.32em}}
