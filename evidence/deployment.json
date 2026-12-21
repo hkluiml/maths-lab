@@ -1,471 +1,495 @@
 {
   "base": "https://hkluiml.github.io/maths-lab/",
-  "tree": "c26ab825a5979e449121d76621e47c05aed9c139",
-  "verified_utc": "2026-12-21T17:46:48+00:00",
+  "tree": "f55ac881981e124854a40392cce5e7a4e4af308a",
+  "verified_utc": "2026-12-21T22:11:46+00:00",
   "method": "HTTPS via system CA, exact byte match, then Chromium navigation with fetched bodies",
-  "views": 33,
+  "views": 35,
   "errors": [],
   "paths": {
     "": {
-      "bytes": 434951,
-      "sha256": "32324341d58caab35e348cf5cdafccbec04916af09d98aca9cd3071c4d3a1b6f",
-      "ms": 879,
+      "bytes": 443063,
+      "sha256": "c79b395435d7bcfcaf86e0c7e65f115d16421969ed3ca8c2c5cc840259745576",
+      "ms": 682,
       "status": 200
     },
     "index.html": {
-      "bytes": 434951,
-      "sha256": "32324341d58caab35e348cf5cdafccbec04916af09d98aca9cd3071c4d3a1b6f",
-      "ms": 766,
+      "bytes": 443063,
+      "sha256": "c79b395435d7bcfcaf86e0c7e65f115d16421969ed3ca8c2c5cc840259745576",
+      "ms": 678,
       "status": 200
     },
     "teacher.html": {
-      "bytes": 429319,
-      "sha256": "d8a8987bcff75ffe621410c5b3c13efb7074ed5f1f9ec5deb7a5e717943732a5",
-      "ms": 834,
+      "bytes": 431666,
+      "sha256": "bd54dbe539e859c67f2859287ceaebdf38aa62fa005d0b0f7c8e88e256bf5e5a",
+      "ms": 970,
       "status": 200
     },
     "data/coverage.csv": {
-      "bytes": 43060,
-      "sha256": "76bad50047ac14d1ea64d54ac9cdb504d78280bf3a156fc4e0d6306ffe30ffed",
-      "ms": 633,
+      "bytes": 43123,
+      "sha256": "5ffc9a237f051df14e53f155058e3a626ff7712569ac0fccafe98955d83a568e",
+      "ms": 847,
       "status": 200
     },
     "data/tools.csv": {
-      "bytes": 17734,
-      "sha256": "0c9b5dafed53c600868c9f1b86a45b2fafb62b98595f3c6a2329cfa42532aa01",
-      "ms": 599,
+      "bytes": 19066,
+      "sha256": "a05d4378bd618a7be9d6ddfce8d934d9b3db389729ccc3f5275b189b9ae886bc",
+      "ms": 774,
       "status": 200
     },
     "data/contents.csv": {
-      "bytes": 14294,
-      "sha256": "4aa123b07362a51c3f5022dc77b70fa4f8ba24e4269c5ae8cca174009a045ec0",
-      "ms": 448,
+      "bytes": 14600,
+      "sha256": "6ee6d38a6f9f6bac9d86d63be17e05b2f3708a5beea39bf343f886e91765059c",
+      "ms": 349,
       "status": 200
     },
     "data/tools.json": {
-      "bytes": 36059,
-      "sha256": "1372715ddd64ad1f70e174e1bb68457736ccfbd6d1f9899d745f6636fb329ef9",
-      "ms": 534,
+      "bytes": 38648,
+      "sha256": "261b654bc734e656f8c24e19229ea2d1d9dfde80032ce3af09acf4e6cd610778",
+      "ms": 336,
       "status": 200
     },
     "data/units.json": {
-      "bytes": 66581,
-      "sha256": "51474382efc04b00c05fbd6d8cacaf5f670f2a4a555d541d3be2c9f219e02000",
-      "ms": 433,
+      "bytes": 66644,
+      "sha256": "c0da5b2e1364d6085f3a1e9a986884ecadb919899971a817c029c6366c67f309",
+      "ms": 508,
       "status": 200
     },
     "?grade=1": {
-      "bytes": 434951,
-      "sha256": "32324341d58caab35e348cf5cdafccbec04916af09d98aca9cd3071c4d3a1b6f",
-      "ms": 399,
+      "bytes": 443063,
+      "sha256": "c79b395435d7bcfcaf86e0c7e65f115d16421969ed3ca8c2c5cc840259745576",
+      "ms": 328,
       "status": 200
     },
     "teacher.html?grade=1&view=books": {
-      "bytes": 429319,
-      "sha256": "d8a8987bcff75ffe621410c5b3c13efb7074ed5f1f9ec5deb7a5e717943732a5",
-      "ms": 397,
+      "bytes": 431666,
+      "sha256": "bd54dbe539e859c67f2859287ceaebdf38aa62fa005d0b0f7c8e88e256bf5e5a",
+      "ms": 469,
       "status": 200
     },
     "teacher.html?grade=1&view=tools": {
-      "bytes": 429319,
-      "sha256": "d8a8987bcff75ffe621410c5b3c13efb7074ed5f1f9ec5deb7a5e717943732a5",
-      "ms": 297,
+      "bytes": 431666,
+      "sha256": "bd54dbe539e859c67f2859287ceaebdf38aa62fa005d0b0f7c8e88e256bf5e5a",
+      "ms": 551,
       "status": 200
     },
     "apps/ten/": {
       "bytes": 369924,
       "sha256": "65480920af9d788b16f96e918774a1c13c2c82af9405c26d9ca98ccff082a51e",
-      "ms": 417,
+      "ms": 562,
       "status": 200
     },
     "apps/ten/index.html": {
       "bytes": 369924,
       "sha256": "65480920af9d788b16f96e918774a1c13c2c82af9405c26d9ca98ccff082a51e",
-      "ms": 283,
+      "ms": 734,
       "status": 200
     },
     "apps/reef/": {
       "bytes": 371794,
       "sha256": "3149e76d1cec28be0c29e722cec796bf795a5e7a009fa8bc070c1fe153e4ddde",
-      "ms": 313,
+      "ms": 372,
       "status": 200
     },
     "apps/reef/index.html": {
       "bytes": 371794,
       "sha256": "3149e76d1cec28be0c29e722cec796bf795a5e7a009fa8bc070c1fe153e4ddde",
-      "ms": 370,
+      "ms": 441,
       "status": 200
     },
     "apps/garden/": {
       "bytes": 371420,
       "sha256": "cce1559bffd1719baa8fbe8d2a0b55a030b085dad2b7957d43f0832da9f91217",
-      "ms": 402,
+      "ms": 361,
       "status": 200
     },
     "apps/garden/index.html": {
       "bytes": 371420,
       "sha256": "cce1559bffd1719baa8fbe8d2a0b55a030b085dad2b7957d43f0832da9f91217",
-      "ms": 400,
+      "ms": 485,
       "status": 200
     },
     "apps/balance/": {
       "bytes": 370450,
       "sha256": "5e1064add3add4a2d75ab97e3bd96a8dc72f07815ac3bd0fb2196a1e347fe9fe",
-      "ms": 345,
+      "ms": 394,
       "status": 200
     },
     "apps/balance/index.html": {
       "bytes": 370450,
       "sha256": "5e1064add3add4a2d75ab97e3bd96a8dc72f07815ac3bd0fb2196a1e347fe9fe",
-      "ms": 406,
+      "ms": 610,
       "status": 200
     },
     "apps/tide/": {
       "bytes": 374866,
       "sha256": "26975a60bd83b8f10c7ddf235c8fce9a7e10b2a25c88e9423952ae68e6a683d8",
-      "ms": 430,
+      "ms": 636,
       "status": 200
     },
     "apps/tide/index.html": {
       "bytes": 374866,
       "sha256": "26975a60bd83b8f10c7ddf235c8fce9a7e10b2a25c88e9423952ae68e6a683d8",
-      "ms": 375,
+      "ms": 589,
       "status": 200
     },
     "apps/speed/": {
       "bytes": 370817,
       "sha256": "f9c3ce5ff6e4c94cc21c9c646b4ceb08e7964209df75dd766cf60da79d61b938",
-      "ms": 320,
+      "ms": 566,
       "status": 200
     },
     "apps/speed/index.html": {
       "bytes": 370817,
       "sha256": "f9c3ce5ff6e4c94cc21c9c646b4ceb08e7964209df75dd766cf60da79d61b938",
-      "ms": 460,
+      "ms": 356,
       "status": 200
     },
     "apps/cubes/": {
       "bytes": 370387,
       "sha256": "aca71c67edd8e900df6804efe4baef8c36503caf36db0a9c57a7813b2ee0b281",
-      "ms": 311,
+      "ms": 510,
       "status": 200
     },
     "apps/cubes/index.html": {
       "bytes": 370387,
       "sha256": "aca71c67edd8e900df6804efe4baef8c36503caf36db0a9c57a7813b2ee0b281",
-      "ms": 293,
+      "ms": 350,
       "status": 200
     },
     "apps/ruler/": {
       "bytes": 367931,
       "sha256": "3c4954c1775f203af79f189790da0ce68fd5243d054cbd3e8ea901a8a34a4808",
-      "ms": 385,
+      "ms": 289,
       "status": 200
     },
     "apps/ruler/index.html": {
       "bytes": 367931,
       "sha256": "3c4954c1775f203af79f189790da0ce68fd5243d054cbd3e8ea901a8a34a4808",
-      "ms": 474,
+      "ms": 386,
       "status": 200
     },
     "apps/fold/": {
       "bytes": 369210,
       "sha256": "d859ad560e483d0c0bfd13ee8627b43ce0a9014d8a8c93e45aa294ba266d3a3f",
-      "ms": 387,
+      "ms": 417,
       "status": 200
     },
     "apps/fold/index.html": {
       "bytes": 369210,
       "sha256": "d859ad560e483d0c0bfd13ee8627b43ce0a9014d8a8c93e45aa294ba266d3a3f",
-      "ms": 358,
+      "ms": 356,
       "status": 200
     },
     "apps/tripod/": {
       "bytes": 370438,
       "sha256": "ad2214ea1f482ae119d31a3c248fc2b59c9b4e79779c98ea996ce9bde8a0cc2f",
-      "ms": 394,
+      "ms": 543,
       "status": 200
     },
     "apps/tripod/index.html": {
       "bytes": 370438,
       "sha256": "ad2214ea1f482ae119d31a3c248fc2b59c9b4e79779c98ea996ce9bde8a0cc2f",
-      "ms": 307,
+      "ms": 534,
       "status": 200
     },
     "apps/routes/": {
       "bytes": 370361,
       "sha256": "e669989b4f12d58d53258c9c55a2bead0c62ec89fd4289bb24422fcc70769ee1",
-      "ms": 302,
+      "ms": 363,
       "status": 200
     },
     "apps/routes/index.html": {
       "bytes": 370361,
       "sha256": "e669989b4f12d58d53258c9c55a2bead0c62ec89fd4289bb24422fcc70769ee1",
-      "ms": 337,
+      "ms": 551,
       "status": 200
     },
     "apps/clock/": {
       "bytes": 372218,
       "sha256": "240679acc0110b0baccecbbf7f10321de796f41ba4deaa15b5880545d22d3ec7",
-      "ms": 438,
+      "ms": 348,
       "status": 200
     },
     "apps/clock/index.html": {
       "bytes": 372218,
       "sha256": "240679acc0110b0baccecbbf7f10321de796f41ba4deaa15b5880545d22d3ec7",
-      "ms": 266,
+      "ms": 393,
       "status": 200
     },
     "apps/mirror/": {
       "bytes": 369992,
       "sha256": "b652ea9af57fc10b2a77b7280b9147aac499b134f2936cbf03f2e3c249bccac3",
-      "ms": 287,
+      "ms": 535,
       "status": 200
     },
     "apps/mirror/index.html": {
       "bytes": 369992,
       "sha256": "b652ea9af57fc10b2a77b7280b9147aac499b134f2936cbf03f2e3c249bccac3",
-      "ms": 350,
+      "ms": 441,
       "status": 200
     },
     "apps/wheel/": {
       "bytes": 370318,
       "sha256": "e225ccce6c05abd6d157225be0429eae3251b8e5e5dbcfb55df5b012df63cfea",
-      "ms": 419,
+      "ms": 449,
       "status": 200
     },
     "apps/wheel/index.html": {
       "bytes": 370318,
       "sha256": "e225ccce6c05abd6d157225be0429eae3251b8e5e5dbcfb55df5b012df63cfea",
-      "ms": 410,
+      "ms": 483,
       "status": 200
     },
     "apps/citrus/": {
       "bytes": 367436,
       "sha256": "687a1bba3c74ff0d6cca0c90ae974c6645058a122641aae510184d15314c5e8f",
-      "ms": 390,
+      "ms": 479,
       "status": 200
     },
     "apps/citrus/index.html": {
       "bytes": 367436,
       "sha256": "687a1bba3c74ff0d6cca0c90ae974c6645058a122641aae510184d15314c5e8f",
-      "ms": 398,
+      "ms": 559,
       "status": 200
     },
     "apps/lens/": {
       "bytes": 370634,
       "sha256": "6412e718d1ceda6a5e33631b93f7ba20e8e37007fbbd89f80fa99d03105452e9",
-      "ms": 324,
+      "ms": 571,
       "status": 200
     },
     "apps/lens/index.html": {
       "bytes": 370634,
       "sha256": "6412e718d1ceda6a5e33631b93f7ba20e8e37007fbbd89f80fa99d03105452e9",
-      "ms": 324,
+      "ms": 576,
       "status": 200
     },
     "apps/loom/": {
       "bytes": 368678,
       "sha256": "d433c1e5800ee5133f0b9d4d48d0b4e898983eb1b8d542b29ef8649af410304c",
-      "ms": 403,
+      "ms": 283,
       "status": 200
     },
     "apps/loom/index.html": {
       "bytes": 368678,
       "sha256": "d433c1e5800ee5133f0b9d4d48d0b4e898983eb1b8d542b29ef8649af410304c",
-      "ms": 296,
+      "ms": 396,
       "status": 200
     },
     "apps/buns/": {
       "bytes": 371523,
       "sha256": "cc312eb2d63622a6a1d14029b76e3ef24afa00e268cee70874132c7ebf6bf5d1",
-      "ms": 378,
+      "ms": 477,
       "status": 200
     },
     "apps/buns/index.html": {
       "bytes": 371523,
       "sha256": "cc312eb2d63622a6a1d14029b76e3ef24afa00e268cee70874132c7ebf6bf5d1",
-      "ms": 333,
+      "ms": 435,
       "status": 200
     },
     "apps/juice/": {
       "bytes": 369482,
       "sha256": "432c3812d8613aafd9f98578f1c4b4d6c0d1fbebd8b66383344c5288c8b22e52",
-      "ms": 326,
+      "ms": 484,
       "status": 200
     },
     "apps/juice/index.html": {
       "bytes": 369482,
       "sha256": "432c3812d8613aafd9f98578f1c4b4d6c0d1fbebd8b66383344c5288c8b22e52",
-      "ms": 360,
+      "ms": 467,
       "status": 200
     },
     "apps/mean/": {
       "bytes": 369989,
       "sha256": "df0b2404b6f8546aed4a6e12a2bcfca932795e5dadfd6cdbe138fb05232e33e9",
-      "ms": 308,
+      "ms": 342,
       "status": 200
     },
     "apps/mean/index.html": {
       "bytes": 369989,
       "sha256": "df0b2404b6f8546aed4a6e12a2bcfca932795e5dadfd6cdbe138fb05232e33e9",
-      "ms": 273,
+      "ms": 291,
       "status": 200
     },
     "apps/votes/": {
       "bytes": 369517,
       "sha256": "5ef269467eb060351b6af1240e0bb3c9f2de2f17b15db7266a2bd22d40db7133",
-      "ms": 348,
+      "ms": 373,
       "status": 200
     },
     "apps/votes/index.html": {
       "bytes": 369517,
       "sha256": "5ef269467eb060351b6af1240e0bb3c9f2de2f17b15db7266a2bd22d40db7133",
-      "ms": 303,
+      "ms": 390,
       "status": 200
     },
     "apps/radar/": {
       "bytes": 370431,
       "sha256": "aa8bf34f1ad2497e3bbbd19b1327b7d1f697d2e5ef7a32d2c293e48b867c0922",
-      "ms": 373,
+      "ms": 344,
       "status": 200
     },
     "apps/radar/index.html": {
       "bytes": 370431,
       "sha256": "aa8bf34f1ad2497e3bbbd19b1327b7d1f697d2e5ef7a32d2c293e48b867c0922",
-      "ms": 332,
+      "ms": 563,
       "status": 200
     },
     "apps/pegs/": {
       "bytes": 370618,
       "sha256": "d95a2e0a2e04305c64410406153910324bb158921c3fa5f97d62e21a51e0256c",
-      "ms": 1487,
+      "ms": 529,
       "status": 200
     },
     "apps/pegs/index.html": {
       "bytes": 370618,
       "sha256": "d95a2e0a2e04305c64410406153910324bb158921c3fa5f97d62e21a51e0256c",
-      "ms": 1361,
+      "ms": 501,
       "status": 200
     },
     "apps/summit/": {
       "bytes": 370298,
       "sha256": "c5a26f1413dee74865cfc9dd0249c24635b1395d2d4bcd15836f8cb42e3d5bc8",
-      "ms": 459,
+      "ms": 504,
       "status": 200
     },
     "apps/summit/index.html": {
       "bytes": 370298,
       "sha256": "c5a26f1413dee74865cfc9dd0249c24635b1395d2d4bcd15836f8cb42e3d5bc8",
-      "ms": 522,
+      "ms": 473,
       "status": 200
     },
     "apps/ribbon/": {
       "bytes": 371521,
       "sha256": "fb6fdef6c1e14a4aa82f35c585189d367c47d0ba61516777a694960e765ee82d",
-      "ms": 432,
+      "ms": 385,
       "status": 200
     },
     "apps/ribbon/index.html": {
       "bytes": 371521,
       "sha256": "fb6fdef6c1e14a4aa82f35c585189d367c47d0ba61516777a694960e765ee82d",
-      "ms": 325,
+      "ms": 358,
       "status": 200
     },
     "apps/tiles/": {
       "bytes": 371741,
       "sha256": "4466fbbd5c734f0ae0d2d3348f40b171cc8ca27a1e7fba54fe21d251c1a4f8d6",
-      "ms": 281,
+      "ms": 329,
       "status": 200
     },
     "apps/tiles/index.html": {
       "bytes": 371741,
       "sha256": "4466fbbd5c734f0ae0d2d3348f40b171cc8ca27a1e7fba54fe21d251c1a4f8d6",
-      "ms": 226,
+      "ms": 360,
       "status": 200
     },
     "apps/cargo/": {
       "bytes": 370817,
       "sha256": "f52c3ace49855875f3422a5909fcfb2fc834146f3865118b2cf17a1f1912e645",
-      "ms": 271,
+      "ms": 524,
       "status": 200
     },
     "apps/cargo/index.html": {
       "bytes": 370817,
       "sha256": "f52c3ace49855875f3422a5909fcfb2fc834146f3865118b2cf17a1f1912e645",
-      "ms": 262,
+      "ms": 426,
       "status": 200
     },
     "apps/treats/": {
       "bytes": 372219,
       "sha256": "c765786855107790c5d672d34b009f6a18c0472739a19d5e2d67081122e5ebdb",
-      "ms": 295,
+      "ms": 347,
       "status": 200
     },
     "apps/treats/index.html": {
       "bytes": 372219,
       "sha256": "c765786855107790c5d672d34b009f6a18c0472739a19d5e2d67081122e5ebdb",
-      "ms": 246,
+      "ms": 384,
       "status": 200
     },
     "apps/coins/": {
       "bytes": 374331,
       "sha256": "7c3fdacf20a4ffbc6b0327c92725ca18da866e87844bdc2d593cbc51e1c80527",
-      "ms": 328,
+      "ms": 428,
       "status": 200
     },
     "apps/coins/index.html": {
       "bytes": 374331,
       "sha256": "7c3fdacf20a4ffbc6b0327c92725ca18da866e87844bdc2d593cbc51e1c80527",
-      "ms": 394,
+      "ms": 317,
       "status": 200
     },
     "apps/solids/": {
       "bytes": 370750,
       "sha256": "0083c328a6c92ce555ef5bbfe3df37c8870b77f57dbe946fe4e6f88b891874ea",
-      "ms": 1470,
+      "ms": 535,
       "status": 200
     },
     "apps/solids/index.html": {
       "bytes": 370750,
       "sha256": "0083c328a6c92ce555ef5bbfe3df37c8870b77f57dbe946fe4e6f88b891874ea",
-      "ms": 1467,
+      "ms": 380,
       "status": 200
     },
     "apps/viewpoint/": {
       "bytes": 370780,
       "sha256": "b82e67edb9ebc264c680737b55826795491fba5de92a29d4df63c4c63c6b09ee",
-      "ms": 3017,
+      "ms": 393,
       "status": 200
     },
     "apps/viewpoint/index.html": {
       "bytes": 370780,
       "sha256": "b82e67edb9ebc264c680737b55826795491fba5de92a29d4df63c4c63c6b09ee",
-      "ms": 2907,
+      "ms": 435,
       "status": 200
     },
     "apps/frost/": {
       "bytes": 369152,
       "sha256": "d7f716b5d69d8561f0c5fbce9ada5e6ed4f00761b4c5f46aa54bb7c964c740ba",
-      "ms": 246,
+      "ms": 326,
       "status": 200
     },
     "apps/frost/index.html": {
       "bytes": 369152,
       "sha256": "d7f716b5d69d8561f0c5fbce9ada5e6ed4f00761b4c5f46aa54bb7c964c740ba",
-      "ms": 210,
+      "ms": 456,
       "status": 200
     },
     "apps/threads/": {
       "bytes": 367095,
       "sha256": "607409d2b6068a1145baf506fb2cdfe536a826e378a2e8a51f804c47095bf81f",
-      "ms": 201,
+      "ms": 369,
       "status": 200
     },
     "apps/threads/index.html": {
       "bytes": 367095,
       "sha256": "607409d2b6068a1145baf506fb2cdfe536a826e378a2e8a51f804c47095bf81f",
-      "ms": 256,
+      "ms": 367,
+      "status": 200
+    },
+    "apps/parade/": {
+      "bytes": 370032,
+      "sha256": "12cba2c303894402ffdbc6cca9833c017a016ec5fa27b3fd4391a3aac5f093b2",
+      "ms": 387,
+      "status": 200
+    },
+    "apps/parade/index.html": {
+      "bytes": 370032,
+      "sha256": "12cba2c303894402ffdbc6cca9833c017a016ec5fa27b3fd4391a3aac5f093b2",
+      "ms": 338,
+      "status": 200
+    },
+    "apps/ducklings/": {
+      "bytes": 368732,
+      "sha256": "74ab156ecedbaf7e294af4ebbf41079cbfef6cb254accd42b72e67266d82cace",
+      "ms": 392,
+      "status": 200
+    },
+    "apps/ducklings/index.html": {
+      "bytes": 368732,
+      "sha256": "74ab156ecedbaf7e294af4ebbf41079cbfef6cb254accd42b72e67266d82cace",
+      "ms": 360,
       "status": 200
     }
   }
