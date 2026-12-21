@@ -1,0 +1,38 @@
+{
+  "browser": "WebKit 26.5",
+  "date_utc": "2026-12-21T22:24:36+00:00",
+  "status": "PASS",
+  "screens": {
+    "1024x665": {
+      "failures": [],
+      "small": [],
+      "views": 5,
+      "controls": 85
+    },
+    "1133x744": {
+      "failures": [],
+      "small": [],
+      "views": 5,
+      "controls": 85
+    },
+    "1180x704": {
+      "failures": [],
+      "small": [],
+      "views": 5,
+      "controls": 85
+    },
+    "1194x834": {
+      "failures": [],
+      "small": [],
+      "views": 5,
+      "controls": 85
+    },
+    "1366x1024": {
+      "failures": [],
+      "small": [],
+      "views": 5,
+      "controls": 85
+    }
+  },
+  "errors": []
+}
