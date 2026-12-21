@@ -1,0 +1,13 @@
+.counterY{display:flex;flex-direction:column;justify-content:center;align-items:center;width:min(96vw,1630px);height:var(--available);margin:auto;gap:clamp(15px,2.6dvh,32px);padding:6px 0 12px}
+.controlsY{gap:clamp(13px,1.6vw,25px)}
+.controlsY .segment button,.controlsY .btn{font-size:clamp(21px,2.05vw,32px);padding:.48em .77em;min-height:48px}
+.controlsY .rulesY{gap:.6vw}
+.controlsY .rulesY .btn[aria-pressed=true]{color:#fff;background:var(--accent);--edge:var(--shadow)}
+.controlsY b{font-size:clamp(24px,2.4vw,38px);padding-right:.7em}
+.challenge .controlsY .btn{font-size:clamp(22px,2.13vw,38px);min-width:5.1em}
+.kitchenY{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%}
+.traysY{height:auto;max-height:100%;max-width:100%;width:auto;aspect-ratio:1160/510;touch-action:none;filter:drop-shadow(0 5px 0 #164d4e1f)}
+.binY{cursor:pointer}.cookieY.drag{cursor:grab}.cookieY.drag:active{cursor:grabbing}
+.solutionY{margin:12px auto;font-size:24px;white-space:nowrap}
+.solutionY svg{width:72%;height:auto}
+@media(max-height:719px){.counterY{gap:11px;padding:2px 0 9px}}
