@@ -26,6 +26,8 @@ def fetch(key):
 def main():
     apps=json.loads(published_file('data/tools.json'))
     paths=['','index.html','teacher.html','data/coverage.csv','data/tools.csv','data/contents.csv','data/primary1.csv','data/tools.json','data/units.json','?grade=1','teacher.html?grade=1&view=books','teacher.html?grade=1&view=tools']
+    apps_only='--apps-only' in sys.argv
+    if apps_only:paths=['','index.html','data/tools.json','?grade=1']
     for a in apps:paths.extend(['apps/'+a['id']+'/','apps/'+a['id']+'/index.html'])
     pages={}
     with ThreadPoolExecutor(max_workers=5) as pool:
@@ -49,9 +51,10 @@ def main():
         p.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
         p.goto(BASE)
         assert p.locator('.openApp').count()==len(apps)
-        p.locator('#teachers').click()
-        assert p.locator('details').count()==97
-        p.locator('#home').click()
+        if not apps_only:
+            p.locator('#teachers').click()
+            assert p.locator('details').count()==97
+            p.locator('#home').click()
         for a in apps:
             p.locator('[data-open="'+a['id']+'"]').click()
             p.wait_for_selector('#stage>*',state='attached',timeout=6000)
@@ -65,7 +68,7 @@ def main():
         count=sum(1 for a in apps if 1 in a['years'])
         p.goto(BASE+'?grade=1')
         assert p.locator('.openApp').count()==count
-        for view,n in [('books',34),('tools',count)]:
+        for view,n in ([] if apps_only else [('books',34),('tools',count)]):
             p.goto(BASE+'teacher.html?grade=1&view='+view)
             assert p.locator('details').count()==n
         assert not errors,errors

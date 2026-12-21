@@ -1,0 +1,13 @@
+.clothShopV{height:var(--available);width:min(95vw,1530px);margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(12px,1.8dvh,21px);padding:4px 0 7px}
+.cutV{display:flex;flex:1;min-height:0;justify-content:center;align-items:center;width:100%}
+.clothV{height:auto;width:auto;max-height:100%;max-width:100%;aspect-ratio:1060/517;filter:drop-shadow(0 6px #bb795558)}
+.upperV,.lowerV{gap:clamp(11px,1.55vw,22px)}
+.upperV .segment button,.upperV .btn,.lowerV .btn{font-size:clamp(19px,1.95vw,31px);white-space:nowrap;min-height:46px;padding:.46em .7em}
+.upperV .segment button{min-width:3.5em}
+.upperV .lengthV{color:var(--accent);font-weight:900;background:#fff6e9}
+.upperV>span,.diffV{background:#fff9eb;border-radius:19px;box-shadow:0 4px #883c2526;font-size:clamp(25px,2.7vw,44px);padding:.24em .68em;line-height:1.35}
+.lowerV .wishV{background:#fffdf9;color:var(--accent)}
+.placedV{gap:12px;font-size:clamp(21px,2vw,33px)}
+.lowerV .diffV{color:#722943;background:#fff4f8;font-size:clamp(21px,2vw,32px)}
+.challenge .lowerV .btn{font-size:clamp(25px,2.5vw,42px);min-width:5.2em;padding-block:.35em}
+@media(max-height:700px){.clothShopV{gap:10px}.upperV .btn,.lowerV .btn{padding-block:9px}}

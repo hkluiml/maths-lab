@@ -121,7 +121,10 @@ def build():
     units=make_units()
     apps=catalog(units)
     lesson_terms=lesson_links(units)
-    exports(units,apps)
+    if '--apps-only' in sys.argv:
+        save('data/tools.json',json.dumps(apps,ensure_ascii=False,indent=1))
+    else:
+        exports(units,apps)
     fonts=font_css()
     arts=''
     for a in apps:
@@ -135,7 +138,7 @@ def build():
         save(p+'index.html',page(a['title']+' · 數學探索島',read('common/app.html'),css,code,fonts))
         if (SRC/p/'cover.js').exists():
             arts+='covers['+js(a['id'])+']=()=>{'+read(p+'cover.js')+'};\n'
-    for k in ['index','teacher']:
+    for k in (['index'] if '--apps-only' in sys.argv else ['index','teacher']):
         if not (SRC/'home'/(k+'.html')).exists():continue
         code='const apps='+js(apps)+';\n'
         if k=='index':
