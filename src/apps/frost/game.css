@@ -1,0 +1,18 @@
+.snowJ{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;margin:auto;height:var(--available);width:min(96vw,1600px);gap:clamp(11px,1.9dvh,22px);padding:8px 0}
+.toolsJ,.answerJ{gap:2.2vw}
+.toolsJ .segment button,.toolsJ .btn,.answerJ{font-size:clamp(21px,2vw,36px)}
+.toolsJ [data-act=bricksJ][aria-pressed=true],.choicesJ .btn[aria-pressed=true]{color:white;background:#186993;box-shadow:0 4px 0 #12436f}
+.paperJ{width:100%;flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+.canvasJ{max-height:100%;max-width:100%;aspect-ratio:1044/426;width:auto;height:auto;filter:drop-shadow(0 7px 0 #578dab44)}
+.stretchJ{cursor:ew-resize}
+.bodyJ{cursor:grab}
+.bodyJ:active{cursor:grabbing}
+.choicesJ{gap:clamp(15px,2.25vw,40px)}
+.unitJ{gap:8px}
+.unitJ b{font-size:clamp(23px,2.4vw,36px);color:#8b3752}
+.unitJ:first-child b{color:#0d6e65}
+.unitJ button,.choicesJ .btn{font-size:clamp(17px,1.67vw,28px);padding-inline:.73em}
+.answerJ .yellow{min-width:3.3em;font-size:clamp(26px,2.32vw,40px);padding:.35em .85em}
+.answerJ strong{font-size:clamp(24px,2.25vw,39px)}
+@media(max-height:680px){.snowJ{padding-block:3px 6px;gap:9px}.toolsJ .btn{padding-block:9px}}
+

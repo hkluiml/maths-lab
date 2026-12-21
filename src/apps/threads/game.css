@@ -1,0 +1,14 @@
+.sewL{width:min(95vw,1550px);height:var(--available);margin:auto;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(12px,2.4dvh,29px);padding:5px 0 14px}
+.ribbonL,.askL{gap:1.85vw}
+.ribbonL .btn{font-size:clamp(21px,2.15vw,32px);padding:.48em 1em;box-shadow:0 4px #7a325138}
+.ribbonL .labelL{min-width:6.25em}
+.ribbonL .round{min-width:51px}
+.spoolL{width:clamp(55px,8.2dvh,92px)}
+.boardHolderL{width:100%;min-height:0;flex:1;display:flex;justify-content:center;align-items:center}
+.boardL{height:auto;width:auto;max-width:100%;max-height:100%;aspect-ratio:960/452;border:9px solid #c87a46;box-shadow:0 7px 0 #98542a,0 12px 0 #b3744830;outline:4px solid #fff6dd;border-radius:38px;background:#185365}
+.pinL{cursor:move}
+.gripL{cursor:ns-resize}
+.askL{font-size:clamp(22px,2.5vw,40px)}
+.optionL.btn{min-width:3.4em;padding:.35em .92em;color:#153753;font-size:1.04em;box-shadow:0 5px #82492744}
+.answerL{max-width:440px;margin:0 auto 14px}
+
