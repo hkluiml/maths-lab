@@ -1,0 +1,20 @@
+.groveG{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;width:min(96vw,1530px);height:var(--available);margin:auto;gap:clamp(9px,1.6dvh,22px);padding:5px 0 9px}
+.challenge .groveG{grid-template-rows:1fr auto}
+.groveG .segment button{font-size:clamp(18px,1.85vw,29px)}
+.navG{gap:2.3vw}
+.fieldG{height:100%;min-height:0;min-width:0;width:100%;display:flex;justify-content:center;align-items:center}
+.woodG{max-width:100%;max-height:100%;aspect-ratio:1000/454;width:auto;height:auto;border-radius:32px;overflow:hidden;border:5px solid #fff;box-shadow:0 6px 0 #26642d30;background:#c9f3bb}
+.petG{cursor:grab}
+.challenge .petG{cursor:pointer}
+.petG.targetG{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 20px #ffad22)}
+.petG.movingG{cursor:grabbing;filter:drop-shadow(0 11px 5px #233a4177)}
+.phraseG{gap:clamp(12px,1.4vw,28px);font-size:clamp(27px,min(3.2vw,5dvh),52px);white-space:nowrap;background:#fffdf1;border:3px solid white;box-shadow:0 5px 0 #4879453d;border-radius:25px;padding:6px 22px;line-height:1.1}
+.phraseG b{color:#10685b}
+.petTagG{display:inline-flex;gap:.24em;color:#5b3414}
+.namePicG{height:1.44em;width:1.48em}
+.wordG.btn,.pickG.btn{min-width:4em;padding:.23em .6em;font-size:1em;background:#09684e;color:white;box-shadow:0 4px #064936}
+.pickG.btn{font-size:.94em}
+.phraseG .round{background:var(--wash);color:#177357}
+#solution .petTagG{display:inline-flex;vertical-align:middle;margin:6px}
+@media(max-height:740px){.groveG{gap:11px}.phraseG{padding:4px 20px}}
+

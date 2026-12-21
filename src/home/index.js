@@ -63,6 +63,7 @@ function cover(a){return svg('0 0 360 190',covers[a.id](),'cover')}
 function school(a){return a.years.map(yearText).join(' · ')}
 function drawCards(){
  const list=active();
+ $('#teachers').href='teacher.html'+(year?'?grade='+year:'');
  $('#stars').setAttribute('aria-pressed',mode==='stars');
  $('#recent').setAttribute('aria-pressed',mode==='recent');
  const bar=$('#resultBar');
@@ -88,8 +89,14 @@ function preview(a){
  <a class="chip" href="${route(a)}" download="${a.title}.html">${imageLabel('download','下載')}</a>
  <a class="btn primary" href="${route(a)}" data-open="${a.id}">${imageLabel('play','開啟教具')}</a></div>`,'preview');
 }
+function writeGrade(){
+ if(location.protocol==='file:')return;
+ const url=new URL(location.href);
+ if(year)url.searchParams.set('grade',String(year));else url.searchParams.delete('grade');
+ history.replaceState(history.state,'',url)
+}
 function resetFilters(m=''){
- mode=m;year=0;phrase=search.value=topic.value=strands.value='';filters();drawCards()
+ mode=m;year=0;writeGrade();phrase=search.value=topic.value=strands.value='';filters();drawCards()
 }
 function initHome(){
  hero();
@@ -98,7 +105,8 @@ function initHome(){
   el.onchange=()=>{filters();drawCards()}
  }
  try{
-  const f=JSON.parse(sessionStorage.getItem('lab.filters'));
+  const gradeLink=new URL(location.href).searchParams.get('grade');
+  const f=/^[1-6]$/.test(gradeLink)?{year:+gradeLink}:JSON.parse(sessionStorage.getItem('lab.filters'));
   if(f&&Number.isInteger(f.year)&&f.year>=0&&f.year<7){
    year=f.year;mode=['stars','recent'].includes(f.mode)?f.mode:'';phrase=search.value=String(f.phrase||'').slice(0,80);
    filters();strands.value=f.s||'';filters();topic.value=f.t||''
@@ -113,7 +121,7 @@ function initHome(){
   const el=e.target.closest('button,a');if(!el)return;
   const d=el.dataset;
   if(d.year!==undefined){
-   year=+d.year;strands.value=topic.value='';filters();drawCards();
+   year=+d.year;writeGrade();strands.value=topic.value='';filters();drawCards();
    if(e.detail===0)$(`[data-year="${year}"]`).focus()
   }
   if(el.id==='clear'||'all'in d)resetFilters();

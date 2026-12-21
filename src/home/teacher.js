@@ -1,7 +1,8 @@
 const grade=y=>'小'+'〇一二三四五六'[y],q=$('#q'),yr=$('#year'),st=$('#strand'),show=$('#show'),list=$('#items');
 const byID=new Map(apps.map(a=>[a.id,a])),byCode=new Map(units.map(u=>[u.code,u]));
 const books=units.flatMap(u=>u.books.map(([b,j,t])=>({b,j,t,u}))).sort((x,y)=>x.u.year-y.u.year||'上下'.indexOf(x.b[1])-'上下'.indexOf(y.b[1])||x.j-y.j);
-let mode='map';
+const initQuery=new URL(location.href).searchParams;
+let mode=['tools','books'].includes(initQuery.get('view'))?initQuery.get('view'):'map';
 const labels={
  map:['coverage','項','97 項包括五個範疇的 79 個單位、6 個進階學習單位和 12 個增潤課題。配對只代表相關目標。'],
  tools:['tools','件','按教具名稱查看目標、操作和易錯處。按「課程依據」查看測試狀態的說明。'],
@@ -61,13 +62,22 @@ $('#home').innerHTML=imageLabel('home','探索島');$('#sources').innerHTML=imag
 $('#finder').insertAdjacentHTML('afterbegin',icon('search',22));
 yr.add(new Option('所有年級',''));for(let i=1;i<=6;i++)yr.add(new Option(grade(i),i));
 st.add(new Option('所有範疇',''));for(const name of new Set(units.map(u=>u.strand)))st.add(new Option(name,name));
-q.oninput=render;for(let el of [yr,st,show])el.onchange=render;
+if(/^[1-6]$/.test(initQuery.get('grade')))yr.value=initQuery.get('grade');
+function gradeQuery(){
+ if(location.protocol==='file:')return;
+ const url=new URL(location.href);
+ if(yr.value)url.searchParams.set('grade',yr.value);else url.searchParams.delete('grade');
+ if(mode==='map')url.searchParams.delete('view');else url.searchParams.set('view',mode);
+ history.replaceState(history.state,'',url)
+}
+q.oninput=render;
+for(let el of [yr,st,show])el.onchange=()=>{gradeQuery();render()};
 $('#sources').onclick=sources;
 document.addEventListener('click',e=>{
  const a=e.target.closest('button,a');if(!a)return;
  const d=a.dataset;
- if(d.mode){mode=d.mode;q.value='';show.value='';render()}
- if('all'in d){q.value=yr.value=st.value=show.value='';render()}
+ if(d.mode){mode=d.mode;gradeQuery();q.value='';show.value='';render()}
+ if('all'in d){q.value=yr.value=st.value=show.value='';gradeQuery();render()}
  if(d.open)cache.use(d.open)
 });
 render()

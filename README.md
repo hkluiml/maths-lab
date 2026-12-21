@@ -4,6 +4,8 @@
 
 [試用站網址](https://hkluiml.github.io/maths-lab/) · [教師專區](https://hkluiml.github.io/maths-lab/teacher.html) · [開發及上線紀錄](PROGRESS.md) · [按批次下載網頁](https://github.com/hkluiml/maths-lab/archive/refs/heads/gh-pages.zip)
 
+[小一教具](https://hkluiml.github.io/maths-lab/?grade=1) · [小一 34 課](https://hkluiml.github.io/maths-lab/teacher.html?grade=1&view=books) · [小一教師指引](https://hkluiml.github.io/maths-lab/teacher.html?grade=1&view=tools)
+
 ## 上課前
 
 - 在入口按年級、範疇、課題或關鍵字找教具。按圖開啟，按眼睛預覽目標及操作畫面。星號收藏和最近使用只記在同一瀏覽器，不收集姓名或作答紀錄。

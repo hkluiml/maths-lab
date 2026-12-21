@@ -18,13 +18,14 @@ def fetch(key):
         assert r.status==200 and r.geturl()==url,url
         body=r.read()
         mimetype=r.headers.get('Content-Type')
-    expect=published_file(key+'index.html' if key=='' or key.endswith('/') else key)
+    path=key.split('?',1)[0]
+    expect=published_file(path+'index.html' if path=='' or path.endswith('/') else path)
     digest=sha256(body).hexdigest()
     if digest!=sha256(expect).hexdigest():raise ValueError('Published bytes differ from local site at '+url)
     return body,mimetype,dict(bytes=len(body),sha256=digest,ms=round(1000*(time.monotonic()-start)),status=200)
 def main():
     apps=json.loads(published_file('data/tools.json'))
-    paths=['','index.html','teacher.html','data/coverage.csv','data/tools.csv','data/contents.csv','data/tools.json','data/units.json']
+    paths=['','index.html','teacher.html','data/coverage.csv','data/tools.csv','data/contents.csv','data/tools.json','data/units.json','?grade=1','teacher.html?grade=1&view=books','teacher.html?grade=1&view=tools']
     for a in apps:paths.extend(['apps/'+a['id']+'/','apps/'+a['id']+'/index.html'])
     pages={}
     with ThreadPoolExecutor(max_workers=5) as pool:
@@ -61,6 +62,12 @@ def main():
             p.locator('#challenge').click()
             assert p.locator('#rail').is_visible()
             p.locator('#home').click()
+        count=sum(1 for a in apps if 1 in a['years'])
+        p.goto(BASE+'?grade=1')
+        assert p.locator('.openApp').count()==count
+        for view,n in [('books',34),('tools',count)]:
+            p.goto(BASE+'teacher.html?grade=1&view='+view)
+            assert p.locator('details').count()==n
         assert not errors,errors
         browser.close()
     info={'base':BASE,'tree':tree,'verified_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),'method':'HTTPS via system CA, exact byte match, then Chromium navigation with fetched bodies','views':len(apps),'errors':errors,'paths':{k:r[2] for k,r in pages.items()}}
