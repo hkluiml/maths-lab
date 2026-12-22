@@ -1,0 +1,15 @@
+.coveK{display:flex;flex-direction:column;align-items:center;justify-content:space-around;margin:auto;width:min(98vw,1740px);height:var(--available);gap:clamp(9px,1.6dvh,20px);padding:4px 0 10px}
+.beachK{flex:1;min-height:0;width:100%}
+.boardK{height:100%;width:100%}
+.exprK{gap:1.4vw;font-size:clamp(44px,min(5.1vw,8dvh),85px);line-height:1.12;color:#163e5b}
+.numK,.holeK,.exprK b{font-size:inherit;font-weight:900;border-radius:.38em;min-width:1.78em;padding:.1em .36em;gap:.14em;text-align:center;line-height:1.13}
+.numK{color:#115568}.numK.yellow{color:#753815}
+.holeK,.exprK b{background:white}
+.holeK{color:#ad3758}
+.methodsK,.picksK{gap:clamp(13px,1.8vw,29px)}
+.methodsK .btn{font-size:clamp(22px,2.08vw,34px);padding:.45em .9em}
+.methodsK .round{width:clamp(48px,4.5vw,72px)}
+.picksK .btn{font-size:clamp(33px,min(3.8vw,6dvh),60px);padding:.23em .9em;min-width:3.3em}
+.touchK:focus-visible{outline-offset:-3px;border-radius:18px}
+@media(max-height:705px){.coveK{gap:6px;padding-block:2px 7px}.exprK{font-size:7.65dvh}}
+
