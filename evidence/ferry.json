@@ -1,12 +1,12 @@
 {
   "math": {
-    "count": 43669,
-    "cases": 6590
+    "count": 27057,
+    "cases": 4718
   },
   "views": {
     "desktop": {
       "status": "PASS",
-      "assertions": 81,
+      "assertions": 84,
       "touch_actions": 0,
       "layout": [
         {
@@ -26,8 +26,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 664,
-      "bytes": 372182,
+      "navigation_ms": 622,
+      "bytes": 372391,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -38,8 +38,8 @@
     },
     "tablet": {
       "status": "PASS",
-      "assertions": 79,
-      "touch_actions": 57,
+      "assertions": 82,
+      "touch_actions": 77,
       "layout": [
         {
           "mode": "explore",
@@ -58,8 +58,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 748,
-      "bytes": 372182,
+      "navigation_ms": 653,
+      "bytes": 372391,
       "errors": [],
       "browser": "webkit 26.5",
       "screen": [
@@ -70,8 +70,8 @@
     },
     "ipad-touch": {
       "status": "PASS",
-      "assertions": 79,
-      "touch_actions": 62,
+      "assertions": 82,
+      "touch_actions": 82,
       "layout": [
         {
           "mode": "explore",
@@ -90,8 +90,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 550,
-      "bytes": 372182,
+      "navigation_ms": 352,
+      "bytes": 372391,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -101,5 +101,5 @@
       "touch": true
     }
   },
-  "date_utc": "2026-12-21T22:24:13+00:00"
+  "date_utc": "2026-12-22T03:38:25+00:00"
 }

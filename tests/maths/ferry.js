@@ -1,6 +1,8 @@
 for(let a=0;a<=18;a++)for(let b=0;b<=18;b++)for(const m of [true,false]){
  const v=voyageF(a,b,m);
- assert(v.ok===(m?b<=a:a+b<=18),'range');
+ const groups=m?[b,a-b]:[a,b];
+ const eligible=groups.every(v=>v>=0&&v<=9)||groups.includes(0);
+ assert(v.ok===((m?b<=a:a+b<=18)&&eligible),'1N2 range');
  if(!v.ok)continue;
  assert(v.value===a+(m?-b:b),'transfer');
  assert(v.fixed===(m?a-b:a),'stationary passengers');
@@ -26,6 +28,7 @@ for(let a=0;a<=18;a++)for(let b=0;b<=18;b++)for(const m of [true,false]){
 }
 for(let l=0;l<3;l++)for(let i=0;i<550;i++){
  const r=passengerTaskF(l),v=voyageF(r.a,r.b,r.minus);
+ if(l!==2)assert(r.b<=9&&v.fixed<=9&&r.b>0&&v.fixed>0,'one digit parts');
  assert(v.ok&&r.options.includes(v.value)&&r.options.length===3&&new Set(r.options).size===3,'one answer');
  assert(r.options.some(x=>Math.abs(x-v.value)===1),'one passenger error');
  assert(r.options.every(n=>n>=0&&n<=18),'choices in range');

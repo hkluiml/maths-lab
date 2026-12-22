@@ -543,7 +543,7 @@ const sparkle=(x,y,r=12,c='#fff')=>group(x,y,r/12,`<path fill="${c}" d="M0-13Q2-
 const cloud=(x,y,z=1,c='#fff')=>group(x,y,z,`<path fill="${c}" d="M-62 8C-64-4-48-14-35-9-36-38 7-42 13-20Q40-30 47-7C70-8 73 12 62 13H-52Q-62 13-62 8"/>`);
 const face=(x,y,z=1,ink='#452d47')=>group(x,y,z,`<g fill="${ink}"><ellipse cx="-14" rx="3.1" ry="4.2"/><ellipse cx="14" rx="3.1" ry="4.2"/></g><g fill="#fb827d" opacity=".7"><ellipse cx="-20" cy="6" rx="5" ry="3"/><ellipse cx="20" cy="6" rx="5" ry="3"/></g><path d="M-4 3q4 6 8 0" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`);
 
-const info={"order":38,"title":"維港加減渡輪","topic":"18 以內的加減法和 0","units":["1N2"],"status":"已通過 AI 測試","objective":"用乘客上船和下船的圖像，口述並記錄 18 以內的加減法。理解全部離開後的 0、加減 0、加數交換及加減互為逆運算。","activity":"點橫式中的數字改題，可按上船或下船，也可拖滑桿控制乘客移動。按問號揭開答案。「反過來」以同一批乘客把加法轉成減法。加法可交換兩個加數，減法可選全下船。","trap":"先看清楚船上的乘客和碼頭等候的人。只數船上乘客，別把碼頭上的人也算進去。5 減 5 和 5 減 0 對應不同情境，先讓全班猜一猜。","levels":["乘客上船","乘客下船","和 0 有關"],"theme":{"accent":"#096c84","shadow":"#134761","wash":"#daf5fc","bg":"linear-gradient(#9ce0ff,#effdff 58%,#7fd9e7 58%,#b9f2f5)","credit":"#135263"},"art":["friends","harbour"],"modules":["pad"],"keywords":"基本加法 基本減法 口算 0的認識 圖像應用題 18以內的加減法 橫式 交換性質 加0 減0 逆運算 加減關係 香港 渡海小輪","id":"ferry","years":[1],"strands":["數"]};
+const info={"order":38,"title":"維港加減渡輪","topic":"18 以內的加減法和 0","units":["1N2"],"status":"已通過 AI 測試","objective":"用乘客上船和下船的圖像，口述並記錄 18 以內的加減法。理解全部離開後的 0、加減 0、加數交換及加減互為逆運算。","activity":"點橫式中的數字改題，可按上船或下船，也可拖滑桿控制乘客移動。按問號揭開答案。「加減互換」以同一批乘客把加法轉成減法。加法可交換兩個加數，減法可選全下船。","trap":"先看清楚船上的乘客和碼頭等候的人。只數船上乘客，別把碼頭上的人也算進去。5 減 5 和 5 減 0 對應不同情境，先讓全班猜一猜。","levels":["乘客上船","乘客下船","和 0 有關"],"theme":{"accent":"#096c84","shadow":"#134761","wash":"#daf5fc","bg":"linear-gradient(#9ce0ff,#effdff 58%,#7fd9e7 58%,#b9f2f5)","credit":"#135263"},"art":["friends","harbour"],"modules":["pad"],"keywords":"基本加法 基本減法 口算 0的認識 圖像應用題 18以內的加減法 橫式 交換性質 加0 減0 逆運算 加減關係 香港 渡海小輪","id":"ferry","years":[1],"strands":["數"]};
 
 function animalV(i,x=0,y=0,s=1,angle=0){
  const duo=b=>b+`<g transform="scale(-1 1)">${b}</g>`;
@@ -963,7 +963,10 @@ function markModeURL(){
 let tripF,aF,bF,minusF,valueF,progressF,answerF,movingF;
 function voyageF(a,b,minus){
  const value=minus?a-b:a+b;
- return {fixed:minus?value:a,value,ok:[a,b,value].every(x=>Number.isInteger(x)&&x>=0&&x<=18)}
+ const fixed=minus?value:a;
+ // 1N2 uses two one-digit parts. Adding or removing zero is a separate case.
+ const basic=(b<=9&&fixed<=9)||b===0||fixed===0;
+ return {fixed,value,ok:basic&&[a,b,value].every(x=>Number.isInteger(x)&&x>=0&&x<=18)}
 }
 const cabinF=i=>[427+69*(i%9),179+97*Math.floor(i/9)];
 const pierF=i=>[39+61*(i%5),99+67*Math.floor(i/5)];
@@ -978,7 +981,7 @@ function passengerTaskF(l){
  if(l===2){
   const v=rand(1,18);
   [a,b,minus]=pick([[v,v,true],[v,0,true],[0,v,false],[v,0,false]])
- }else if(minus){a=rand(2,18);b=rand(1,a-1)}
+ }else if(minus){b=rand(1,9);a=rand(1,9)+b}
  else{a=rand(1,9);b=rand(1,9)}
  const {value}=voyageF(a,b,minus);
  const near=value===18?17:value===0?1:value+pick([-1,1]);
@@ -1044,7 +1047,7 @@ function editF(i){
  const max=i?(minusF?aF:18-aF):18;
  integerPad(i?(minusF?'下船人數':'上船人數'):'船上原有乘客',i?bF:aF,0,max,v=>{
   setF(i?aF:v,i?v:bF,minusF);showF()
- },v=>i||voyageF(v,bF,minusF).ok,minusF?'下船人數不能多於船上人數。':'合共最多 18 人。')
+ },v=>voyageF(i?aF:v,i?v:bF,minusF).ok,minusF?'下船和餘下各最多 9 人，也可全下船或不下船。':'兩組各最多 9 人，或其中一組是 0 人。')
 }
 run({
  newRound(l,c){tripF=c?fresh(()=>passengerTaskF(l),tripF):{a:5,b:3,minus:false}},

@@ -1,7 +1,10 @@
 let tripF,aF,bF,minusF,valueF,progressF,answerF,movingF;
 function voyageF(a,b,minus){
  const value=minus?a-b:a+b;
- return {fixed:minus?value:a,value,ok:[a,b,value].every(x=>Number.isInteger(x)&&x>=0&&x<=18)}
+ const fixed=minus?value:a;
+ // 1N2 uses two one-digit parts. Adding or removing zero is a separate case.
+ const basic=(b<=9&&fixed<=9)||b===0||fixed===0;
+ return {fixed,value,ok:basic&&[a,b,value].every(x=>Number.isInteger(x)&&x>=0&&x<=18)}
 }
 const cabinF=i=>[427+69*(i%9),179+97*Math.floor(i/9)];
 const pierF=i=>[39+61*(i%5),99+67*Math.floor(i/5)];
@@ -16,7 +19,7 @@ function passengerTaskF(l){
  if(l===2){
   const v=rand(1,18);
   [a,b,minus]=pick([[v,v,true],[v,0,true],[0,v,false],[v,0,false]])
- }else if(minus){a=rand(2,18);b=rand(1,a-1)}
+ }else if(minus){b=rand(1,9);a=rand(1,9)+b}
  else{a=rand(1,9);b=rand(1,9)}
  const {value}=voyageF(a,b,minus);
  const near=value===18?17:value===0?1:value+pick([-1,1]);
@@ -82,7 +85,7 @@ function editF(i){
  const max=i?(minusF?aF:18-aF):18;
  integerPad(i?(minusF?'下船人數':'上船人數'):'船上原有乘客',i?bF:aF,0,max,v=>{
   setF(i?aF:v,i?v:bF,minusF);showF()
- },v=>i||voyageF(v,bF,minusF).ok,minusF?'下船人數不能多於船上人數。':'合共最多 18 人。')
+ },v=>voyageF(i?aF:v,i?v:bF,minusF).ok,minusF?'下船和餘下各最多 9 人，也可全下船或不下船。':'兩組各最多 9 人，或其中一組是 0 人。')
 }
 run({
  newRound(l,c){tripF=c?fresh(()=>passengerTaskF(l),tripF):{a:5,b:3,minus:false}},
