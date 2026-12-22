@@ -1,6 +1,6 @@
 # 《現代小學數學（第二版）》課程內容對照表及教學流程建議。末欄為本平台選配。
 # 冊別|課次|教育局單位|課名|教具
-1上A|1|1S3|位置|viewpoint
+1上A|1|1S3|位置|viewpoint,toystudio
 1上A|2|1N1|20以內的數|buns,digits,hundred,carrots,chalk
 1上A|3|1N1|順數和倒數、單數和雙數|hundred,parade,kites,penguins
 1上A|4|1N1|次序和數量|parade,carrots,banquet
