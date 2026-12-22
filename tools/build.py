@@ -63,7 +63,7 @@ def catalog(units):
 def lesson_links(units):
     lessons={(b,j): (r,t) for r in units.values() for b,j,t in r['books']}
     linked=set()
-    search=defaultdict(list)
+    links={}
     for b,num,selected,guide in table('lesson-links'):
         key=(b,int(num))
         assert key in lessons and key not in linked and guide,key
@@ -72,10 +72,26 @@ def lesson_links(units):
         ids=selected.split(',') if selected else []
         assert set(ids).issubset(r['apps']) and len(ids)==len(set(ids)),(key,ids,r['apps'])
         r.setdefault('lessons',{})[b+'-'+str(key[1])]=dict(apps=ids,guide=guide)
-        for k in ids:
-            search[k].append(f'{b}第{num}課 {t}')
+        links[key]=ids
     assert {k for k in lessons if k[0][0]=='1'}.issubset(linked)
-    return {k:' '.join(v) for k,v in search.items()}
+    for b,numbers,selected in table('app-lessons'):
+        for n in map(int,numbers.split(',')):
+            key=(b,n)
+            assert key in lessons and key not in links,key
+            r,_=lessons[key]
+            ids=selected.split(',')
+            assert set(ids).issubset(r['apps']) and len(ids)==len(set(ids)),(key,ids,r['apps'])
+            links[key]=ids
+    # Keep the source sequence and the internal keys even where lesson numbers restart.
+    items=[]
+    for b,n in sorted(links, key=lambda k:(k[0][0],'上下'.index(k[0][1]),k[1])):
+        ids=links[b,n]
+        if not ids:continue
+        _,title=lessons[b,n]
+        items.append(dict(key=b+'-'+str(n),year=int(b[0]),label=f'第{n}課　{title}',apps=ids))
+    available={(k,int(code[0])) for code,u in units.items() for k in u['apps']}
+    assert available=={(k,t['year']) for t in items for k in t['apps']},'Every app needs a lesson for each listed grade'
+    return items
 def exports(units,apps):
     index={a['id']:a for a in apps}
     def names(r):
@@ -120,7 +136,7 @@ def page(title,html,css,code,fonts,mobile='#f3f8ef'):
 def build():
     units=make_units()
     apps=catalog(units)
-    lesson_terms=lesson_links(units)
+    lesson_items=lesson_links(units)
     if '--apps-only' in sys.argv:
         save('data/tools.json',json.dumps(apps,ensure_ascii=False,indent=1))
     else:
@@ -142,7 +158,7 @@ def build():
         if not (SRC/'home'/(k+'.html')).exists():continue
         code='const apps='+js(apps)+';\n'
         if k=='index':
-            code+='const lessonTerms='+js(lesson_terms)+';\n'
+            code+='const lessonItems='+js(lesson_items)+';\n'
             code+='const topics='+js({k:[r['strand'],r['name']] for k,r in units.items() if r['apps']})+';\n'
             art_names=list(dict.fromkeys(['panda','boat','bus']+[key for a in apps for key in a.get('art',[])]))
             code+='\n'.join(read('art/'+key+'.js') for key in art_names)+'\nconst covers={};\n'+arts

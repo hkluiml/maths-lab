@@ -1,8 +1,8 @@
 const cn='零一二三四五六',yearText=y=>y?'小'+cn[y]:'全部';
 const selectYear=$('#years'),strands=$('#strands'),topic=$('#topic'),search=$('#find input'),cards=$('#cards');
 const yearColors=['#13796f','#d5483d','#ae5b10','#397e3b','#1476a7','#7054b8','#b54476'];
-function curriculum(a,subject=''){
- return a.units.filter(k=>(!year||+k[0]===year)&&(!subject||topics[k][0]===subject));
+function curriculum(a,subject='',grade=year){
+ return a.units.filter(k=>(!grade||+k[0]===grade)&&(!subject||topics[k][0]===subject));
 }
 let saved=new Set(cache.read('stars')),recent=cache.read('recent');
 let year=0,mode='',phrase='';
@@ -41,28 +41,64 @@ function fillSelect(select,all,items){
  select.replaceChildren(...opts);
  select.value=items.includes(prior)?prior:'';
 }
+const lessonMenu=new Map(),byId=new Map(apps.map(a=>[a.id,a]));
+const scope=()=>year||lessonMenu.get(topic.value)?.year||0;
+function fillLessons(){
+ const prior=topic.value,groups=new Map(),labels=new Map();
+ lessonMenu.clear();
+ topic.replaceChildren(new Option('所有課題',''));
+ for(const item of lessonItems){
+  if(year&&item.year!==year)continue;
+  const ids=item.apps.filter(id=>curriculum(byId.get(id),strands.value,item.year).length);
+  if(!ids.length)continue;
+  const name=item.year+item.label;
+  if(labels.has(name)){
+   const other=labels.get(name);
+   other.apps.push(...ids);other.keys.push(item.key);
+   continue
+  }
+  const entry={...item,apps:ids,keys:[item.key]};
+  labels.set(name,entry);lessonMenu.set(item.key,entry);
+  if(!year&&!groups.has(item.year)){
+   const group=document.createElement('optgroup');
+   group.label=yearText(item.year);
+   groups.set(item.year,group);topic.append(group)
+  }
+  (year?topic:groups.get(item.year)).append(new Option(item.label,item.key))
+ }
+ topic.value=lessonMenu.has(prior)?prior:'';
+ topic.title=lessonMenu.get(topic.value)?.label||'所有課題'
+}
 function lessonApp(a){
- if(year!==1||!a.primary1)return a;
+ if(scope()!==1||!a.primary1)return a;
  return {...a,...a.primary1,units:a.units.filter(k=>k[0]==='1'),years:[1]}
 }
 function filters(){
  selectYear.innerHTML=repeat(7,y=>`<button data-year="${y}" style="--yc:${yearColors[y]}" aria-pressed="${y===year}">${yearText(y)}</button>`);
- const eligible=apps.filter(a=>!year||a.years.includes(year)).map(lessonApp);
+ const eligible=apps.filter(a=>!year||a.years.includes(year));
  fillSelect(strands,'所有範疇',eligible.flatMap(a=>curriculum(a).map(k=>topics[k][0])));
- fillSelect(topic,'所有課題',eligible.filter(a=>curriculum(a,strands.value).length).map(a=>a.topic));
+ fillLessons()
 }
 function active(){
- const q=phrase.normalize('NFKC').toLowerCase().split(/\s+/u).filter(Boolean);
+ const match=lessonMenu.get(topic.value),grade=scope();
+ const q=phrase.normalize('NFKC').toLowerCase().replace(/第\s*(\d+)\s*課/gu,'第$1課').split(/\s+/u).filter(Boolean);
+ const words=new Map();
+ if(q.length)for(const item of lessonItems){
+  if(grade&&item.year!==grade||match&&!match.keys.includes(item.key))continue;
+  const title=item.label.replace('　',''),book=item.key.split('-')[0];
+  for(const id of item.apps)words.set(id,(words.get(id)||'')+' '+book+title+' '+yearText(item.year)+title)
+ }
  const a=apps.map(lessonApp).filter(a=>{
   if(mode==='stars'&&!saved.has(a.id)||mode==='recent'&&!recent.includes(a.id))return false;
-  const unitKeys=curriculum(a,strands.value);
-  if(!unitKeys.length||topic.value&&a.topic!==topic.value)return false;
-  let bag=[a.title,a.topic,a.keywords,a.objective,a.activity,lessonTerms[a.id]||'',...unitKeys.flatMap(k=>[k,...topics[k],yearText(+k[0]),'p'+k[0],'小'+k[0]])].join(' ').normalize('NFKC').toLowerCase();
+  const unitKeys=curriculum(a,strands.value,grade);
+  if(!unitKeys.length||match&&!match.apps.includes(a.id))return false;
+  if(!q.length)return true;
+  let bag=[a.title,a.topic,a.keywords,a.objective,a.activity,words.get(a.id)||'',...unitKeys.flatMap(k=>[k,...topics[k],yearText(+k[0]),'p'+k[0],'小'+k[0]])].join(' ').normalize('NFKC').toLowerCase();
   return q.every(t=>bag.includes(t))
  });
  return mode==='recent'?a.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id)):a;
 }
-function route(a){return 'apps/'+a.id+'/index.html'+(year===1&&a.primary1?'?grade=1':'')}
+function route(a){return 'apps/'+a.id+'/index.html'+(scope()===1&&a.primary1?'?grade=1':'')}
 const drawnCovers=new Map();
 function cover(a){
  if(!drawnCovers.has(a.id))drawnCovers.set(a.id,svg('0 0 360 190',covers[a.id](),'cover'));
@@ -108,7 +144,7 @@ function preview(a){
  modal(`<h2>${a.title}</h2><div class="sample"><iframe src="${route(a)}" title="${a.title}操作預覽" loading="eager" tabindex="-1" inert></iframe></div>
  <p class="previewMeta">${school(a)} · ${a.units.join('、')}　${a.status}</p>
  <p>${a.objective}</p><div class="row wrap go">
- <a class="chip" href="${route(a)}" download="${a.title}${year===1&&a.primary1?'-小一':''}.html">${imageLabel('download','下載')}</a>
+ <a class="chip" href="${route(a)}" download="${a.title}${scope()===1&&a.primary1?'-小一':''}.html">${imageLabel('download','下載')}</a>
  <a class="btn primary" href="${route(a)}" data-open="${a.id}">${imageLabel('play','開啟教具')}</a></div>`,'preview');
 }
 function writeGrade(){
@@ -124,11 +160,16 @@ function initHome(){
  hero();
  for(const el of [topic,strands]){
   el.parentElement.insertAdjacentHTML('beforeend',icon('down',18));
-  el.onchange=()=>{filters();drawCards()}
+  el.onchange=()=>{if(el===strands)fillLessons();else topic.title=lessonMenu.get(topic.value)?.label||'所有課題';drawCards()}
  }
  try{
   const gradeLink=new URL(location.href).searchParams.get('grade');
-  const f=/^[1-6]$/.test(gradeLink)?{year:+gradeLink}:JSON.parse(sessionStorage.getItem('lab.filters'));
+  let f=JSON.parse(sessionStorage.getItem('lab.filters'));
+  if(/^[1-6]$/.test(gradeLink)){
+   const previous=lessonItems.find(it=>it.key===f?.t&&it.year===+gradeLink);
+   // App home links return to index.html. A direct ?grade=N at the site root starts afresh.
+   if(!previous||!location.pathname.endsWith('/index.html'))f={year:+gradeLink}
+  }
   if(f&&Number.isInteger(f.year)&&f.year>=0&&f.year<7){
    year=f.year;mode=['stars','recent'].includes(f.mode)?f.mode:'';phrase=search.value=String(f.phrase||'').slice(0,80);
    filters();strands.value=f.s||'';filters();topic.value=f.t||''

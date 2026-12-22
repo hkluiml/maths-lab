@@ -141,3 +141,14 @@ footer.credit{margin-top:auto;position:sticky;bottom:0;align-self:flex-end;paddi
  .nameBox{padding-left:8px}
  .nameBox h2{font-size:16px}
 }
+@media(min-width:891px){
+ #years,#selects label:first-child{flex-shrink:0}
+ #years{gap:min(1vw,12px)}#years button{padding-inline:min(1.25vw,15px)}
+ #selects{flex:1;min-width:0;max-width:clamp(450px,42vw,580px)}
+ #selects label:last-child{flex:1}
+ #selects #topic{width:100%;min-width:0}
+}
+@media(min-width:891px) and (max-width:1150px){
+ #years{gap:6px}#years button{padding-inline:clamp(6px,calc(5vw - 39px),12px)}
+ #selects{gap:8px}#selects select{width:131px;padding-left:10px}
+}
