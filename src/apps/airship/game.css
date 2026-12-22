@@ -1,0 +1,20 @@
+.labU{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:clamp(10px,1.7dvh,25px);padding:4px 0 10px;width:min(100%,1730px);height:var(--available);margin:auto}
+.pickU,.whichU{font-size:clamp(21px,2.1vw,32px)}
+.pickU button{font-size:clamp(18px,1.78vw,29px)}
+.equationU{gap:1.5vw;max-width:99vw}
+.valueU,.resultU,.approxU{font-size:clamp(36px,min(4vw,7.5dvh),72px);font-weight:900;min-height:1.74em;padding:.18em .48em}
+.valueU{background:#fffefa;gap:.035em;line-height:1.24;border-radius:.42em;box-shadow:0 5px 0 #1e457432}
+.valueU .ico{color:var(--accent);margin-left:12px}
+.valueU span{display:inline-block;min-width:.66em;text-align:center}
+.valueU .keepU{background:var(--accent);color:#fff;border-radius:.18em}
+.valueU .judgeU{color:#b3294b;background:#ffd4d2;border-radius:.18em}
+.valueU .sfxU{color:#556982}.valueU .blankU{opacity:.32}
+.resultU{min-width:5.5em;background:#fff1a6;color:#7a3e1b;--edge:#dc9054}
+.approxU{padding:0;min-height:0;font-size:min(5.4vw,9dvh)}
+.boardU{min-height:0;flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.skyU{height:100%;width:99%}
+.movesU{gap:1.36vw}.movesU .btn{font-size:clamp(21px,min(2vw,3.4dvh),35px);padding:.47em .94em}
+.movesU .round{width:clamp(48px,4vw,70px)}
+.choiceU{gap:6vw}
+.choiceU .btn{font-size:clamp(29px,min(3.26vw,5.3dvh),55px);min-width:6.5em;padding:.34em .96em}
+@media(max-height:730px){.labU{gap:8px}.valueU,.resultU{min-height:1.52em;padding-block:.13em}}
