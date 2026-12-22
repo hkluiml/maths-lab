@@ -1,0 +1,15 @@
+.beadsQ{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:min(96vw,1670px);margin:auto;height:var(--available);padding:3px 0 6px;gap:clamp(11px,1.7dvh,24px)}
+.headQ{gap:2vw}
+.formulaQ{font-size:clamp(39px,min(4.4vw,7.2dvh),75px);line-height:1;background:#fffef5;padding:8px 16px;border-radius:25px;gap:1vw;box-shadow:0 6px #93432732}
+.termQ{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:49px;min-width:1.6em;padding:.1em .27em;border-radius:16px}
+.t0Q{color:#a31f48;background:#ffdadc}.t1Q{color:#06557f;background:#cdf2ff}.t2Q{color:#145b43;background:#c7f9de}.answerQ{background:#f1dcfc;color:#672979}
+.headQ .yellow{font-size:clamp(28px,3.3vw,52px);padding:.3em .6em;min-width:2.1em}
+.matQ{width:100%;min-height:0;flex:1}
+.frameQ{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:1160/418;filter:drop-shadow(0 6px #91402438);touch-action:none}
+.trackQ{cursor:grab}.trackQ:active{cursor:grabbing}
+.toolsQ{gap:2vw}
+.toolsQ .segment button,.toolsQ>.btn{font-size:clamp(19px,1.97vw,33px);min-height:48px}
+@media(max-width:1140px){.headQ{gap:14px}.toolsQ .segment button{padding-inline:.71em}}
+@media(max-height:730px){.formulaQ{padding-block:6px}.beadsQ{gap:9px}}
+
+.firstQ{border-bottom:5px solid #693280;padding-bottom:3px;border-radius:7px;gap:.7vw}
