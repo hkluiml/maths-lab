@@ -1,0 +1,14 @@
+.picnicD{display:flex;flex-direction:column;justify-content:center;align-items:center;margin:auto;gap:clamp(11px,2dvh,29px);height:var(--available);width:min(97%,1720px);padding:.5dvh 0 1.3dvh}
+.headD{--gap:clamp(14px,3.4vw,66px)}
+.countD{font-size:clamp(19px,1.9vw,32px);color:#713b27}
+.headD .segment button{font-size:clamp(18px,1.75vw,33px)}
+.targetD{display:inline-flex;align-items:center;justify-content:center;font-size:clamp(23px,min(2.5vw,4.4dvh),42px);line-height:1.25;min-height:51px;background:#fff9df;color:#803746;gap:.36em;border-radius:21px;padding:.18em .8em;box-shadow:0 4px #b16d553d}
+.targetD b,.satCountD b{font-size:1.24em;font-weight:900;line-height:1.15}
+.roomD{flex:auto;min-height:0;width:98%;cursor:default;filter:drop-shadow(0 5px 0 #b6693e60)}
+.roomD .landingD rect{fill:#a9ecdb;stroke:#168775;stroke-width:5}
+.satCountD{color:#70402b;font-size:clamp(22px,2.24vw,36px);min-width:6em}
+.footD{gap:clamp(17px,2.2vw,38px)}
+.footD .btn{min-width:5.3em;font-size:clamp(20px,2.08vw,35px);padding:.48em .92em}
+.challenge .footD .btn{font-size:clamp(24px,2.6vw,39px);line-height:1.16;padding:.33em .8em}
+.challenge #seatsD .seatD.drag{cursor:pointer}
+@media(max-height:720px){.picnicD{gap:10px}.challenge .footD .btn{font-size:24px}}
