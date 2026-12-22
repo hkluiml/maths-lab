@@ -51,7 +51,7 @@ def check(t,base):
     t.click('[data-year="4"]')
     t.eq(t.count('.openApp'),len([a for a in catalog if 4 in a['years']]))
     t.loc('#strands').select_option('度量')
-    t.loc('#topic').select_option(label='第5課　周界的認識')
+    t.loc('#topic').select_option(label='第3課　周界的認識')
     t.eq(t.count('.openApp'),1)
     t.click('[data-open=garden]')
     t.wait('#stage > *')

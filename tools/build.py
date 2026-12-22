@@ -60,10 +60,9 @@ def catalog(units):
             units[k]['apps'].append(a['id'])
         apps.append(a)
     return sorted(apps,key=lambda a:a['order'])
-def lesson_links(units):
+def notes_for_original_catalog(units):
     lessons={(b,j): (r,t) for r in units.values() for b,j,t in r['books']}
     linked=set()
-    links={}
     for b,num,selected,guide in table('lesson-links'):
         key=(b,int(num))
         assert key in lessons and key not in linked and guide,key
@@ -72,23 +71,30 @@ def lesson_links(units):
         ids=selected.split(',') if selected else []
         assert set(ids).issubset(r['apps']) and len(ids)==len(set(ids)),(key,ids,r['apps'])
         r.setdefault('lessons',{})[b+'-'+str(key[1])]=dict(apps=ids,guide=guide)
-        links[key]=ids
     assert {k for k in lessons if k[0][0]=='1'}.issubset(linked)
-    for b,numbers,selected in table('app-lessons'):
-        for n in map(int,numbers.split(',')):
-            key=(b,n)
-            assert key in lessons and key not in links,key
-            r,_=lessons[key]
-            ids=selected.split(',')
-            assert set(ids).issubset(r['apps']) and len(ids)==len(set(ids)),(key,ids,r['apps'])
-            links[key]=ids
-    # Keep the source sequence and the internal keys even where lesson numbers restart.
+def lesson_links(units):
+    # Modern Primary Mathematics, second edition. The upper and lower terms
+    # restart at lesson 1. A lesson can span two EDB units (for example 4上A-1).
     items=[]
-    for b,n in sorted(links, key=lambda k:(k[0][0],'上下'.index(k[0][1]),k[1])):
-        ids=links[b,n]
+    by_term=defaultdict(list)
+    linked=set()
+    for b,num,codes,title,selected in table('app-lessons'):
+        n=int(num)
+        keys=codes.split(',')
+        assert re.fullmatch('[1-6][上下][AB]',b) and title and all(k[0]==b[0] and k in units for k in keys)
+        by_term[b[:2]].append(n)
+        linked.update(keys)
+        ids=selected.split(',') if selected else []
+        available={a for k in keys for a in units[k]['apps']}
+        assert len(ids)==len(set(ids)) and set(ids).issubset(available),(b,num,title,ids,available)
         if not ids:continue
-        _,title=lessons[b,n]
-        items.append(dict(key=b+'-'+str(n),year=int(b[0]),label=f'第{n}課　{title}',apps=ids))
+        items.append(dict(key=b+'-'+num,year=int(b[0]),label=f'第{num}課　{title}',apps=ids,
+                          strands=list(dict.fromkeys(units[k]['strand'] for k in keys))))
+    assert linked=={k for k in units if k[1]!='F'}
+    terms=[str(y)+s for y in range(1,7) for s in '上下']
+    assert list(by_term)==terms
+    for term,n in zip(terms,[16,18,21,20,17,15,20,20,16,16,14,15]):
+        assert by_term[term]==list(range(1,n+1)),term
     available={(k,int(code[0])) for code,u in units.items() for k in u['apps']}
     assert available=={(k,t['year']) for t in items for k in t['apps']},'Every app needs a lesson for each listed grade'
     return items
@@ -140,6 +146,7 @@ def build():
     if '--apps-only' in sys.argv:
         save('data/tools.json',json.dumps(apps,ensure_ascii=False,indent=1))
     else:
+        notes_for_original_catalog(units)
         exports(units,apps)
     fonts=font_css()
     arts=''
@@ -166,6 +173,6 @@ def build():
             code+='const units='+js(list(units.values()))+';\n'
         code+=read('home/'+k+'.js')
         save(k+'.html',page('數學探索島 · '+('小一至小六互動教具' if k=='index' else '教師手冊'),read('home/'+k+'.html'),read('home/'+k+'.css'),code,fonts))
-    print('Verified 97 units / 238 lessons /',len(apps),'apps',flush=True)
+    print('Verified 97 units / 208 second-edition lessons /',len(lesson_items),'linked /',len(apps),'apps',flush=True)
 if __name__=='__main__':
     build()

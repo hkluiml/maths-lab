@@ -8,18 +8,17 @@ def rows(name):
         if line and not line.startswith('#'):yield line.split('|')
 
 def expected():
-    titles={}
-    for book,num,unit,names in rows('books'):
-        for i,title in enumerate(names.split('/'),int(num)):
-            titles[book,i]=f'第{i}課　{title}'
-    lessons=defaultdict(set)
-    for book,numbers,ids,*other in [*rows('lesson-links'),*rows('app-lessons')]:
-        if ids:
-            for n in numbers.split(','):
-                lessons[book,int(n)].update(ids.split(','))
     menu=defaultdict(set)
-    for key,title in titles.items():
-        if key in lessons:menu[int(key[0][0]),title].update(lessons[key])
+    data=rows('app-lessons')
+    count=defaultdict(int)
+    for book,n,units,title,ids in data:
+        year=int(book[0])
+        count[year]+=1
+        if ids:menu[year,f'第{n}課　{title}'].update(ids.split(','))
+    assert [count[i] for i in range(1,7)]==[34,41,32,40,32,29]
+    assert (1,'第1課　位置') in menu and (1,'第1課　報時') in menu
+    assert 'library' in menu[1,'第10課　有趣的加法']
+    assert 'mosaic' in menu[1,'第9課　平面圖形（二）'] and 'mosaic' not in menu[1,'第8課　平面圖形（一）']
     assert sum(year==1 for year,title in menu)==34
     return menu
 
@@ -31,6 +30,8 @@ def check(t,base):
     menu=expected()
     tools=json.loads((DOCS/'data/tools.json').read_text())
     strands=dict(N='數',A='代數',M='度量',S='圖形與空間',D='數據處理',F='探索與研究',E='增潤課題')
+    groups={(int(b[0]),f'第{n}課　{title}'):{strands[u[1]] for u in codes.split(',')}
+            for b,n,codes,title,_ in rows('app-lessons')}
     counts={}
     def ids():return set(p.locator('.openApp').evaluate_all('ls=>ls.map(el=>el.dataset.open)'))
     t.eq(ids(),{a['id'] for a in tools})
@@ -53,12 +54,13 @@ def check(t,base):
             t.loc('#strands').select_option(label=strand)
             truth=[]
             for yr,title in labels:
+                if strand!='探索與研究' and strand not in groups[yr,title]:continue
                 if any(a['id'] in menu[yr,title] and any(int(k[0])==yr and strands[k[1]]==strand for k in a['units']) for a in tools):
                     truth.append(title)
             t.eq(p.locator('#topic option').all_text_contents()[1:],truth)
             t.ok(not t.value('#topic') or len(ids())>0)
     t.click('#clear')
-    t.loc('#topic').select_option(label='第8課　報時')
+    t.loc('#topic').select_option(label='第1課　報時')
     t.eq(t.attr('[data-open="clock"]','href'),'apps/clock/index.html?grade=1')
     t.click('[data-preview=clock]')
     t.ok(t.attr('.sample iframe','src').endswith('?grade=1'))
@@ -69,24 +71,24 @@ def check(t,base):
     t.wait('#stage > *')
     t.click('#home')
     t.wait('#topic')
-    t.eq(t.attr('#topic','title'),'第8課　報時')
+    t.eq(t.attr('#topic','title'),'第1課　報時')
     t.click('#recent')
     t.eq(ids(),{'clock'})
     t.click('#clear')
     t.click('[data-year="1"]')
-    for q,want in [('第 １ 課',menu[1,'第1課　認識1至20']|menu[1,'第1課　個位和十位']),
-                   ('小一第11課基本減法',menu[1,'第11課　基本減法']),
-                   ('1上B第11課',menu[1,'第11課　基本減法']),
-                   ('第11課 香港的硬幣',menu[1,'第11課　香港的硬幣']),('四捨五入',set())]:
+    for q,want in [('第 １ 課',menu[1,'第1課　位置']|menu[1,'第1課　報時']),
+                   ('小一第11課減法的認識',menu[1,'第11課　減法的認識']),
+                   ('1上B第11課',menu[1,'第11課　減法的認識']),
+                   ('第11課 三個數的加法',menu[1,'第11課　三個數的加法']),('四捨五入',set())]:
         t.fill('#find input',q)
         t.eq(ids(),want)
     t.fill('#find input','')
-    t.loc('#topic').select_option(label='第2課　順數和倒數、奇數和偶數')
+    t.loc('#topic').select_option(label='第3課　順數和倒數、單數和雙數')
     shot(t,'lessons')
     t.click('[data-star=hundred]')
     t.click('#stars')
     t.click('[data-year="1"]')
-    t.loc('#topic').select_option(label='第2課　順數和倒數、奇數和偶數')
+    t.loc('#topic').select_option(label='第3課　順數和倒數、單數和雙數')
     t.eq(ids(),{'hundred'})
     t.loc('#strands').select_option('度量')
     t.eq(t.value('#topic'),'')

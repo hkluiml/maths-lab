@@ -49,6 +49,7 @@ function fillLessons(){
  topic.replaceChildren(new Option('所有課題',''));
  for(const item of lessonItems){
   if(year&&item.year!==year)continue;
+  if(strands.value&&strands.value!=='探索與研究'&&!item.strands.includes(strands.value))continue;
   const ids=item.apps.filter(id=>curriculum(byId.get(id),strands.value,item.year).length);
   if(!ids.length)continue;
   const name=item.year+item.label;
@@ -85,6 +86,7 @@ function active(){
  const words=new Map();
  if(q.length)for(const item of lessonItems){
   if(grade&&item.year!==grade||match&&!match.keys.includes(item.key))continue;
+  if(strands.value&&strands.value!=='探索與研究'&&!item.strands.includes(strands.value))continue;
   const title=item.label.replace('　',''),book=item.key.split('-')[0];
   for(const id of item.apps)words.set(id,(words.get(id)||'')+' '+book+title+' '+yearText(item.year)+title)
  }
@@ -138,7 +140,7 @@ function drawCards(){
  `<div class="empty">${svg('-105 -108 210 191',panda(0,0,.98,{rot:-9}))}<h2>${mode==='stars'&&!saved.size?'按星星收藏喜愛的教具':mode==='recent'&&!recent.length?'開啟過的教具會放在這裏':'找不到相符的教具'}</h2>
  <button class="btn primary" data-all>顯示全部</button></div>`;
  if(coverWatch)$$('[data-waiting]',cards).forEach(el=>coverWatch.observe(el));
- try{sessionStorage.setItem('lab.filters',JSON.stringify({year,mode,phrase,s:strands.value,t:topic.value}))}catch{}
+ try{sessionStorage.setItem('lab.filters.m2',JSON.stringify({year,mode,phrase,s:strands.value,t:topic.value}))}catch{}
 }
 function preview(a){
  modal(`<h2>${a.title}</h2><div class="sample"><iframe src="${route(a)}" title="${a.title}操作預覽" loading="eager" tabindex="-1" inert></iframe></div>
@@ -164,7 +166,7 @@ function initHome(){
  }
  try{
   const gradeLink=new URL(location.href).searchParams.get('grade');
-  let f=JSON.parse(sessionStorage.getItem('lab.filters'));
+  let f=JSON.parse(sessionStorage.getItem('lab.filters.m2'));
   if(/^[1-6]$/.test(gradeLink)){
    const previous=lessonItems.find(it=>it.key===f?.t&&it.year===+gradeLink);
    // App home links return to index.html. A direct ?grade=N at the site root starts afresh.
