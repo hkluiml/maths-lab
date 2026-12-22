@@ -21,7 +21,7 @@ function leadT(a,b){
  return -1
 }
 function questionT(l){
- const r=l===0?0:l===1?pick([1,2]):l===2?3:rand(0,3);
+ const r=info.junior||l===0?0:l===1?pick([1,2]):l===2?3:rand(0,3);
  const p=l===1?r+1:rand(0,r+1);
  const hi=limitsT[r],lo=10**(r+1);
  const a=l===2&&rand(0,1)?rand(1,9)*10000+rand(1,99):rand(lo,r?hi:99);
@@ -93,7 +93,7 @@ function showT(){
  const quiz=state.challenge,r=rangeT,l=taskT.l;
  const big=rangeT===0&&aT===100;
  const section=quiz?'':`<div class="row togglesT">
- ${btn('rangeT',rangesT[rangeT]+icon('down',21),'btn',0,'數位範圍')}
+ ${info.junior?'':btn('rangeT',rangesT[rangeT]+icon('down',21),'btn',0,'數位範圍')}
  ${segment('viewT',['數位','比一比'],+compareT,'顯示方式')}
  ${compareT?btn('exchangeT',imageLabel('swap','對調'),'btn'):
   btn('numberT',aT+icon('pencil'),'btn numberT',0,'更改數值')+btn('detailT',imageLabel(detailT?'eyeoff':'eye','拆數'),'btn')}
@@ -158,7 +158,7 @@ run({
    $(`[data-pos="${j}"]`)?.focus({preventScroll:true})
   })
  },
- newRound(l,c){taskT=c?fresh(()=>questionT(l),taskT):{r:0,a:24,b:42}},
+ newRound(l,c){taskT=c?fresh(()=>questionT(info.junior&&l===1?3:l),taskT):{r:0,a:24,b:42}},
  reset:openT,draw:showT,
  prompt:()=>taskT.l===3?(rangeT?'第一個數和第二個數，應填甚麼符號？':'上面的數較小、一樣大，還是較大？'):taskT.l===2?'這個數怎樣讀？':`${labelsT[taskT.p]}的 ${digitT(aT,taskT.p)} 表示多少？`,
  action(k,n){

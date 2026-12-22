@@ -1,0 +1,215 @@
+{
+  "desktop": {
+    "clock": {
+      "checks": 73,
+      "touch": 0,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "errors": []
+    },
+    "digits": {
+      "checks": 37,
+      "touch": 0,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "errors": []
+    },
+    "mosaic": {
+      "checks": 36,
+      "touch": 0,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1280,
+          "height": 720,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "errors": []
+    }
+  },
+  "tablet": {
+    "clock": {
+      "checks": 73,
+      "touch": 33,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "errors": []
+    },
+    "digits": {
+      "checks": 37,
+      "touch": 22,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "errors": []
+    },
+    "mosaic": {
+      "checks": 36,
+      "touch": 15,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1024,
+          "height": 768,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "errors": []
+    }
+  },
+  "ipad-touch": {
+    "clock": {
+      "checks": 73,
+      "touch": 34,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1180,
+          "height": 820,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1180,
+          "height": 820,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "errors": []
+    },
+    "digits": {
+      "checks": 37,
+      "touch": 22,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1180,
+          "height": 820,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1180,
+          "height": 820,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "errors": []
+    },
+    "mosaic": {
+      "checks": 36,
+      "touch": 15,
+      "layout": [
+        {
+          "mode": "explore",
+          "width": 1180,
+          "height": 820,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        },
+        {
+          "mode": "challenge",
+          "width": 1180,
+          "height": 820,
+          "outside": [],
+          "overlap": [],
+          "clips": []
+        }
+      ],
+      "errors": []
+    }
+  }
+}

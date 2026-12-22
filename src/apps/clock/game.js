@@ -16,17 +16,17 @@ function uniqueTimes(times,fmt,n){
  if(items.length<n)throw Error('Missing clock choice');
  return shuffled(items.slice(0,n))
 }
-function makeTime(l){
+function makeTime(l,focus=0){
  const h=rand(1,12);
  if(l===2){
   const s=rand(1,9)*60+rand(6,11)*5,delta=rand(1,12)*5,t=s+delta;
   return {l,t,s,correct:delta+' 分鐘',choices:uniqueTimes([delta,delta%60+5,mod(delta-10,60)+5],v=>v+' 分鐘',3)}
  }
- const t=l===0?h*60+pick([0,30]):l===1?h*60+rand(0,59):pick([rand(0,287)*5,rand(0,287)*5,0,720,1440]);
+ const t=l===0?h*60+(focus===1?0:focus===2?30:pick([0,30])):l===1?h*60+rand(0,59):pick([rand(0,287)*5,rand(0,287)*5,0,720,1440]);
  const fmtV=v=>l===3?digital(v,true):analogue(v,l===0);
  const m=t%60;
  const values=l===3?[t,mod(t+720,1440),mod(t+60,1440),mod(t-60,1440)]:
- l===0?[t,t+60,m?t-30:t+30]:[t,t+60,t-m+mod(m+5,60)];
+ l===0?[t,t+60,focus?t-60:m?t-30:t+30]:[t,t+60,t-m+mod(m+5,60)];
  return {l,t,correct:fmtV(t),choices:uniqueTimes(values,fmtV,3)}
 }
 function clockAngle(t){return [mod(t,720)/2,mod(t,60)*6]}
@@ -66,6 +66,7 @@ function owlDial(){
   return `<text x="${149*Math.sin(t)}" y="${-149*Math.cos(t)+15}" font-size="43" text-anchor="middle" style="fill:#493637">${i||12}</text>`
  })}
  <g id="minuteHints">${repeat(12,i=>`<text font-size="19" text-anchor="middle" style="fill:#16636f;paint-order:stroke;stroke:#fff4bf;stroke-width:5" x="${215*Math.sin(i*Math.PI/6)}" y="${-215*Math.cos(i*Math.PI/6)+6}">${pad(i*5)}</text>`)}</g>
+ ${info.junior?'<g id="hourSpan"><path d="M0 -170 A170 170 0 0 1 85 -147.224" fill="none" stroke="#f8b261" stroke-width="12" stroke-linecap="round"/></g>':''}
  <g id="hands">${hand(true,83,'#e0533d')}${hand(false,123,'#126b8f')}</g>
  <circle r="17" fill="#ffdb5e" stroke="#754229" stroke-width="5"/>
  ${[-1,1].map(sign=>group(sign*107,201,1,`${repeat(3,i=>`<ellipse cx="${(i-1)*19}" cy="${i===1?7:2}" rx="13" ry="22" fill="#ffc54b" stroke="#a55523" stroke-width="4"/>`)}`)).join('')}`,'owlClock','貓頭鷹指針鐘')
@@ -79,8 +80,20 @@ function updateClock(t){
  e.setAttribute('transform',`rotate(${(mark??0)*6-90})`);
  e.setAttribute('stroke-dasharray',mark===null?'0 61':`${minutes-mark} 61`);
  $('#minuteHints').style.display=guideDots?'':'none';
- const twilight=minutes<360||minutes>=1140;
+ const twilight=!info.junior&&(minutes<360||minutes>=1140);
  lab.classList.toggle('night',twilight);
+ if(info.junior){
+  const h=$('#hourSpan');
+  h.setAttribute('transform',`rotate(${Math.floor(minutes/60)%12*30})`);
+  h.style.display=!state.challenge&&partClock===1&&minutes%60!==0?'':'none';
+  $('#minutesHand').style.opacity=partClock===1?'.15':'1';
+  $('#hoursHand').style.opacity=partClock===2?'.15':'1';
+  if(!state.challenge){
+   $('#timeValue').textContent=showDigital?(minutes%30===0?analogue(minutes,true):'…'):'？';
+   $$('[data-act=halfClock]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.n===minutes%60)));
+  }
+  return
+ }
  if(state.challenge)return;
  $('#timeLabel').textContent=showDigital?(show24?(minutes===0?'一天開始':minutes===1440?'一天結束':'24 小時制'):zone(minutes)):'看看鐘面';
  $('#timeValue').textContent=showDigital?digital(minutes,show24):'?:??';
@@ -94,6 +107,16 @@ function adjust(t){
  const to=mark===null?t:clamp(t,mark,mark+60);
  tween(clamp(Math.abs(to-from)*12,220,1050),f=>updateClock(Math.round(from+f*(to-from))))
 }
+let partClock=0;
+function firstClock(){
+ return `<div class="firstClock stack">
+ ${btn('clockHide',`<span id="timeValue"></span>${icon(showDigital?'eyeoff':'eye',27)}`,'btn readClock',0,'顯示或遮起時間')}
+ <div class="row halfClock">${btn('moveClock',icon('back'),'round',-30,'往前半小時')}
+ <div class="segment" role="group" aria-label="報時">${btn('halfClock','整時','',0)}${btn('halfClock','半時','',30)}</div>
+ ${btn('moveClock',icon('forward'),'round',30,'往後半小時')}</div>
+ ${segment('partsClock',['兩枝針','時針','分針'],partClock,'觀察鐘針')}
+ </div>`
+}
 function clockView(){
  const q=clockTask,l=q.l;
  const c=state.challenge;
@@ -106,7 +129,7 @@ function clockView(){
  <input id="dayRange" type="range" min="${mark??0}" max="${mark===null?1440:mark+60}" aria-label="調校時間">
  <div class="row jumpClock">${btn('moveClock',icon('minus'),'round',-hop,'倒行')}${segment('hop',['1 分','5 分','30 分','1 小時'],[1,5,30,60].indexOf(hop),'每步')}${btn('moveClock',icon('plus'),'round',hop,'前進')}</div>
  <div class="row optionsTime">${btn('mark',mark===null?'記起點':'取消起點',mark===null?'btn yellow':'btn primary')}${btn('dots',guideDots?'隱藏分格':'顯示分格','btn')}</div>`;
- stage.innerHTML=`${owlScene()}<div class="timeHouse">${owlDial()}<div class="controlsTime">${panel}</div></div>`;
+ stage.innerHTML=`${owlScene()}<div class="timeHouse">${owlDial()}<div class="controlsTime">${info.junior&&!c?firstClock():panel}</div></div>`;
  updateClock(minutes)
 }
 run({
@@ -116,22 +139,32 @@ run({
    const angle=v=>{let {x,y}=pointAt(svg,v);return Math.atan2(x,-y)*180/Math.PI};
    let prev=angle(e),total=0;stopAnimation();
    const move=v=>{const n=angle(v);total+=timeDelta(n-prev);prev=n;updateClock(base+total*(hour?2:1/6))};
-   return {move,end:move,cancel(){updateClock(base)}}
+   return {move,end(v){move(v);if(info.junior)adjust(Math.round(minutes/30)*30)},cancel(){updateClock(base)}}
   });
   stage.addEventListener('input',e=>{
    if(e.target.id==='dayRange'){stopAnimation();updateClock(+e.target.value)}
   })
  },
- newRound(l,c){clockTask=c?fresh(()=>makeTime(l),clockTask):{l:-1,t:530}},
- reset(){minutes=clockTask.t;show24=false;showDigital=true;guideDots=false;mark=null;hop=5},
+ newRound(l,c){clockTask=c?fresh(()=>info.junior?makeTime(0,l):makeTime(l),clockTask):{l:-1,t:info.junior?930:530}},
+ reset(){partClock=0;minutes=clockTask.t;show24=false;showDigital=true;guideDots=false;mark=null;hop=5},
  draw:clockView,
- prompt:()=>['看短針和長針。','長針走一小格是一分鐘。','共過了多少分鐘？','用 24 小時制報時。'][state.level],
+ prompt:()=>info.junior?'看時針和分針。':['看短針和長針。','長針走一小格是一分鐘。','共過了多少分鐘？','用 24 小時制報時。'][state.level],
  action(k,n,el){
+  if(info.junior&&!state.challenge){
+   const v=Math.round(minutes/30)*30;
+   if(k==='moveClock'){adjust(v+n);return}
+   if(k==='halfClock'){adjust(Math.floor(v/60)*60+n);return}
+   if(k==='partsClock'||k==='clockHide'){
+    stopAnimation();minutes=clampClock(v,null);
+    if(k==='partsClock')partClock=n;else showDigital=!showDigital;
+    drawAgain();return
+   }
+  }
   if(k==='tell'&&!state.solved){
    const right=clockTask.choices[n]===clockTask.correct;
-   if(right){$$('[data-act=tell]').forEach(t=>t.disabled=t!==el);el.classList.add('yellow');guideDots=state.level===1;updateClock(minutes)}
-   else if(state.level===1){guideDots=true;updateClock(minutes)}
-   feedback(right,right?'答對了！'+clockTask.correct:['短針剛走過哪個數字？','看外圈，先數每大格的 5 分。','先走到整時，再數餘下的分鐘。','正午是 12:00。留意一天的開始和結束。'][state.level])
+   if(right){$$('[data-act=tell]').forEach(t=>t.disabled=t!==el);el.classList.add('yellow');guideDots=clockTask.l===1;updateClock(minutes)}
+   else if(clockTask.l===1){guideDots=true;updateClock(minutes)}
+   feedback(right,right?'答對了！'+clockTask.correct:['短針剛走過哪個數字？','看外圈，先數每大格的 5 分。','先走到整時，再數餘下的分鐘。','正午是 12:00。留意一天的開始和結束。'][clockTask.l])
   }
   if(k==='format'||k==='clockHide'||k==='hop'||k==='dots'||k==='mark'){
    stopAnimation();

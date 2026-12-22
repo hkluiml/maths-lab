@@ -54,7 +54,9 @@ def main():
     folder=EVIDENCE/'landscape'
     folder.mkdir(parents=True,exist_ok=True)
     TEMP.mkdir(exist_ok=True)
-    args=sys.argv[1:]
+    junior='--primary1' in sys.argv
+    args=[s for s in sys.argv[1:] if s!='--primary1']
+    if junior:data=[{**a,**a['primary1']} for a in data if a.get('primary1')]
     batch=[a for a in data if not args or a['id'] in args]
     assert len(set(args))==len(batch) if args else bool(data)
     failures={}
@@ -64,7 +66,8 @@ def main():
             key=a['id']
             p=browser.new_page(has_touch=True,reduced_motion='reduce',locale='zh-HK',viewport=dict(zip(['width','height'],SIZES[0])))
             t=Test(p,a,'tablet')
-            p.goto(base+'apps/'+key+'/')
+            p.goto(base+'apps/'+key+'/'+('?grade=1' if junior else ''))
+            if junior:key+='-primary1'
             p.wait_for_selector('#stage > *',state='attached')
             sizes={}
             for w,h in SIZES:
@@ -81,6 +84,6 @@ def main():
             print(key,'FAIL '+str(failures[key])[:450] if key in failures else 'OK',list(sizes.values())[0]['small'][:7],flush=True)
             p.close()
         browser.close()
-    (TEMP/('landscape-'+batch[0]['id']+'.json')).write_text(json.dumps(failures,ensure_ascii=False,indent=2))
+    (TEMP/('landscape-'+batch[0]['id']+('-primary1' if junior else '')+'.json')).write_text(json.dumps(failures,ensure_ascii=False,indent=2))
     if failures:sys.exit(1)
 if __name__=='__main__':main()

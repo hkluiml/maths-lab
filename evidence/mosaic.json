@@ -26,8 +26,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 608,
-      "bytes": 374181,
+      "navigation_ms": 342,
+      "bytes": 375507,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -39,7 +39,7 @@
     "tablet": {
       "status": "PASS",
       "assertions": 95,
-      "touch_actions": 64,
+      "touch_actions": 68,
       "layout": [
         {
           "mode": "explore",
@@ -58,8 +58,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 439,
-      "bytes": 374181,
+      "navigation_ms": 441,
+      "bytes": 375507,
       "errors": [],
       "browser": "webkit 26.5",
       "screen": [
@@ -71,7 +71,7 @@
     "ipad-touch": {
       "status": "PASS",
       "assertions": 95,
-      "touch_actions": 74,
+      "touch_actions": 79,
       "layout": [
         {
           "mode": "explore",
@@ -90,8 +90,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 622,
-      "bytes": 374181,
+      "navigation_ms": 615,
+      "bytes": 375525,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -101,5 +101,5 @@
       "touch": true
     }
   },
-  "date_utc": "2026-12-21T22:42:02+00:00"
+  "date_utc": "2026-12-22T03:58:42+00:00"
 }

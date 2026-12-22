@@ -41,15 +41,19 @@ function fillSelect(select,all,items){
  select.replaceChildren(...opts);
  select.value=items.includes(prior)?prior:'';
 }
+function lessonApp(a){
+ if(year!==1||!a.primary1)return a;
+ return {...a,...a.primary1,units:a.units.filter(k=>k[0]==='1'),years:[1]}
+}
 function filters(){
  selectYear.innerHTML=repeat(7,y=>`<button data-year="${y}" style="--yc:${yearColors[y]}" aria-pressed="${y===year}">${yearText(y)}</button>`);
- const eligible=apps.filter(a=>!year||a.years.includes(year));
+ const eligible=apps.filter(a=>!year||a.years.includes(year)).map(lessonApp);
  fillSelect(strands,'所有範疇',eligible.flatMap(a=>curriculum(a).map(k=>topics[k][0])));
  fillSelect(topic,'所有課題',eligible.filter(a=>curriculum(a,strands.value).length).map(a=>a.topic));
 }
 function active(){
  const q=phrase.normalize('NFKC').toLowerCase().split(/\s+/u).filter(Boolean);
- const a=apps.filter(a=>{
+ const a=apps.map(lessonApp).filter(a=>{
   if(mode==='stars'&&!saved.has(a.id)||mode==='recent'&&!recent.includes(a.id))return false;
   const unitKeys=curriculum(a,strands.value);
   if(!unitKeys.length||topic.value&&a.topic!==topic.value)return false;
@@ -58,7 +62,7 @@ function active(){
  });
  return mode==='recent'?a.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id)):a;
 }
-function route(a){return 'apps/'+a.id+'/index.html'}
+function route(a){return 'apps/'+a.id+'/index.html'+(year===1&&a.primary1?'?grade=1':'')}
 const drawnCovers=new Map();
 function cover(a){
  if(!drawnCovers.has(a.id))drawnCovers.set(a.id,svg('0 0 360 190',covers[a.id](),'cover'));
@@ -104,7 +108,7 @@ function preview(a){
  modal(`<h2>${a.title}</h2><div class="sample"><iframe src="${route(a)}" title="${a.title}操作預覽" loading="eager" tabindex="-1" inert></iframe></div>
  <p class="previewMeta">${school(a)} · ${a.units.join('、')}　${a.status}</p>
  <p>${a.objective}</p><div class="row wrap go">
- <a class="chip" href="${route(a)}" download="${a.title}.html">${imageLabel('download','下載')}</a>
+ <a class="chip" href="${route(a)}" download="${a.title}${year===1&&a.primary1?'-小一':''}.html">${imageLabel('download','下載')}</a>
  <a class="btn primary" href="${route(a)}" data-open="${a.id}">${imageLabel('play','開啟教具')}</a></div>`,'preview');
 }
 function writeGrade(){
@@ -149,7 +153,7 @@ function initHome(){
    el.setAttribute('aria-pressed',String(saved.has(d.star)));
    if(mode==='stars')drawCards();
   }
-  if(d.preview)preview(apps.find(a=>a.id===d.preview));
+  if(d.preview)preview(lessonApp(apps.find(a=>a.id===d.preview)));
   if(d.open)cache.use(d.open)
  });
  addEventListener('pageshow',e=>{if(e.persisted){recent=cache.read('recent');saved=new Set(cache.read('stars'));drawCards()}});

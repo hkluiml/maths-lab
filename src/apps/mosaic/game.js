@@ -181,7 +181,7 @@ function refreshM(){
  const rotate=btn('rotateM',imageLabel('rotate','轉動'),'btn',0,'轉動',disabled(done||!a||disc||cutModeM));
  const flip=btn('flipM',imageLabel('swap','翻轉'),'btn',0,'翻轉',disabled(done||!a||disc||cutModeM));
  const cutAllowed=a&&!disc&&boundaryM(a.p).some((_,i)=>availableM(a.p,i).length);
- const cut=quiz&&cardM.l!==2?'':btn('cutM',scissors+(cutModeM?'取消':'剪開'),'btn '+(cutModeM?'primary':''),0,cutModeM?'取消剪開':'剪開',disabled(done||!cutAllowed||piecesM.length>=40));
+ const cut=info.junior||quiz&&cardM.l!==2?'':btn('cutM',scissors+(cutModeM?'取消':'剪開'),'btn '+(cutModeM?'primary':''),0,cutModeM?'取消剪開':'剪開',disabled(done||!cutAllowed||piecesM.length>=40));
  const undo=btn('undoM',icon('undo'),'round',0,'復原',disabled(done||!historyM.length));
  const remove=quiz?'':btn('sampleM',icon('dice'),'round',0,'換一幅拼圖')+btn('dropM',icon('clear'),'round',0,'移除所選紙形',disabled(!a))+btn('clearM','清空','btn',0,'清空拼圖',disabled(!piecesM.length));
  const check=quiz?btn('checkM',imageLabel('check','拼好了'),'btn primary',0,'',disabled(done||cutModeM)):'';

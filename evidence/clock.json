@@ -26,8 +26,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 211,
-      "bytes": 372218,
+      "navigation_ms": 585,
+      "bytes": 375856,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -58,8 +58,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 294,
-      "bytes": 372218,
+      "navigation_ms": 1076,
+      "bytes": 375856,
       "errors": [],
       "browser": "webkit 26.5",
       "screen": [
@@ -90,8 +90,8 @@
           "clips": []
         }
       ],
-      "navigation_ms": 101,
-      "bytes": 372218,
+      "navigation_ms": 880,
+      "bytes": 375874,
       "errors": [],
       "browser": "chromium 151.0.7922.34",
       "screen": [
@@ -101,5 +101,5 @@
       "touch": true
     }
   },
-  "date_utc": "2026-12-19T23:09:36+00:00"
+  "date_utc": "2026-12-22T03:58:42+00:00"
 }
