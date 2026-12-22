@@ -1,0 +1,12 @@
+.treasureU{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2dvh,25px);margin:auto;width:min(96.5%,1680px);height:var(--available);padding:.7dvh 0 1dvh}
+.oceanU{min-height:0;width:100%;flex:1 1 auto;filter:drop-shadow(0 6px 0 #2079974a)}
+.pinU,.bodyU,.rotU{outline-offset:1px}
+.bodyU:active rect:nth-child(2){fill:#fff289}
+.rotU:active circle,.rotU:focus-visible circle{fill:#7749be}
+.actionsU{gap:clamp(12px,1.45vw,24px);flex:none}
+.actionsU .btn{font-size:clamp(20px,min(2.12vw,3.5dvh),34px);min-height:50px;line-height:1.2;border-radius:20px;padding:.48em .85em}
+.actionsU .btn.pinBtnU{color:#146148;background:#edfff2;box-shadow:0 4px #72bf92}
+.actionsU .btn.pinBtnU[data-n="2"]{background:#e9f4ff;color:#1457a1;box-shadow:0 4px #6fadda}
+.actionsU .round{width:clamp(50px,4.6vw,74px)}
+.challenge .actionsU .btn:not(.yellow){min-width:5.5em}
+@media(max-height:710px){.treasureU{gap:12px;padding-bottom:7px}}
