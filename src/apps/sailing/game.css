@@ -1,0 +1,14 @@
+.harbourV{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:auto;gap:clamp(10px,1.75dvh,20px);width:min(96%,1610px);height:var(--available);padding:1dvh 0;--width:min(94vw,calc((var(--available) - 113px)*2.18),1570px)}
+.sceneV,.chartV{flex:0 1 auto;width:var(--width);min-height:0;border-radius:28px;overflow:hidden;box-shadow:0 5px #288dae80}
+.sceneV{border:3px solid #e8ffff;background:#b0edff}
+.seaV{width:100%;height:100%}
+.chartV{background:#fffdf5}
+.handleV:focus-visible{outline:5px solid #803c86}
+.buttonsV{margin-top:.88dvh;gap:1.55vw;flex:none}
+.buttonsV [data-act=playV],.buttonsV [data-act=knownV]{min-width:6.3em}
+.buttonsV .btn,.buttonsV .segment button{font-size:clamp(19px,min(1.95vw,3dvh),32px);line-height:1.25}
+.buttonsV .round{width:clamp(48px,4.9vw,75px)}
+.challenge .buttonsV{gap:1.08vw}.challenge .buttonsV .btn{padding:.5em .75em}
+.challenge .buttonsV .btn,.challenge .buttonsV .segment button{font-size:clamp(18px,min(1.72vw,3dvh),27px)}
+.challenge .buttonsV [data-act=playV]{min-width:5.2em}
+@media(max-height:720px){.harbourV{--width:min(94vw,calc((var(--available) - 103px)*2.18),1570px);gap:10px}.buttonsV{margin-top:.5dvh}}
