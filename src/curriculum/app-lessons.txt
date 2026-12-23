@@ -8,11 +8,11 @@
 1上A|6|1N1|認識11至18|ducklings
 1上A|7|1M1|長度|frost
 1上A|8|1M1|距離|frost
-1上B|9|1N2|加法的認識|ferry,ten,ducklings
+1上B|9|1N2|加法的認識|ferry,ten,ducklings,jumpbridge
 1上B|10|1N2|有趣的加法|library,ferry
-1上B|11|1N2|減法的認識|ferry,ducklings,shells,stickers,library
+1上B|11|1N2|減法的認識|ferry,ducklings,shells,stickers,library,jumpbridge
 1上B|12|1N2|0的認識|ferry
-1上B|13|1N2|加和減|ferry,ducklings,stickers
+1上B|13|1N2|加和減|jumpbridge,ferry,ducklings,stickers
 1上B|14|1N3|認識100以內的數|digits,hundred,buns,fireflies,kites,penguins,chalk
 1上B|15|1N3|個位和十位|digits,buns,chalk
 1上B|16|1N3|數數方法|fireflies,hundred,buns,penguins

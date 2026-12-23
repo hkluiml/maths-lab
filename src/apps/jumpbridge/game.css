@@ -1,0 +1,29 @@
+.riverK{height:var(--available);width:100%;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4dvh;overflow:hidden}
+.sumK,.routeMathK,.buttonsK,.flowK{display:flex;align-items:center;justify-content:center}
+.sumK{gap:3vw;flex-shrink:0;min-height:clamp(90px,min(8.6vw,15dvh),156px)}
+.routeMathK{gap:.25em;font-size:clamp(43px,min(5.6vw,10dvh),86px);font-weight:900;line-height:1.16}
+.tokenK,.routeMathK .resultK{background:#fffdf1;display:inline-flex;justify-content:center;align-items:center;border-radius:.37em;min-width:1.64em;height:1.45em;box-shadow:0 5px #5591905c;gap:.07em;font-size:inherit;padding:0 .2em}
+.tokenK .ico{align-self:end;margin-bottom:.32em;width:.35em;height:.35em}
+.routeMathK .resultK{background:#ffe579;min-width:1.81em;color:#5e3f21}
+.previousK{border-radius:.5em;font-size:clamp(36px,min(4.5vw,7dvh),74px);font-weight:900;background:#ffffffb5;padding:.16em .4em}
+.boardK{width:100%;height:min(32vw,51dvh);min-height:0}
+.brookK{width:100%;height:100%}
+.plankK{cursor:pointer;touch-action:manipulation}
+.plankK.startK .frontK{fill:#fff3a0;stroke:#87512c}
+.plankK.nowK .frontK{fill:#ffda58;stroke:#74452f;stroke-width:4}
+.plankK.goalK .frontK{stroke:#ba2a42;stroke-width:6}
+.plankK:focus-visible{outline:4px solid #6b3ed6;outline-offset:-1px}
+.challenge #moverK{pointer-events:none}
+.buttonsK{min-height:clamp(70px,10dvh,100px);position:relative;gap:2vw;width:min(95%,1600px)}
+.buttonsK .leftK{position:absolute;left:0}
+.buttonsK .rightK{position:absolute;right:0}
+.buttonsK .segment button{min-width:2.04em;font-size:clamp(27px,2.4vw,40px);padding:.15em;line-height:1.2}
+.buttonsK .btn,.flowK{font-size:clamp(22px,2.05vw,34px);font-weight:900;min-height:2.12em;padding:.42em .74em}
+.mainK .primary{min-width:6em}
+.flowK,#stepsK{background:#fffdf1;border-radius:18px;font-size:clamp(24px,2.6vw,40px);padding:.25em .74em}
+.flowK{gap:.4em}
+.flowK .ico{width:1.4em;height:1.3em;stroke-width:3}
+#stepsK{font-variant-numeric:tabular-nums;min-width:3.6em;text-align:center}
+.countK{min-width:5em}
+@media(max-height:720px){.riverK{gap:.8dvh}.sumK{min-height:84px}.buttonsK{min-height:64px}}
+
